@@ -1,0 +1,1254 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+    <!-- shw2018 Gongyl  modify 2019.08.15-->
+
+
+
+<head><meta name="generator" content="Hexo 3.9.0">
+    <meta charset="utf-8">
+    <meta name="keywords" content="MinusOne · 灵动负一屏, Gongyl | 计算机视觉 | 深度学习">
+    <meta name="baidu-site-verification" content="fmlEuI34ir">
+    <meta name="google-site-verification" content="KeoTn_OFy4ndJwXNmm2gMeQfPhd7alqE9vQDwI32KCY">
+    <meta name="description" content="MinusOne · 灵动负一屏 | Gongylの驿站">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>MinusOne · 灵动负一屏 | Gongylの驿站</title>
+    <link rel="icon" type="image/png" href="/gyl_coding/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/awesome/css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.bootcss.com/materialize/1.0.0/css/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.bootcss.com/aos/3.0.0-beta.6/aos.css">
+    <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.bootcss.com/lightgallery/1.6.12/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/gyl_coding/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/gyl_coding/css/my.css">
+    
+    <style type="text/css">
+        
+            
+            code[class*="language-"],
+            pre[class*="language-"] {
+                white-space: pre !important;
+            }
+
+        
+    </style>
+
+    <script src="https://ajax.aspnetcdn.com/ajax/jquery/jquery-2.1.4.min.js"></script>
+    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
+    
+    <script>
+        var _hmt = _hmt || [];
+        (function () {
+            var hm = document.createElement("script");
+            hm.src = "https://hm.baidu.com/hm.js?46e79e71af0709a5b9106bf20cecc493";
+            var s = document.getElementsByTagName("script")[0];
+            s.parentNode.insertBefore(hm, s);
+        })();
+    </script>
+
+    
+    
+        <script>
+            (function(){
+                var bp = document.createElement('script');
+                var curProtocol = window.location.protocol.split(':')[0];
+                if (curProtocol === 'https') {
+                    bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';        
+                }
+                else {
+                    bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+                }
+                var s = document.getElementsByTagName("script")[0];
+                s.parentNode.insertBefore(bp, s);
+            })();
+        </script>
+    
+
+<link rel="stylesheet" href="/gyl_coding/css/prism-tomorrow.css" type="text/css">
+<link rel="stylesheet" href="/gyl_coding/css/prism-line-numbers.css" type="text/css"></head>
+
+    <body>
+
+        <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/gyl_coding/" class="waves-effect waves-light">
+                    
+<!--                    <img src="/gyl_coding/medias/logo.png" class="logo-img" alt="LOGO">-->
+                    
+                    <span class="logo-span">Gongylの驿站</span>
+                </a>
+            </div>
+            
+
+
+<!-- <a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fa fa-navicon"></i></a>
+<ul class="right">
+    
+    <li class="hide-on-med-and-down">
+        <a href="/gyl_coding/" class="waves-effect waves-light">
+            
+            <i class="fa fa-home"></i>
+            
+            <span>首页</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="javascript:;" class="waves-effect waves-light">
+            
+            <i class="fa fa-github"></i>
+            
+            <span>我的开源</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/gyl_coding/categories" class="waves-effect waves-light">
+            
+            <i class="fa fa-bookmark"></i>
+            
+            <span>分类</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/gyl_coding/archives" class="waves-effect waves-light">
+            
+            <i class="fa fa-archive"></i>
+            
+            <span>归档</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/gyl_coding/AV" class="waves-effect waves-light">
+            
+            <i class="fa fa-music"></i>
+            
+            <span>视听</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/gyl_coding/about" class="waves-effect waves-light">
+            
+            <i class="fa fa-user-circle-o"></i>
+            
+            <span>关于我</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/gyl_coding/contact" class="waves-effect waves-light">
+            
+            <i class="fa fa-envelope"></i>
+            
+            <span>留言板</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/gyl_coding/friends" class="waves-effect waves-light">
+            
+            <i class="fa fa-address-book"></i>
+            
+            <span>友情链接</span>
+        </a>
+    </li>
+    
+    <li>
+        <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+            <i id="searchIcon" class="fa fa-search" title="搜索"></i>
+        </a>
+    </li>
+</ul> -->
+
+<!-- 支持二级菜单特性 Gongyl shw2018 modify 2019.09.17  -->
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fa fa-navicon"></i></a>
+<ul class="right nav-menu">
+    
+      <li class="hide-on-med-and-down nav-item" >
+
+        
+            <a href="/gyl_coding/" class="waves-effect waves-light">
+              
+                <i class="fa fa-home"></i>
+              
+              <span>首页</span>
+            </a>
+
+            
+      </li>
+    
+      <li class="hide-on-med-and-down nav-item" >
+
+        
+              <a href="javascript:;" class="waves-effect waves-light">
+                
+                  <i class="fa fa-github"></i>
+                
+                <span>我的开源</span>
+                <i class="fa fa-chevron-down" aria-hidden="true"></i>
+              </a>
+
+            <ul class="sub-nav menus_item_child ">
+              
+                <li> 
+                  <a href="/gyl_coding/opensource/minus-one/" >
+                    
+                      <i class="fa fa-fw fa-columns"></i>
+                    
+                    <span>MinusOne</span>
+                  </a>
+                </li>
+              
+                <li> 
+                  <a href="/gyl_coding/opensource/max-desktop/" >
+                    
+                      <i class="fa fa-fw fa-desktop"></i>
+                    
+                    <span>MaxDesktop</span>
+                  </a>
+                </li>
+               
+            </ul>
+          
+      </li>
+    
+      <li class="hide-on-med-and-down nav-item" >
+
+        
+            <a href="/gyl_coding/categories" class="waves-effect waves-light">
+              
+                <i class="fa fa-bookmark"></i>
+              
+              <span>分类</span>
+            </a>
+
+            
+      </li>
+    
+      <li class="hide-on-med-and-down nav-item" >
+
+        
+            <a href="/gyl_coding/archives" class="waves-effect waves-light">
+              
+                <i class="fa fa-archive"></i>
+              
+              <span>归档</span>
+            </a>
+
+            
+      </li>
+    
+      <li class="hide-on-med-and-down nav-item" >
+
+        
+            <a href="/gyl_coding/AV" class="waves-effect waves-light">
+              
+                <i class="fa fa-music"></i>
+              
+              <span>视听</span>
+            </a>
+
+            
+      </li>
+    
+      <li class="hide-on-med-and-down nav-item" >
+
+        
+            <a href="/gyl_coding/about" class="waves-effect waves-light">
+              
+                <i class="fa fa-user-circle-o"></i>
+              
+              <span>关于我</span>
+            </a>
+
+            
+      </li>
+    
+      <li class="hide-on-med-and-down nav-item" >
+
+        
+            <a href="/gyl_coding/contact" class="waves-effect waves-light">
+              
+                <i class="fa fa-envelope"></i>
+              
+              <span>留言板</span>
+            </a>
+
+            
+      </li>
+    
+      <li class="hide-on-med-and-down nav-item" >
+
+        
+            <a href="/gyl_coding/friends" class="waves-effect waves-light">
+              
+                <i class="fa fa-address-book"></i>
+              
+              <span>友情链接</span>
+            </a>
+
+            
+      </li>
+    
+
+    <li>
+        <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+            <i id="searchIcon" class="fa fa-search" title="搜索"></i>
+        </a>
+    </li>
+
+</ul>
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+    <div class="mobile-head bg-color">
+        
+        <img src="/gyl_coding/medias/logo.png" class="logo-img circle responsive-img">
+        
+        <div class="logo-name">Gongylの驿站</div>
+        <div class="logo-desc">
+            
+            Java后端开发 | 网站搭建 | 计算机视觉
+            
+        </div>
+    </div>
+
+    
+
+    <ul class="menu-list mobile-menu-list">
+        
+        
+        <li>
+            <a href="/gyl_coding/" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-home"></i>
+                
+                首页
+            </a>
+        </li>
+        
+        
+        
+        <li class="m-nav-item">
+            <a href="javascript:;" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-github"></i>
+                
+                我的开源
+                <span class="m-icon"><i class="fa fa-chevron-right"></i></span>
+            </a>
+            <ul>
+                
+                <li>
+                    <a href="/gyl_coding/opensource/minus-one/" class="waves-effect waves-light">
+                        
+                        <i class="fa fa-fw fa-columns"></i>
+                        
+                        <span>MinusOne</span>
+                    </a>
+                </li>
+                
+                <li>
+                    <a href="/gyl_coding/opensource/max-desktop/" class="waves-effect waves-light">
+                        
+                        <i class="fa fa-fw fa-desktop"></i>
+                        
+                        <span>MaxDesktop</span>
+                    </a>
+                </li>
+                
+            </ul>
+        </li>
+        
+        
+        
+        <li>
+            <a href="/gyl_coding/categories" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-bookmark"></i>
+                
+                分类
+            </a>
+        </li>
+        
+        
+        
+        <li>
+            <a href="/gyl_coding/archives" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-archive"></i>
+                
+                归档
+            </a>
+        </li>
+        
+        
+        
+        <li>
+            <a href="/gyl_coding/AV" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-music"></i>
+                
+                视听
+            </a>
+        </li>
+        
+        
+        
+        <li>
+            <a href="/gyl_coding/about" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-user-circle-o"></i>
+                
+                关于我
+            </a>
+        </li>
+        
+        
+        
+        <li>
+            <a href="/gyl_coding/contact" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-envelope"></i>
+                
+                留言板
+            </a>
+        </li>
+        
+        
+        
+        <li>
+            <a href="/gyl_coding/friends" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-address-book"></i>
+                
+                友情链接
+            </a>
+        </li>
+        
+        
+        
+        <li><div class="divider"></div></li>
+        <li>
+            <a href="https://github.com/shw2018/hexo-blog-fly" class="waves-effect waves-light" target="_blank">
+                <i class="fa fa-github-square fa-fw"></i>Fork Me
+            </a>
+        </li>
+        
+    </ul>
+
+   
+   
+<!-- 支持二级菜单特性 Gongyl shw2018 modify 2019.09.17  -->
+<!-- <ul class="menu-list mobile-menu-list">
+    
+        <li class="m-nav-item">
+                
+                    <a href="/gyl_coding/" class="waves-effect waves-light">
+                        
+                        <i class="fa fa-fw fa-home"></i>
+                        
+                        首页
+                    </a>
+              
+            </li>
+        
+        <li class="m-nav-item">
+                
+                    <a href="javascript:;">
+                            
+                            <i class="fa fa-fw fa-github"></i>
+                            
+                            我的开源
+                            <span class="m-icon"><i class="fa fa-chevron-right"></i></span>
+                    </a>
+                <ul>
+                  
+                    <li> 
+                      <a href="/gyl_coding/opensource/minus-one/" >
+                           
+                            <i class="fa fa-columns" style="left: 18px; position: absolute;"></i>
+                       
+                       <span>MinusOne</span>
+                      </a>
+                    </li>
+                  
+                    <li> 
+                      <a href="/gyl_coding/opensource/max-desktop/" >
+                           
+                            <i class="fa fa-desktop" style="left: 18px; position: absolute;"></i>
+                       
+                       <span>MaxDesktop</span>
+                      </a>
+                    </li>
+                   
+                </ul>
+              
+            </li>
+        
+        <li class="m-nav-item">
+                
+                    <a href="/gyl_coding/categories" class="waves-effect waves-light">
+                        
+                        <i class="fa fa-fw fa-bookmark"></i>
+                        
+                        分类
+                    </a>
+              
+            </li>
+        
+        <li class="m-nav-item">
+                
+                    <a href="/gyl_coding/archives" class="waves-effect waves-light">
+                        
+                        <i class="fa fa-fw fa-archive"></i>
+                        
+                        归档
+                    </a>
+              
+            </li>
+        
+        <li class="m-nav-item">
+                
+                    <a href="/gyl_coding/AV" class="waves-effect waves-light">
+                        
+                        <i class="fa fa-fw fa-music"></i>
+                        
+                        视听
+                    </a>
+              
+            </li>
+        
+        <li class="m-nav-item">
+                
+                    <a href="/gyl_coding/about" class="waves-effect waves-light">
+                        
+                        <i class="fa fa-fw fa-user-circle-o"></i>
+                        
+                        关于我
+                    </a>
+              
+            </li>
+        
+        <li class="m-nav-item">
+                
+                    <a href="/gyl_coding/contact" class="waves-effect waves-light">
+                        
+                        <i class="fa fa-fw fa-envelope"></i>
+                        
+                        留言板
+                    </a>
+              
+            </li>
+        
+        <li class="m-nav-item">
+                
+                    <a href="/gyl_coding/friends" class="waves-effect waves-light">
+                        
+                        <i class="fa fa-fw fa-address-book"></i>
+                        
+                        友情链接
+                    </a>
+              
+            </li>
+        
+
+        
+        <li><div class="divider"></div></li>
+        <li>
+            <a href="https://github.com/shw2018/hexo-blog-fly" class="waves-effect waves-light" target="_blank">
+                <i class="fa fa-github-square fa-fw"></i>Fork Me
+            </a>
+        </li>
+        
+    </ul> -->
+
+</div>
+
+        </div>
+
+        
+            <style>
+    .nav-transparent .github-corner {
+        display: none !important;
+    }
+
+    .github-corner {
+        position: absolute;
+        z-index: 10;
+        top: 0;
+        right: 0;
+        border: 0;
+        transform: scale(1.1);
+    }
+
+    .github-corner svg {
+        color: #0f9d58;
+        fill: #fff;
+        height: 64px;
+        width: 64px;
+    }
+
+    .github-corner:hover .octo-arm {
+        animation: a 0.56s ease-in-out;
+    }
+
+    .github-corner .octo-arm {
+        animation: none;
+    }
+
+    @keyframes a {
+        0%,
+        to {
+            transform: rotate(0);
+        }
+        20%,
+        60% {
+            transform: rotate(-25deg);
+        }
+        40%,
+        80% {
+            transform: rotate(10deg);
+        }
+    }
+</style>
+
+<a href="https://github.com/shw2018/hexo-blog-fly" class="github-corner tooltipped hide-on-med-and-down" target="_blank"
+   data-tooltip="Fork Me" data-position="left" data-delay="50">
+    <svg viewBox="0 0 250 250" aria-hidden="true">
+        <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path>
+        <path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2"
+              fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path>
+        <path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z"
+              fill="currentColor" class="octo-body"></path>
+    </svg>
+</a>
+        
+    </nav>
+
+</header>
+
+        
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/gyl_coding/medias/banner/6.jpg')">
+    <div class="container">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <div class="description center-align post-title">
+                        MinusOne · 灵动负一屏
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<link rel="stylesheet" href="/gyl_coding/libs/tocbot/tocbot.css">
+
+<main class="post-container content">
+    <div class="row">
+        <div id="main-content" class="col s12 m12 l9">
+            <div id="artDetail">
+                <div class="card readme-card">
+                    <div class="readme-toolbar">
+                        <span class="readme-file-tag">
+                            <i class="fa fa-book"></i>&nbsp;README.md
+                        </span>
+                        <div class="readme-actions">
+                            
+                            <a href="https://github.com/gyl-coding/MinusOne" target="_blank" rel="noopener" class="readme-btn readme-btn-primary">
+                                <i class="fa fa-github"></i>&nbsp;GitHub 仓库
+                            </a>
+                            
+                            
+                            <a href="https://github.com/gyl-coding/MinusOne/releases/latest" target="_blank" rel="noopener" class="readme-btn">
+                                <i class="fa fa-download"></i>&nbsp;GitHub 下载
+                            </a>
+                            
+                            
+                            <a href="https://gitee.com/gyl_coding/minus-one/releases" target="_blank" rel="noopener" class="readme-btn">
+                                <i class="fa fa-cloud-download"></i>&nbsp;Gitee 国内镜像
+                            </a>
+                            
+                            
+                            <a href="/gyl_coding/minusone.html" class="readme-btn">
+                                <i class="fa fa-file-text-o"></i>&nbsp;博客介绍
+                            </a>
+                            
+                        </div>
+                    </div>
+                    <hr class="clearfix" style="margin: 0;">
+                    <div class="card-content article-card-content">
+                        <div id="readmeContent" class="readme-markdown">
+                            <div align="center">
+  <img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/opensource/minus-one/logo.svg" width="92" height="92" alt="MinusOne">
+
+  <h1>MinusOne · 灵动负一屏</h1>
+
+  <p>Windows 桌面最右侧的一块轻盈毛玻璃负一屏：时钟、天气、日历、系统占用、正在播放、剪切板、局域网快传，一屏尽收眼底。<br>
+  鼠标轻扫屏幕右边缘即滑出，移开自动收起，也可以贴合桌面底层常驻。</p>
+
+  <p>
+    <a href="https://gitee.com/gyl_coding/minus-one/releases" target="_blank" rel="noopener">国内下载 (Gitee)</a>
+    ·
+    <a href="https://gitee.com/gyl_coding/minus-one/raw/release/MinusOne-Setup-win-x64.exe" target="_blank" rel="noopener">免登录直连 .exe</a>
+    ·
+    <a href="https://github.com/gyl-coding/MinusOne/releases/latest" target="_blank" rel="noopener">GitHub Releases</a>
+    ·
+    <a href="#目前开放的组件与功能一览">14 款组件一览</a>
+    ·
+    <a href="#用户交流群">用户交流群</a>
+    ·
+    <a href="https://github.com/gyl-coding/MinusOne/blob/main/AGENT.md" target="_blank" rel="noopener">开发文档</a>
+  </p>
+
+  <p>
+    <img alt="Version" src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="https://img.shields.io/github/v/release/gyl-coding/MinusOne?label=version">
+    <img alt="Platform" src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078D4">
+    <img alt="Tauri" src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="https://img.shields.io/badge/Tauri-2.0%20(Rust)-FFC131">
+    <img alt="Zero Runtime" src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="https://img.shields.io/badge/.NET-免运行库单文件-22C55E">
+    <img alt="License" src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="https://img.shields.io/badge/license-AGPL--3.0-blue">
+    <img alt="Gitee" src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="https://img.shields.io/badge/mirror-Gitee-C71D23">
+  </p>
+
+  <a href="/gyl_coding/medias/opensource/minus-one/hero.webp">
+    <img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/opensource/minus-one/hero.webp" width="840" alt="MinusOne 灵动负一屏在 Windows 桌面右侧展示：时钟、快捷开关、电量、天气堆叠、专注计时、正在播放黑胶歌词频谱、日历与系统占用">
+  </a>
+
+  <p>如果它帮你少按了几次 <code>Win + D</code>，欢迎点个 ⭐ <b>Star</b>。</p>
+</div>
+
+<h2 id="这是什么"><a href="#这是什么" class="headerlink" title="这是什么"></a>这是什么</h2><p>MinusOne 是一款面向 Windows 10 / 11 的轻量级桌面负一屏。采用原生 Rust + Tauri v2 单文件架构，<strong>免管理员权限、免安装 <code>.NET</code> 运行库、零内核驱动、零全局键鼠钩子</strong>；所有小组件运行在同一容器内，面板收起后自动休眠停表——常驻桌面对续航和性能几乎零感知。</p>
+<details>
+<summary><b>为什么做它</b></summary>
+
+<p>桌面上真正缺的不是又一个弹窗，而是一块「抬眼就能看到」的地方：几点了、今天农历和节假日、天气变化、CPU 与网速、正在播放的歌词、刚复制的剪贴板记录、手机传过来的文件。</p>
+<p>系统自带小组件需要联网和账号且常驻广告，第三方工具动辄占用数百 MB 内存。MinusOne 把全部数据留在本地，做成免运行库、按需加载的纯净负一屏——放在屏幕最右侧，用时滑出、用完即收。</p>
+</details>
+
+<h2 id="三种使用场景自动切换"><a href="#三种使用场景自动切换" class="headerlink" title="三种使用场景自动切换"></a>三种使用场景自动切换</h2><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>表现</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>平时在桌面</td>
+<td>贴合桌面图标层常驻，<code>Win + D</code> 返回桌面也不会被隐藏，抬眼即看</td>
+</tr>
+<tr>
+<td>使用全屏 / 最大化软件</td>
+<td>鼠标移到屏幕最右边缘丝滑滑出，移开自动收起，无需频繁 <code>Alt + Tab</code></td>
+</tr>
+<tr>
+<td>全屏游戏</td>
+<td>自动识别真实全屏游戏并静默不打扰；浏览器、IDE、播放器等普通全屏照常唤出</td>
+</tr>
+</tbody></table>
+<h2 id="堆叠、通知接管与自由定制"><a href="#堆叠、通知接管与自由定制" class="headerlink" title="堆叠、通知接管与自由定制"></a>堆叠、通知接管与自由定制</h2><ul>
+<li><strong>同尺寸自由堆叠</strong>：编辑模式下将同尺寸小组件拖到一起即可合并堆叠，鼠标悬停滚轮单步平滑淡出切换，兼顾信息密度与桌面整洁。</li>
+<li><strong>Windows 系统通知接管</strong>：可将系统通知统一收拢至负一屏与屏幕边缘毛玻璃悬浮卡片，<strong>自动提取来源 App 原生图标</strong>，按应用分组折叠展开，点击通知直达对应应用。</li>
+<li><strong>深浅色与微透毛玻璃</strong>：支持深色、浅色、跟随系统三模式，以及 <code>0% ~ 100%</code> 小组件透明背景调节（默认 <code>10%</code> 轻盈微透毛玻璃），开启「透明背景」可完全隐藏底板让卡片直接悬浮于壁纸之上。</li>
+<li><strong>四档尺寸与多列扩展</strong>：组件支持按钮换档或右下角拖拽缩放；免费版支持 2~3 列，激活 Pro 可解锁多列扩展、组件堆叠、通知分组自定义等进阶体验。</li>
+</ul>
+<p align="center">
+  <img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/opensource/minus-one/panel-dark.webp" width="320" alt="深色模式下的 MinusOne 负一屏">
+  <img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/opensource/minus-one/panel-light.webp" width="320" alt="浅色模式下的 MinusOne 负一屏">
+</p>
+
+<p align="center">
+  <img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/opensource/minus-one/settings.webp" width="360" alt="MinusOne 设置面板：主题、列数滑块、透明背景、组件堆叠与系统通知接管">
+</p>
+
+<h2 id="一直开着也不心疼"><a href="#一直开着也不心疼" class="headerlink" title="一直开着也不心疼"></a>一直开着也不心疼</h2><p>所有 14 款组件均为纯 Web 按需插件（<code>plugin.json</code> + <code>widget.js</code>）。未添加到面板的组件<strong>不加载、不执行、零内存占用</strong>；面板收起隐藏后自动暂停一切轮询与动画，日志系统仅在异常或风险点懒落盘，日常使用对磁盘与 CPU 几乎零负担。</p>
+<p align="center"><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/opensource/minus-one/memory.webp" width="820" alt="任务管理器低资源占用参考：空闲 CPU 趋近 0%，电源使用情况非常低"></p>
+
+<h2 id="下载安装"><a href="#下载安装" class="headerlink" title="下载安装"></a>下载安装</h2><ol>
+<li><strong>国内直连（推荐）</strong>：前往 <a href="https://gitee.com/gyl_coding/minus-one/releases" target="_blank" rel="noopener">Gitee 发行版</a>，或直接下载一键安装程序 <a href="https://gitee.com/gyl_coding/minus-one/raw/release/MinusOne-Setup-win-x64.exe" target="_blank" rel="noopener">MinusOne-Setup-win-x64.exe</a>（仅约 3.8 MB，双击即装，升级自动保留配置与激活状态）。</li>
+<li><strong>GitHub 渠道</strong>：前往 <a href="https://github.com/gyl-coding/MinusOne/releases/latest" target="_blank" rel="noopener">GitHub Releases</a>，提供安装版 <code>.exe</code> 与绿色便携版 <code>.zip</code>。</li>
+<li><strong>快速上手</strong>：安装完成后，鼠标滑至屏幕最右边缘即可呼出；托盘左键单击开合面板，右键菜单可随时进入编辑模式、设置、查看异常日志。</li>
+<li><strong>内置自动更新</strong>：支持按 1 小时 / 12 小时 / 1 天自动检查新版本并静默下载，一键点击完成升级。</li>
+</ol>
+<blockquote>
+<p>运行环境：Windows 10 (19041+) / Windows 11 x64，免安装 <code>.NET</code> 运行库，开箱即用；开机自启默认关闭，可按需在设置中开启。</p>
+</blockquote>
+<details>
+<summary><b>常见问题排查</b></summary>
+
+<ul>
+<li><strong>精简版系统缺少 WebView2</strong>：Windows 10 / 11 默认内置 Edge WebView2；若极简系统缺失，安装程序会提示补充安装。</li>
+<li><strong>重复点击图标没反应</strong>：MinusOne 为单实例应用，请查看系统托盘图标；右键「打开日志文件」可快速定位 <code>MinusOne.log</code>（仅在出现异常或警告时才会生成记录）。</li>
+<li><strong>全屏时不弹出</strong>：全屏游戏会自动静默防打扰，可在设置中关闭「游戏模式」测试。</li>
+<li><strong>彻底卸载</strong>：运行安装目录下的 <code>卸载-MinusOne.bat</code>，如需清空个人配置再删除目录内的 <code>Data\</code> 与 <code>Plugins\</code> 即可。</li>
+</ul>
+</details>
+
+<h2 id="数据都在本地"><a href="#数据都在本地" class="headerlink" title="数据都在本地"></a>数据都在本地</h2><p>个人设置、便签、剪贴板历史、歌词缓存与离线授权文件全部保存在安装目录的 <code>Data\</code> 下，不向系统盘散落隐私文件；Pro 授权采用纯离线 ECDSA 签名与本机 DPAPI 加密，无需联网验证。</p>
+<h2 id="目前开放的组件与功能一览"><a href="#目前开放的组件与功能一览" class="headerlink" title="目前开放的组件与功能一览"></a>目前开放的组件与功能一览</h2><p>目前已全部开放 <strong>14 款独立按需加载的小组件</strong>，每款组件均完整适配 <strong>细 (<code>148×66</code>) / 小 (<code>148×148</code>) / 中 (<code>312×148</code>) / 大 (<code>312×312</code>)</strong> 四档尺寸，可自由组合摆放或同尺寸堆叠：</p>
+<table>
+<thead>
+<tr>
+<th>组件名称</th>
+<th>支持尺寸</th>
+<th>默认尺寸</th>
+<th>提供的核心功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>时钟</strong></td>
+<td>细 / 小 / 中 / 大</td>
+<td>细</td>
+<td>数字与拟真表盘双模式切换，内置农历、二十四节气、多时区世界时钟与秒表</td>
+</tr>
+<tr>
+<td><strong>天气</strong></td>
+<td>细 / 小 / 中 / 大</td>
+<td>中</td>
+<td>实时温度与随天气变化的光晕渐变、逐小时预报与降水概率、未来 5 日温度区间条；支持卡片内搜城切换与点击刷新动效</td>
+</tr>
+<tr>
+<td><strong>日历</strong></td>
+<td>细 / 小 / 中 / 大</td>
+<td>中</td>
+<td>月历视图与今日高亮，内置农历、节气、法定节假日「休 / 班」角标与节假日倒计时，支持外部标准 <code>.ics</code> 日历订阅</td>
+</tr>
+<tr>
+<td><strong>正在播放</strong></td>
+<td>细 / 小 / 中 / 大</td>
+<td>中</td>
+<td>联动系统媒体会话（汽水 / 酷狗 / QQ / 网易云 / 洛雪 / Spotify / 浏览器等），支持黑胶唱片唱臂动画、底部动态音频律动频谱、本地缓存直读 + 四源在线同步歌词匹配、进度条拖拽定位与多音源历史切换</td>
+</tr>
+<tr>
+<td><strong>系统占用</strong></td>
+<td>细 / 小 / 中 / 大</td>
+<td>中</td>
+<td>零内核驱动实时监控 CPU、GPU、内存、磁盘占用及实时上下行网速与磁盘读写速率</td>
+</tr>
+<tr>
+<td><strong>快捷开关</strong></td>
+<td>细 / 小 / 中 / 大</td>
+<td>细</td>
+<td>一键切换 Wi-Fi、蓝牙、静音/音量、防休眠常亮、专注勿扰，支持一键清理内存与常用系统快捷动作</td>
+</tr>
+<tr>
+<td><strong>电量</strong></td>
+<td>细 / 小 / 中 / 大</td>
+<td>小</td>
+<td>环形展示本机电池余量、充电状态与预计续航，自动发现并翻页查看已连接蓝牙耳机、鼠标、键盘等外设电量</td>
+</tr>
+<tr>
+<td><strong>剪切板</strong></td>
+<td>细 / 小 / 中 / 大</td>
+<td>中</td>
+<td>零钩子监听系统剪切板历史（文本、图片缩略图、文件），本地保存最近 50 条记录，支持置顶与一键复制回填</td>
+</tr>
+<tr>
+<td><strong>局域网快传</strong></td>
+<td>细 / 小 / 中 / 大</td>
+<td>中</td>
+<td>兼容 LocalSend v2 协议自动发现局域网设备互传，内置手机浏览器免安装直传网页，纯局域网通信零外网上传</td>
+</tr>
+<tr>
+<td><strong>专注计时</strong></td>
+<td>细 / 小 / 中 / 大</td>
+<td>小</td>
+<td>交互式番茄专注计时器（左键开始 / 暂停、右键重置），支持自定义时长、循环轮次统计与到期通知提醒</td>
+</tr>
+<tr>
+<td><strong>提醒事项</strong></td>
+<td>细 / 小 / 中 / 大</td>
+<td>中</td>
+<td>轻量待办清单，支持快速添加、定时提醒、点击勾选完成与本地自动持久化</td>
+</tr>
+<tr>
+<td><strong>备忘录</strong></td>
+<td>细 / 小 / 中 / 大</td>
+<td>中</td>
+<td>桌面快速便签本，输入内容防抖自动落盘到本地独立配置，小尺寸自动切换清爽预览</td>
+</tr>
+<tr>
+<td><strong>回忆</strong></td>
+<td>细 / 小 / 中 / 大</td>
+<td>大</td>
+<td>读取本地「图片\MinusOne」或自定义精选照片生成圆角回忆墙，定时柔和轮播并生成本地缩略图缓存</td>
+</tr>
+<tr>
+<td><strong>快捷启动</strong></td>
+<td>细 / 小 / 中 / 大</td>
+<td>小</td>
+<td>常用应用、文件夹、网址桌面宫格入口，自动提取高清原生应用图标，点击一键直达</td>
+</tr>
+</tbody></table>
+<p align="center">
+  <img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/opensource/minus-one/d-weather.webp" width="265" alt="天气组件：逐小时预报、降水概率与明天概览">
+  <img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/opensource/minus-one/d-sys.webp" width="265" alt="系统占用组件：CPU/内存环形与实时网速">
+  <img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/opensource/minus-one/d-music.webp" width="265" alt="正在播放大组件：黑胶唱臂、同步歌词与动态音频频谱">
+</p>
+
+<h2 id="用户交流群"><a href="#用户交流群" class="headerlink" title="用户交流群"></a>用户交流群</h2><p>欢迎进群反馈问题、分享桌面搭配或提出新组件想法，也可以直接加作者微信或提交 Issue。</p>
+<table align="center">
+  <tbody><tr>
+    <td align="center">
+      <img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/opensource/minus-one/qr-group.png" width="240" alt="MinusOne 微信用户交流群二维码"><br>
+      <b>用户交流群</b>
+    </td>
+    <td align="center">
+      <img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/opensource/minus-one/qr-author.png" width="240" alt="作者微信二维码"><br>
+      <b>作者微信</b>
+    </td>
+  </tr>
+</tbody></table>
+
+<p align="center"><sub>微信群二维码存在有效期限制，若过期请在 <a href="https://github.com/gyl-coding/MinusOne/issues" target="_blank" rel="noopener">GitHub Issues</a> 或 <a href="https://gitee.com/gyl_coding/minus-one/issues" target="_blank" rel="noopener">Gitee Issues</a> 留言更新。</sub></p>
+
+<h2 id="参与贡献与许可"><a href="#参与贡献与许可" class="headerlink" title="参与贡献与许可"></a>参与贡献与许可</h2><ul>
+<li>想开发自定义小组件或参与项目共建，请查阅 <a href="https://github.com/gyl-coding/MinusOne/blob/main/AGENT.md" target="_blank" rel="noopener">开发与插件架构规范（AGENT.md）</a>。</li>
+<li>本项目基于 <a href="https://github.com/gyl-coding/MinusOne/blob/main/LICENSE" target="_blank" rel="noopener">AGPL-3.0</a> 开源许可发布。</li>
+</ul>
+<script>
+        document.querySelectorAll('.github-emoji')
+          .forEach(el => {
+            if (!el.dataset.src) { return; }
+            const img = document.createElement('img');
+            img.style = 'display:none !important;';
+            img.src = el.dataset.src;
+            img.addEventListener('error', () => {
+              img.remove();
+              el.style.color = 'inherit';
+              el.style.backgroundImage = 'none';
+              el.style.background = 'none';
+            });
+            img.addEventListener('load', () => {
+              img.remove();
+            });
+            document.body.appendChild(img);
+          });
+      </script>
+                        </div>
+                    </div>
+                </div>
+
+                
+                    <div class="card giscus-card" data-aos="fade-up">
+    <div class="card-content">
+        <script src="https://giscus.app/client.js"
+                data-repo="gyl-coding/gyl_coding"
+                data-repo-id="R_kgDOOfbG0A"
+                data-category="Announcements"
+                data-category-id="DIC_kwDOOfbG0M4DDM-y"
+                data-mapping="pathname"
+                data-strict="0"
+                data-reactions-enabled="1"
+                data-emit-metadata="0"
+                data-input-position="bottom"
+                data-theme="preferred_color_scheme"
+                data-lang="zh-CN"
+                crossorigin="anonymous"
+                async>
+        </script>
+    </div>
+</div>
+
+                
+            </div>
+        </div>
+
+        
+        <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+            <div class="toc-widget">
+                <div class="toc-title"><i class="fa fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+                <div id="toc-content"></div>
+            </div>
+        </div>
+        
+    </div>
+</main>
+
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fa fa-list"></i>
+    </a>
+</div>
+
+
+<script src="/gyl_coding/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        // 仅对外部链接设置新标签页打开，保留页内 #anchor 跳转
+        $('#readmeContent a[href]').each(function () {
+            var href = $(this).attr('href') || '';
+            if (/^https?:\/\//i.test(href)) {
+                $(this).attr('target', '_blank').attr('rel', 'noopener noreferrer');
+            }
+        });
+
+        // 展开 <details> 时触发懒加载图片检查
+        $('#readmeContent details').on('toggle', function () {
+            if (window.imageLazyLoadSetting && typeof window.imageLazyLoadSetting.processImages === 'function') {
+                window.imageLazyLoadSetting.processImages(true);
+            }
+        });
+
+        
+        var headingSelector = 'h1, h2, h3, h4, h5';
+        var i = 0;
+        var tocHeading = 'toc-heading-';
+
+        // 保留原始中文/英文 id 作为锚点 span，避免覆盖破坏 README 页内跳转链接
+        $('#readmeContent').find(headingSelector).each(function () {
+            var origId = $(this).attr('id');
+            if (origId && origId.indexOf(tocHeading) !== 0) {
+                $('<span class="readme-anchor-target"></span>').attr('id', origId).insertBefore(this);
+            }
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#readmeContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            headingSelector: headingSelector
+        });
+
+        var tocHeight = parseInt($(window).height() * 0.4 - 64);
+        var $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            var scroll = $(window).scrollTop();
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        var expandedClass = 'expanded';
+        var $tocAside = $('#toc-aside');
+        var $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).slideUp(400);
+                $mainContent.removeClass('l9').addClass('l12');
+            } else {
+                $tocAside.addClass(expandedClass).slideDown(400);
+                $mainContent.removeClass('l12').addClass('l9');
+            }
+        });
+        
+        
+    });
+</script>
+
+        <footer class="page-footer bg-color">
+    <div class="container row center-align">
+        <div class="col s12 m8 l8 copy-right">
+            <a href="https://sunhwee.com/posts/6e8839eb.html#toc-heading-14" target="_blank">Copyright&copy; 2022 Gongyl.</a>
+
+
+            <br>
+            <span id="sitetime"></span><span class="my-face">ღゝ◡╹)ノ♡</span>
+            <br>
+
+            
+
+            
+                    
+                        <span id="busuanzi_container_site_pv" style='display:none'></span>
+                        总访问量: <span id="busuanzi_value_site_pv" class="white-color"></span>
+                    
+        
+                    
+                        <span id="busuanzi_container_site_uv" style='display:none'></span>
+                        人次&nbsp; | &nbsp;访客人数: <span id="busuanzi_value_site_uv" class="white-color"></span> 人
+                    
+    
+            
+
+            
+                &nbsp; | &nbsp;字数统计:&nbsp;
+                <span class="white-color">37.1k</span> 字
+            
+
+            
+            <br>
+
+        </div>
+
+        <div class="col s12 m4 l4 social-link social-statis">
+
+
+
+
+
+
+
+
+
+
+    <a href="/gyl_coding/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fa fa-rss"></i>
+    </a>
+</div>
+
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+<script language=javascript>
+    function siteTime() {
+        window.setTimeout("siteTime()", 1000);
+        var seconds = 1000;
+        var minutes = seconds * 60;
+        var hours = minutes * 60;
+        var days = hours * 24;
+        var years = days * 365;
+        var today = new Date();
+        var todayYear = today.getFullYear();
+        var todayMonth = today.getMonth() + 1;
+        var todayDate = today.getDate();
+        var todayHour = today.getHours();
+        var todayMinute = today.getMinutes();
+        var todaySecond = today.getSeconds();
+
+        /* Date.UTC() -- 返回date对象距世界标准时间(UTC)1970年1月1日午夜之间的毫秒数(时间戳)
+        year - 作为date对象的年份，为4位年份值
+        month - 0-11之间的整数，做为date对象的月份
+        day - 1-31之间的整数，做为date对象的天数
+        hours - 0(午夜24点)-23之间的整数，做为date对象的小时数
+        minutes - 0-59之间的整数，做为date对象的分钟数
+        seconds - 0-59之间的整数，做为date对象的秒数
+        microseconds - 0-999之间的整数，做为date对象的毫秒数 */
+
+        var t1 = Date.UTC(2022, 10, 01, 16, 00, 00); //北京时间2019-8-1 00:00:00
+        var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
+        var diff = t2 - t1;
+        var diffYears = Math.floor(diff / years);
+        var diffDays = Math.floor((diff / days) - diffYears * 365);
+        var diffHours = Math.floor((diff - (diffYears * 365 + diffDays) * days) / hours);
+        var diffMinutes = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours) / minutes);
+        var diffSeconds = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours - diffMinutes *
+            minutes) / seconds);
+        document.getElementById("sitetime").innerHTML = "本站已勉强运行 " + diffYears + " 年 " + diffDays + " 天 " + diffHours +
+            " 小时 " + diffMinutes + " 分钟 " + diffSeconds + " 秒" ;
+    } /*因为建站时间还没有一年，就将之注释掉了。需要的可以取消*/
+    siteTime();
+</script>
+
+
+
+
+
+
+        <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fa fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script src="/gyl_coding/js/search.js"></script>
+<script type="text/javascript">
+$(function () {
+    searchFunc("/gyl_coding/" + "search.xml", 'searchInput', 'searchResult');
+});
+</script>
+        <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fa fa-angle-up"></i>
+    </a>
+</div>
+
+
+        <script src="https://cdn.bootcss.com/materialize/1.0.0/js/materialize.min.js"></script>
+        <script src="https://cdn.bootcss.com/masonry/4.2.2/masonry.pkgd.min.js"></script>
+        <script src="https://cdn.bootcss.com/aos/3.0.0-beta.6/aos.js"></script>
+        <script src="https://cdn.bootcss.com/scrollprogress/3.0.2/scrollProgress.min.js"></script>
+        <script src="https://cdn.bootcss.com/lightgallery/1.6.12/js/lightgallery-all.min.js"></script>
+        <script src="/gyl_coding/js/matery.js"></script>
+
+        <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+
+        
+            <script src="/gyl_coding/libs/others/clicklove.js"></script>
+        
+
+        
+            <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+        
+
+        <!-- Gongyl shw2018 add 2019.08.28 -->
+        <script type="text/javascript">
+            var OriginTitile = document.title,
+                st;
+            document.addEventListener("visibilitychange", function () {
+                document.hidden ? (document.title = "See you again", clearTimeout(st)) : (document.title = "Nice to meet you"
+                    , st = setTimeout(function () {
+                        document.title = OriginTitile
+                    }, 3e3))
+            })
+        </script>
+
+        <!-- 鼠标点击烟花爆炸效果  Gongyl shw2018 add 2019.09.09 -->
+        
+
+        <!-- 背景雪花飘落特效Gongyl shw2018 add 2019.09.10 -->
+        
+
+        <!-- 鼠标点击文字特效 Gongyl shw2018 add 2019.09.10-->
+        
+
+        <!-- 背景雪花飘落特效 Gongyl shw2018 add 2019.09.10 -->
+        
+
+        <!-- 在线聊天工具  Gongyl shw2018 add 2019.09.11 -->
+        
+
+        <!-- 背景 canvas-nest  Gongyl shw 2018  add 2019.09.15-->
+        
+
+        <!-- 背景静止彩带  Gongyl shw 2018  add 2019.09.15-->
+        
+
+        <!-- 背景动态彩带 Gongyl shw 2018  add 2019.09.15-->
+        
+
+    <script src="/gyl_coding/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginRootPath":"live2dw/","pluginJsPath":"lib/","pluginModelPath":"assets/","tagMode":false,"log":false,"model":{"jsonPath":"/gyl_coding/live2dw/assets/wanko.model.json"},"display":{"position":"left","width":150,"height":200},"mobile":{"show":false},"react":{"opacity":0.7}});</script>
+        <style>
+            [bg-lazy] {
+                background-image: none !important;
+                background-color: #eee !important;
+            }
+        </style>
+        <script>
+            window.imageLazyLoadSetting = {
+                isSPA: false,
+                preloadRatio: 1,
+                processImages: null,
+            };
+        </script><script>window.addEventListener("load",function(){var t=/\.(gif|jpg|jpeg|tiff|png)$/i,r=/^data:image\/[a-z\d\-\.\+]+;base64,/;Array.prototype.slice.call(document.querySelectorAll("img[data-original]")).forEach(function(a){var e=a.parentNode;"A"===e.tagName&&(t.test(e.href)||r.test(e.href))&&(e.href=a.dataset.original)})});</script><script>(r=>{r.imageLazyLoadSetting.processImages=t;var a=r.imageLazyLoadSetting.isSPA,o=r.imageLazyLoadSetting.preloadRatio||1,d=i();function i(){var t=Array.prototype.slice.call(document.querySelectorAll("img[data-original]")),e=Array.prototype.slice.call(document.querySelectorAll("[bg-lazy]"));return t.concat(e)}function t(t){(a||t)&&(d=i());for(var e,n=0;n<d.length;n++)0<=(e=(e=d[n]).getBoundingClientRect()).bottom&&0<=e.left&&e.top<=(r.innerHeight*o||document.documentElement.clientHeight*o)&&(()=>{var t,e,a,o,i=d[n];e=function(){d=d.filter(function(t){return i!==t}),r.imageLazyLoadSetting.onImageLoaded&&r.imageLazyLoadSetting.onImageLoaded(i)},(t=i).dataset.loaded||(t.hasAttribute("bg-lazy")?(t.removeAttribute("bg-lazy"),e&&e()):(a=new Image,o=t.getAttribute("data-original"),a.onload=function(){t.src=o,t.removeAttribute("data-original"),t.setAttribute("data-loaded",!0),e&&e()},a.onerror=function(){t.removeAttribute("data-original"),t.setAttribute("data-loaded",!1),t.src=o},t.src!==o&&(a.src=o)))})()}function e(){clearTimeout(t.tId),t.tId=setTimeout(t,500)}t(),document.addEventListener("scroll",e),r.addEventListener("resize",e),r.addEventListener("orientationchange",e)})(this);</script></body>
+</html>
