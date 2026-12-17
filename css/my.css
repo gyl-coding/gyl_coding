@@ -228,9 +228,28 @@
     background: rgba(16, 185, 129, 0.11) !important;
 }
 
+#headNav .nav-menu li.nav-item ul.sub-nav > li > a.sub-nav-link .sub-nav-icon.sub-nav-logo {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    border-radius: 8px;
+    background-color: transparent !important;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease;
+}
+
 #headNav .nav-menu li.nav-item ul.sub-nav > li:hover > a.sub-nav-link .sub-nav-icon {
     background: #10b981;
     color: #ffffff;
+}
+
+#headNav .nav-menu li.nav-item ul.sub-nav > li:hover > a.sub-nav-link .sub-nav-icon.sub-nav-logo {
+    background-color: transparent !important;
+    transform: scale(1.06);
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.20);
 }
 
 #headNav .nav-menu li.nav-item ul.sub-nav > li:hover > a.sub-nav-link .sub-nav-title {
@@ -261,6 +280,18 @@
 
 .mobile-menu-list .m-nav-item ul li a {
     padding-left: 52px !important;
+}
+
+.mobile-menu-list .m-nav-item ul li a .m-sub-nav-logo {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    vertical-align: middle;
+    margin-right: 10px;
+    border-radius: 5px;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
 /* 开源项目 README 展示页样式 */
