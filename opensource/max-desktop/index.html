@@ -26,7 +26,7 @@
     <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/animate/animate.min.css">
     <link rel="stylesheet" type="text/css" href="https://cdn.bootcss.com/lightgallery/1.6.12/css/lightgallery.min.css">
     <link rel="stylesheet" type="text/css" href="/gyl_coding/css/matery.css">
-    <link rel="stylesheet" type="text/css" href="/gyl_coding/css/my.css">
+    <link rel="stylesheet" type="text/css" href="/gyl_coding/css/my.css?v=2026121702">
     
     <style type="text/css">
         
@@ -188,37 +188,47 @@
             
       </li>
     
-      <li class="hide-on-med-and-down nav-item" >
+      <li class="hide-on-med-and-down nav-item has-sub-nav" >
 
         
-              <a href="javascript:;" class="waves-effect waves-light">
+              <a  class="waves-effect waves-light nav-dropdown-trigger">
                 
                   <i class="fa fa-github"></i>
                 
                 <span>我的开源</span>
-                <i class="fa fa-chevron-down" aria-hidden="true"></i>
+                <i class="fa fa-angle-down nav-chevron" aria-hidden="true"></i>
               </a>
 
-            <ul class="sub-nav menus_item_child ">
+            <ul class="sub-nav menus_item_child">
               
-                <li> 
-                  <a href="/gyl_coding/opensource/minus-one/" >
+                <li>
+                  <a href="/gyl_coding/opensource/minus-one/" class="sub-nav-link">
                     
-                      <i class="fa fa-fw fa-columns"></i>
+                      <span class="sub-nav-icon"><i class="fa fa-columns"></i></span>
                     
-                    <span>MinusOne</span>
+                    <span class="sub-nav-text">
+                      <span class="sub-nav-title">MinusOne</span>
+                      
+                        <span class="sub-nav-desc">Windows 灵动毛玻璃负一屏</span>
+                      
+                    </span>
                   </a>
                 </li>
               
-                <li> 
-                  <a href="/gyl_coding/opensource/max-desktop/" >
+                <li>
+                  <a href="/gyl_coding/opensource/max-desktop/" class="sub-nav-link">
                     
-                      <i class="fa fa-fw fa-desktop"></i>
+                      <span class="sub-nav-icon"><i class="fa fa-desktop"></i></span>
                     
-                    <span>MaxDesktop</span>
+                    <span class="sub-nav-text">
+                      <span class="sub-nav-title">MaxDesktop</span>
+                      
+                        <span class="sub-nav-desc">Win11 最大化独立虚拟桌面</span>
+                      
+                    </span>
                   </a>
                 </li>
-               
+              
             </ul>
           
       </li>
@@ -665,9 +675,12 @@
             <div id="artDetail">
                 <div class="card readme-card">
                     <div class="readme-toolbar">
-                        <span class="readme-file-tag">
-                            <i class="fa fa-book"></i>&nbsp;README.md
-                        </span>
+                        <div class="readme-title-group">
+                            <span class="readme-file-tag">
+                                <i class="fa fa-book"></i>&nbsp;README.md
+                            </span>
+                            <span id="readmeSyncStatus" class="readme-sync-badge"></span>
+                        </div>
                         <div class="readme-actions">
                             
                             <a href="https://github.com/gyl-coding/windows-max-desktop" target="_blank" rel="noopener" class="readme-btn readme-btn-primary">
@@ -870,70 +883,230 @@
 
 
 <script src="/gyl_coding/libs/tocbot/tocbot.min.js"></script>
+<script src="/gyl_coding/libs/marked/marked.min.js"></script>
 <script>
     $(function () {
-        // 仅对外部链接设置新标签页打开，保留页内 #anchor 跳转
-        $('#readmeContent a[href]').each(function () {
-            var href = $(this).attr('href') || '';
-            if (/^https?:\/\//i.test(href)) {
-                $(this).attr('target', '_blank').attr('rel', 'noopener noreferrer');
-            }
-        });
-
-        // 展开 <details> 时触发懒加载图片检查
-        $('#readmeContent details').on('toggle', function () {
-            if (window.imageLazyLoadSetting && typeof window.imageLazyLoadSetting.processImages === 'function') {
-                window.imageLazyLoadSetting.processImages(true);
-            }
-        });
-
-        
+        var isTocEnable = true;
         var headingSelector = 'h1, h2, h3, h4, h5';
-        var i = 0;
         var tocHeading = 'toc-heading-';
 
-        // 保留原始中文/英文 id 作为锚点 span，避免覆盖破坏 README 页内跳转链接
-        $('#readmeContent').find(headingSelector).each(function () {
-            var origId = $(this).attr('id');
-            if (origId && origId.indexOf(tocHeading) !== 0) {
-                $('<span class="readme-anchor-target"></span>').attr('id', origId).insertBefore(this);
-            }
-            $(this).attr('id', tocHeading + (++i));
-        });
+        function enhanceReadmeDom() {
+            // 仅对外部链接设置新标签页打开，保留页内 #anchor 跳转
+            $('#readmeContent a[href]').each(function () {
+                var href = $(this).attr('href') || '';
+                if (/^https?:\/\//i.test(href)) {
+                    $(this).attr('target', '_blank').attr('rel', 'noopener noreferrer');
+                }
+            });
 
-        tocbot.init({
-            tocSelector: '#toc-content',
-            contentSelector: '#readmeContent',
-            headingsOffset: -($(window).height() * 0.4 - 45),
-            headingSelector: headingSelector
-        });
+            // 展开 <details> 时触发懒加载图片检查
+            $('#readmeContent details').off('toggle.readme').on('toggle.readme', function () {
+                if (window.imageLazyLoadSetting && typeof window.imageLazyLoadSetting.processImages === 'function') {
+                    window.imageLazyLoadSetting.processImages(true);
+                }
+            });
+        }
 
-        var tocHeight = parseInt($(window).height() * 0.4 - 64);
-        var $tocWidget = $('.toc-widget');
-        $(window).scroll(function () {
-            var scroll = $(window).scrollTop();
-            if (scroll > tocHeight) {
-                $tocWidget.addClass('toc-fixed');
-            } else {
-                $tocWidget.removeClass('toc-fixed');
-            }
-        });
+        function buildToc() {
+            if (!isTocEnable || typeof tocbot === 'undefined') return;
+            try { tocbot.destroy(); } catch (e) {}
+            $('#readmeContent .readme-anchor-target').remove();
 
-        
-        var expandedClass = 'expanded';
-        var $tocAside = $('#toc-aside');
-        var $mainContent = $('#main-content');
-        $('#floating-toc-btn .btn-floating').click(function () {
-            if ($tocAside.hasClass(expandedClass)) {
-                $tocAside.removeClass(expandedClass).slideUp(400);
-                $mainContent.removeClass('l9').addClass('l12');
-            } else {
-                $tocAside.addClass(expandedClass).slideDown(400);
-                $mainContent.removeClass('l12').addClass('l9');
+            var i = 0;
+            $('#readmeContent').find(headingSelector).each(function () {
+                var origId = $(this).attr('id');
+                if (origId && origId.indexOf(tocHeading) !== 0) {
+                    $('<span class="readme-anchor-target"></span>').attr('id', origId).insertBefore(this);
+                }
+                $(this).attr('id', tocHeading + (++i));
+            });
+
+            tocbot.init({
+                tocSelector: '#toc-content',
+                contentSelector: '#readmeContent',
+                headingsOffset: -($(window).height() * 0.4 - 45),
+                headingSelector: headingSelector
+            });
+        }
+
+        enhanceReadmeDom();
+        buildToc();
+
+        if (isTocEnable) {
+            var tocHeight = parseInt($(window).height() * 0.4 - 64);
+            var $tocWidget = $('.toc-widget');
+            $(window).scroll(function () {
+                var scroll = $(window).scrollTop();
+                if (scroll > tocHeight) {
+                    $tocWidget.addClass('toc-fixed');
+                } else {
+                    $tocWidget.removeClass('toc-fixed');
+                }
+            });
+
+            
+            var expandedClass = 'expanded';
+            var $tocAside = $('#toc-aside');
+            var $mainContent = $('#main-content');
+            $('#floating-toc-btn .btn-floating').click(function () {
+                if ($tocAside.hasClass(expandedClass)) {
+                    $tocAside.removeClass(expandedClass).slideUp(400);
+                    $mainContent.removeClass('l9').addClass('l12');
+                } else {
+                    $tocAside.addClass(expandedClass).slideDown(400);
+                    $mainContent.removeClass('l12').addClass('l9');
+                }
+            });
+            
+        }
+
+        // 前端实时同步 GitHub 仓库最新 README.md（支持 raw + jsDelivr 双 CDN 兜底）
+        var githubRepo = 'gyl-coding/windows-max-desktop';
+        var branch = 'main';
+        var snapshotHash = '27486869';
+        var localAssetPrefix = '/gyl_coding/medias/opensource/max-desktop';
+
+        if (!githubRepo || typeof window.fetch !== 'function') return;
+
+        function fnv1aHash(str) {
+            var normalized = str.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').trim();
+            var h = 0x811c9dc5;
+            for (var i = 0; i < normalized.length; i++) {
+                h ^= normalized.charCodeAt(i);
+                h = (h + ((h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24))) >>> 0;
             }
+            return ('00000000' + h.toString(16)).slice(-8);
+        }
+
+        function setSyncBadge(text, ok) {
+            var $el = $('#readmeSyncStatus');
+            if (!$el.length) return;
+            $el.html('<span class="sync-dot' + (ok ? ' sync-ok' : '') + '"></span>' + text);
+        }
+
+        function fetchTextWithTimeout(url, timeoutMs) {
+            var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            var timer = controller ? setTimeout(function () { controller.abort(); }, timeoutMs) : null;
+            return fetch(url, {
+                cache: 'no-cache',
+                signal: controller ? controller.signal : undefined
+            }).then(function (resp) {
+                if (timer) clearTimeout(timer);
+                if (!resp.ok) throw new Error('HTTP ' + resp.status);
+                return resp.text();
+            }).catch(function (err) {
+                if (timer) clearTimeout(timer);
+                throw err;
+            });
+        }
+
+        function fetchLatestReadme() {
+            var cacheKey = 'readme_live_' + githubRepo + '_' + branch;
+            try {
+                var cached = sessionStorage.getItem(cacheKey);
+                if (cached) {
+                    var parsed = JSON.parse(cached);
+                    if (parsed && parsed.ts && (Date.now() - parsed.ts) < 5 * 60 * 1000 && typeof parsed.md === 'string') {
+                        return Promise.resolve(parsed.md);
+                    }
+                }
+            } catch (e) {}
+
+            var sources = [
+                'https://raw.githubusercontent.com/' + githubRepo + '/' + branch + '/README.md',
+                'https://fastly.jsdelivr.net/gh/' + githubRepo + '@' + branch + '/README.md',
+                'https://cdn.jsdelivr.net/gh/' + githubRepo + '@' + branch + '/README.md'
+            ];
+
+            var idx = 0;
+            function tryNext() {
+                if (idx >= sources.length) {
+                    return Promise.reject(new Error('All README sources failed'));
+                }
+                var url = sources[idx++];
+                return fetchTextWithTimeout(url, 4500).then(function (text) {
+                    try {
+                        sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), md: text }));
+                    } catch (e) {}
+                    return text;
+                }).catch(tryNext);
+            }
+            return tryNext();
+        }
+
+        function applyLiveReadme(rawMd) {
+            var remoteHash = fnv1aHash(rawMd);
+            if (snapshotHash && remoteHash === snapshotHash) {
+                setSyncBadge('已同步仓库最新版', true);
+                return;
+            }
+            if (typeof window.marked === 'undefined') {
+                return;
+            }
+
+            var html = typeof window.marked.parse === 'function'
+                ? window.marked.parse(rawMd, { gfm: true, breaks: false })
+                : window.marked(rawMd, { gfm: true, breaks: false });
+
+            var tmp = document.createElement('div');
+            tmp.innerHTML = html;
+
+            var rawBase = 'https://raw.githubusercontent.com/' + githubRepo + '/' + branch + '/';
+            var cdnBase = 'https://fastly.jsdelivr.net/gh/' + githubRepo + '@' + branch + '/';
+            var blobBase = 'https://github.com/' + githubRepo + '/blob/' + branch + '/';
+
+            // 动态重写相对图片路径并挂接 CDN -> 本地资源兜底链
+            Array.prototype.slice.call(tmp.querySelectorAll('img')).forEach(function (img) {
+                var src = img.getAttribute('src') || '';
+                if (!src || /^(?:https?:|\/\/|\/|data:)/i.test(src)) return;
+                var rel = src.replace(/^\.\/+/, '');
+                var baseName = rel.split('/').pop();
+                img.setAttribute('src', rawBase + rel);
+                img.setAttribute('data-fallback-cdn', cdnBase + rel);
+                if (localAssetPrefix && baseName) {
+                    img.setAttribute('data-fallback-local', localAssetPrefix.replace(/\/+$/, '') + '/' + baseName);
+                }
+            });
+
+            // 动态重写相对文件/源码链接
+            Array.prototype.slice.call(tmp.querySelectorAll('a[href]')).forEach(function (a) {
+                var href = a.getAttribute('href') || '';
+                if (!href || /^(?:https?:|\/\/|\/|#|mailto:|javascript:)/i.test(href)) return;
+                var rel = href.replace(/^\.\/+/, '');
+                if (/\.(?:png|jpg|jpeg|webp|svg|gif|exe|zip)$/i.test(rel)) {
+                    a.setAttribute('href', rawBase + rel);
+                } else {
+                    a.setAttribute('href', blobBase + rel);
+                }
+            });
+
+            var container = document.getElementById('readmeContent');
+            if (!container) return;
+            container.innerHTML = tmp.innerHTML;
+
+            // 为远程图片绑定加载失败自动降级（raw -> fastly.jsdelivr -> 本地静态资源）
+            Array.prototype.slice.call(container.querySelectorAll('img[data-fallback-cdn]')).forEach(function (img) {
+                img.addEventListener('error', function () {
+                    var cdn = img.getAttribute('data-fallback-cdn');
+                    var local = img.getAttribute('data-fallback-local');
+                    if (cdn && img.src !== cdn && !img.dataset.triedCdn) {
+                        img.dataset.triedCdn = '1';
+                        img.src = cdn;
+                    } else if (local && img.src !== local && !img.dataset.triedLocal) {
+                        img.dataset.triedLocal = '1';
+                        img.src = local;
+                    }
+                });
+            });
+
+            enhanceReadmeDom();
+            buildToc();
+            setSyncBadge('已从 GitHub 自动更新至最新版', true);
+        }
+
+        fetchLatestReadme().then(applyLiveReadme).catch(function () {
+            // 离线或网络受限时静默保留构建期静态快照，不影响浏览
         });
-        
-        
     });
 </script>
 
