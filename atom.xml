@@ -6,7 +6,7 @@
   <link href="/gyl_coding/atom.xml" rel="self"/>
   
   <link href="https://gyl-coding.github.io/gyl_coding/"/>
-  <updated>2026-08-12T03:30:00.000Z</updated>
+  <updated>2026-12-17T02:30:00.000Z</updated>
   <id>https://gyl-coding.github.io/gyl_coding/</id>
   
   <author>
@@ -15,6 +15,82 @@
   </author>
   
   <generator uri="http://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>开源 MaxDesktop：70KB 单文件，把 macOS 全屏独立空间带到 Windows 11</title>
+    <link href="https://gyl-coding.github.io/gyl_coding/windowsmaxdesktop.html"/>
+    <id>https://gyl-coding.github.io/gyl_coding/windowsmaxdesktop.html</id>
+    <published>2026-12-17T02:30:00.000Z</published>
+    <updated>2026-12-17T02:30:00.000Z</updated>
+    
+    <summary type="html">
+    
+      
+      
+        
+        
+          &lt;div align=&quot;center&quot;&gt;&lt;h1&gt;开源 MaxDesktop：70KB 单文件，把 macOS 全屏独立空间带到 Windows 11&lt;/h1&gt;&lt;/div&gt;
+
+&lt;!--
+&lt;div align=&quot;middle&quot;&gt;
+    &lt;iframe
+        
+      
+    
+    </summary>
+    
+      <category term="项目实战" scheme="https://gyl-coding.github.io/gyl_coding/categories/%E9%A1%B9%E7%9B%AE%E5%AE%9E%E6%88%98/"/>
+    
+    
+      <category term="开源项目" scheme="https://gyl-coding.github.io/gyl_coding/tags/%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE/"/>
+    
+      <category term="Windows" scheme="https://gyl-coding.github.io/gyl_coding/tags/Windows/"/>
+    
+      <category term="CSharp" scheme="https://gyl-coding.github.io/gyl_coding/tags/CSharp/"/>
+    
+      <category term="虚拟桌面" scheme="https://gyl-coding.github.io/gyl_coding/tags/%E8%99%9A%E6%8B%9F%E6%A1%8C%E9%9D%A2/"/>
+    
+      <category term="效率工具" scheme="https://gyl-coding.github.io/gyl_coding/tags/%E6%95%88%E7%8E%87%E5%B7%A5%E5%85%B7/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>开源 MinusOne：我用 Rust + Tauri 给 Windows 做了块轻量毛玻璃负一屏</title>
+    <link href="https://gyl-coding.github.io/gyl_coding/minusone.html"/>
+    <id>https://gyl-coding.github.io/gyl_coding/minusone.html</id>
+    <published>2026-12-17T02:00:00.000Z</published>
+    <updated>2026-12-17T02:00:00.000Z</updated>
+    
+    <summary type="html">
+    
+      
+      
+        
+        
+          &lt;div align=&quot;center&quot;&gt;&lt;h1&gt;开源 MinusOne：我用 Rust + Tauri 给 Windows 做了块轻量毛玻璃负一屏&lt;/h1&gt;&lt;/div&gt;
+
+&lt;!--
+&lt;div align=&quot;middle&quot;&gt;
+    &lt;iframe
+        
+      
+    
+    </summary>
+    
+      <category term="项目实战" scheme="https://gyl-coding.github.io/gyl_coding/categories/%E9%A1%B9%E7%9B%AE%E5%AE%9E%E6%88%98/"/>
+    
+    
+      <category term="开源项目" scheme="https://gyl-coding.github.io/gyl_coding/tags/%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE/"/>
+    
+      <category term="Windows" scheme="https://gyl-coding.github.io/gyl_coding/tags/Windows/"/>
+    
+      <category term="Rust" scheme="https://gyl-coding.github.io/gyl_coding/tags/Rust/"/>
+    
+      <category term="Tauri" scheme="https://gyl-coding.github.io/gyl_coding/tags/Tauri/"/>
+    
+      <category term="桌面工具" scheme="https://gyl-coding.github.io/gyl_coding/tags/%E6%A1%8C%E9%9D%A2%E5%B7%A5%E5%85%B7/"/>
+    
+  </entry>
   
   <entry>
     <title>Claude Desktop 接入 DeepSeek V4 Pro 教程</title>
@@ -31,6 +107,7 @@
         
           &lt;div align=&quot;center&quot;&gt;&lt;h1&gt;Claude Desktop 接入 DeepSeek V4 Pro 教程&lt;/h1&gt;&lt;/div&gt;
 
+&lt;!--
 &lt;div align=&quot;middle&quot;&gt;
     &lt;iframe frameborder=&quot;no&quot; border=&quot;0&quot;
         
@@ -43,9 +120,9 @@
     
       <category term="大模型" scheme="https://gyl-coding.github.io/gyl_coding/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B/"/>
     
-      <category term="Claude Desktop" scheme="https://gyl-coding.github.io/gyl_coding/tags/Claude-Desktop/"/>
-    
       <category term="DeepSeek" scheme="https://gyl-coding.github.io/gyl_coding/tags/DeepSeek/"/>
+    
+      <category term="Claude Desktop" scheme="https://gyl-coding.github.io/gyl_coding/tags/Claude-Desktop/"/>
     
       <category term="Anthropic" scheme="https://gyl-coding.github.io/gyl_coding/tags/Anthropic/"/>
     
@@ -66,6 +143,7 @@
         
           &lt;div align=&quot;center&quot;&gt;&lt;h1&gt;我用 AI 开发的一天&lt;/h1&gt;&lt;/div&gt;
 
+&lt;!--
 &lt;div align=&quot;middle&quot;&gt;
     &lt;iframe frameborder=&quot;no&quot; border=&quot;0&quot; marginwidth=&quot;0&quot;
         
@@ -101,6 +179,7 @@
         
           &lt;div align=&quot;center&quot;&gt;&lt;h1&gt;Codex 接入 DeepSeek V4&lt;/h1&gt;&lt;/div&gt;
 
+&lt;!--
 &lt;div align=&quot;middle&quot;&gt;
     &lt;iframe frameborder=&quot;no&quot; border=&quot;0&quot; marginwidth=&quot;0&quot;
         
@@ -132,8 +211,9 @@
         
           &lt;div align=&quot;center&quot;&gt;&lt;h1&gt;用 Claude Code 完整开发一个 Spring Boot 项目，实录与复盘&lt;/h1&gt;&lt;/div&gt;
 
+&lt;!--
 &lt;div align=&quot;middle&quot;&gt;
-    &lt;iframe frameborder=&quot;no&quot; border=&quot;0&quot;
+    &lt;iframe frameborder=&quot;no&quot;
         
       
     
@@ -167,8 +247,9 @@
         
           &lt;div align=&quot;center&quot;&gt;&lt;h1&gt;AI Agent 开发 prompt 提示词怎么写&lt;/h1&gt;&lt;/div&gt;
 
+&lt;!--
 &lt;div align=&quot;middle&quot;&gt;
-    &lt;iframe frameborder=&quot;no&quot; border=&quot;0&quot; marginwidth=&quot;0&quot;
+    &lt;iframe frameborder=&quot;no&quot; border=&quot;0&quot;
         
       
     
@@ -202,8 +283,9 @@
         
           &lt;div align=&quot;center&quot;&gt;&lt;h1&gt;AI 编码工具横评：Codex vs Claude Code vs Cursor&lt;/h1&gt;&lt;/div&gt;
 
+&lt;!--
 &lt;div align=&quot;middle&quot;&gt;
-    &lt;iframe frameborder=&quot;no&quot; border=&quot;0&quot;
+    &lt;iframe frameborder=&quot;no&quot;
         
       
     
@@ -237,8 +319,9 @@
         
           &lt;div align=&quot;center&quot;&gt;&lt;h1&gt;博客收录到搜索引擎&lt;/h1&gt;&lt;/div&gt;
 
+&lt;!--
 &lt;div align=&quot;middle&quot;&gt;
-    &lt;iframe frameborder=&quot;no&quot; border=&quot;0&quot; marginwidth=&quot;0&quot; marginheight=&quot;0&quot;
+    &lt;iframe frameborder=&quot;no&quot; border=&quot;0&quot; marginwidth=&quot;0&quot;
         
       
     
@@ -270,6 +353,7 @@
         
           &lt;div align=&quot;center&quot;&gt;&lt;h1&gt;6年 Java 工程师转型 AI Agent 开发，我是怎么学的&lt;/h1&gt;&lt;/div&gt;
 
+&lt;!--
 &lt;div align=&quot;middle&quot;&gt;
     &lt;iframe frameborder=&quot;no&quot; border=&quot;0&quot;
         
@@ -305,8 +389,9 @@
         
           &lt;div align=&quot;center&quot;&gt;&lt;h1&gt;从 Spring Boot 的视角理解 MCP&lt;/h1&gt;&lt;/div&gt;
 
+&lt;!--
 &lt;div align=&quot;middle&quot;&gt;
-    &lt;iframe frameborder=&quot;no&quot; border=&quot;0&quot; marginwidth=&quot;0&quot;
+    &lt;iframe frameborder=&quot;no&quot; border=&quot;0&quot;
         
       
     
@@ -340,8 +425,9 @@
         
           &lt;div align=&quot;center&quot;&gt;&lt;h1&gt;Agent 也是&quot;系统&quot;：聊聊可观测性与 Debug&lt;/h1&gt;&lt;/div&gt;
 
+&lt;!--
 &lt;div align=&quot;middle&quot;&gt;
-    &lt;iframe frameborder=&quot;no&quot; border=&quot;0&quot; marginwidth=&quot;0&quot;
+    &lt;iframe frameborder=&quot;no&quot; border=&quot;0&quot;
         
       
     
@@ -375,8 +461,9 @@
         
           &lt;div align=&quot;center&quot;&gt;&lt;h1&gt;清灰换硅脂&lt;/h1&gt;&lt;/div&gt;
 
+&lt;!--
 &lt;div align=&quot;middle&quot;&gt;
-    &lt;iframe frameborder=&quot;no&quot; border=&quot;0&quot; marginwidth=&quot;0&quot; marginheight=&quot;0&quot;
+    &lt;iframe frameborder=&quot;no&quot; border=&quot;0&quot; marginwidth=&quot;0&quot;
         
       
     
@@ -406,8 +493,9 @@
         
           &lt;div align=&quot;center&quot;&gt;&lt;h1&gt;香港迪士尼攻略&lt;/h1&gt;&lt;/div&gt;
 
+&lt;!--
 &lt;div align=&quot;middle&quot;&gt;
-    &lt;iframe frameborder=&quot;no&quot; border=&quot;0&quot; marginwidth=&quot;0&quot; marginheight=&quot;0&quot;
+    &lt;iframe frameborder=&quot;no&quot; border=&quot;0&quot; marginwidth=&quot;0&quot;
         
       
     
@@ -439,8 +527,9 @@
         
           &lt;div align=&quot;center&quot;&gt;&lt;h1&gt;Windows设置&lt;/h1&gt;&lt;/div&gt;
 
+&lt;!--
 &lt;div align=&quot;middle&quot;&gt;
-    &lt;iframe frameborder=&quot;no&quot; border=&quot;0&quot; marginwidth=&quot;0&quot; marginheight=&quot;0&quot;
+    &lt;iframe frameborder=&quot;no&quot; border=&quot;0&quot; marginwidth=&quot;0&quot;
         
       
     
@@ -470,8 +559,9 @@
         
           &lt;div align=&quot;center&quot;&gt;&lt;h1&gt;Git Commit Message 编写指南&lt;/h1&gt;&lt;/div&gt;
 
+&lt;!--
 &lt;div align=&quot;middle&quot;&gt;
-    &lt;iframe frameborder=&quot;no&quot; border=&quot;0&quot; marginwidth=&quot;0&quot;
+    &lt;iframe frameborder=&quot;no&quot; border=&quot;0&quot;
         
       
     
@@ -499,6 +589,7 @@
         
           &lt;div align=&quot;center&quot;&gt;&lt;h1&gt;Docker 挂载容器配置文件&lt;/h1&gt;&lt;/div&gt;
 
+&lt;!--
 &lt;div align=&quot;middle&quot;&gt;
     &lt;iframe frameborder=&quot;no&quot; border=&quot;0&quot; marginwidth=&quot;0&quot;
         
@@ -559,8 +650,8 @@
 &lt;blockquote&gt;
 &lt;p&gt;基于Windows上的VirtualBox安装MacOS&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div align=&quot;middle&quot;&gt;
- 
+&lt;!--
+&lt;div
         
       
     
@@ -592,6 +683,7 @@
         
           &lt;div align=&quot;center&quot;&gt;&lt;h1&gt;Docker运行Redis stack服务&lt;/h1&gt;&lt;/div&gt;
 
+&lt;!--
 &lt;div align=&quot;middle&quot;&gt;
     &lt;iframe frameborder=&quot;no&quot; border=&quot;0&quot; marginwidth=&quot;0&quot;
         
@@ -607,73 +699,6 @@
       <category term="Redis" scheme="https://gyl-coding.github.io/gyl_coding/tags/Redis/"/>
     
       <category term="容器技术" scheme="https://gyl-coding.github.io/gyl_coding/tags/%E5%AE%B9%E5%99%A8%E6%8A%80%E6%9C%AF/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>常见开发技巧</title>
-    <link href="https://gyl-coding.github.io/gyl_coding/developskill.html"/>
-    <id>https://gyl-coding.github.io/gyl_coding/developskill.html</id>
-    <published>2022-10-14T06:44:00.000Z</published>
-    <updated>2022-10-13T10:35:00.000Z</updated>
-    
-    <summary type="html">
-    
-      
-      
-        
-        
-          &lt;div align=&quot;center&quot;&gt;&lt;h1&gt;常见开发技巧&lt;/h1&gt;&lt;/div&gt;
-
-&lt;blockquote&gt;
-&lt;p&gt;记录了一些常见的开发技巧，可能并不完善，欢迎留言讨论。&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;div align=&quot;middle&quot;&gt;
-    &lt;iframe
-        
-      
-    
-    </summary>
-    
-      <category term="开发技巧" scheme="https://gyl-coding.github.io/gyl_coding/categories/%E5%BC%80%E5%8F%91%E6%8A%80%E5%B7%A7/"/>
-    
-    
-      <category term="Idea" scheme="https://gyl-coding.github.io/gyl_coding/tags/Idea/"/>
-    
-      <category term="Spring" scheme="https://gyl-coding.github.io/gyl_coding/tags/Spring/"/>
-    
-      <category term="Windows" scheme="https://gyl-coding.github.io/gyl_coding/tags/Windows/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>Mysql丢失数据的场景</title>
-    <link href="https://gyl-coding.github.io/gyl_coding/mysqldataloss.html"/>
-    <id>https://gyl-coding.github.io/gyl_coding/mysqldataloss.html</id>
-    <published>2022-10-14T06:44:00.000Z</published>
-    <updated>2022-10-13T10:35:00.000Z</updated>
-    
-    <summary type="html">
-    
-      
-      
-        
-        
-          &lt;div align=&quot;center&quot;&gt;&lt;h1&gt;Mysql丢失数据的场景&lt;/h1&gt;&lt;/div&gt;
-
-&lt;div align=&quot;middle&quot;&gt;
-    &lt;iframe frameborder=&quot;no&quot; border=&quot;0&quot; marginwidth=&quot;0&quot;
-        
-      
-    
-    </summary>
-    
-      <category term="技术总结" scheme="https://gyl-coding.github.io/gyl_coding/categories/%E6%8A%80%E6%9C%AF%E6%80%BB%E7%BB%93/"/>
-    
-    
-      <category term="mysql" scheme="https://gyl-coding.github.io/gyl_coding/tags/mysql/"/>
-    
-      <category term="面试题" scheme="https://gyl-coding.github.io/gyl_coding/tags/%E9%9D%A2%E8%AF%95%E9%A2%98/"/>
     
   </entry>
   
