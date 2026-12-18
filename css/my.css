@@ -180,7 +180,7 @@
     height: 34px;
     min-width: 34px;
     border-radius: 9px;
-    background: rgba(15, 23, 42, 0.055);
+    background-color: rgba(15, 23, 42, 0.055);
     color: #334155;
     display: inline-flex;
     align-items: center;
@@ -234,15 +234,15 @@
     min-width: 36px;
     border-radius: 8px;
     background-color: transparent !important;
-    background-size: contain;
-    background-position: center;
-    background-repeat: no-repeat;
+    background-size: contain !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
     box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
     transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease;
 }
 
 #headNav .nav-menu li.nav-item ul.sub-nav > li:hover > a.sub-nav-link .sub-nav-icon {
-    background: #10b981;
+    background-color: #10b981;
     color: #ffffff;
 }
 
@@ -289,9 +289,9 @@
     vertical-align: middle;
     margin-right: 10px;
     border-radius: 5px;
-    background-size: contain;
-    background-position: center;
-    background-repeat: no-repeat;
+    background-size: contain !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
 }
 
 /* 开源项目 README 展示页样式 */
