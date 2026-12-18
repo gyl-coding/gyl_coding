@@ -25,12 +25,11 @@ DeepSeek 官方宣布 Codex 已支持接入 DeepSeek 模型，deepseek-v4-flash 
     <link rel="icon" type="image/png" href="/gyl_coding/favicon.png">
 
     <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/awesome/css/font-awesome.min.css">
-    <link rel="stylesheet" type="text/css" href="https://cdn.bootcss.com/materialize/1.0.0/css/materialize.min.css">
-    <link rel="stylesheet" type="text/css" href="https://cdn.bootcss.com/aos/3.0.0-beta.6/aos.css">
-    <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/animate/animate.min.css">
-    <link rel="stylesheet" type="text/css" href="https://cdn.bootcss.com/lightgallery/1.6.12/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/lightGallery/css/lightgallery.min.css">
     <link rel="stylesheet" type="text/css" href="/gyl_coding/css/matery.css">
-    <link rel="stylesheet" type="text/css" href="/gyl_coding/css/my.css?v=2026121703">
+    <link rel="stylesheet" type="text/css" href="/gyl_coding/css/my.css?v=2026121801">
     
     <style type="text/css">
         
@@ -43,8 +42,55 @@ DeepSeek 官方宣布 Codex 已支持接入 DeepSeek 模型，deepseek-v4-flash 
         
     </style>
 
-    <script src="https://ajax.aspnetcdn.com/ajax/jquery/jquery-2.1.4.min.js"></script>
-    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
+    <script src="/gyl_coding/libs/jquery/jquery-2.2.0.min.js"></script>
+    <script>
+        (function () {
+            window.__lazyScripts = window.__lazyScripts || {};
+            function loadNow(src, cb) {
+                var state = window.__lazyScripts[src];
+                if (state && state.loaded) {
+                    if (cb) cb();
+                    return;
+                }
+                if (state && state.loading) {
+                    if (cb) state.queue.push(cb);
+                    return;
+                }
+                state = window.__lazyScripts[src] = { loading: true, loaded: false, queue: cb ? [cb] : [] };
+                var s = document.createElement('script');
+                s.src = src;
+                s.async = true;
+                s.onload = function () {
+                    state.loading = false;
+                    state.loaded = true;
+                    var q = state.queue;
+                    state.queue = [];
+                    for (var i = 0; i < q.length; i++) {
+                        q[i]();
+                    }
+                };
+                document.head.appendChild(s);
+            }
+            window.lazyLoadScript = function (src, el, cb) {
+                if ('IntersectionObserver' in window && el) {
+                    var io = new IntersectionObserver(function (entries) {
+                        for (var i = 0; i < entries.length; i++) {
+                            if (entries[i].isIntersecting) {
+                                io.unobserve(el);
+                                io.disconnect();
+                                loadNow(src, cb);
+                                return;
+                            }
+                        }
+                    }, { rootMargin: '200px' });
+                    io.observe(el);
+                } else {
+                    loadNow(src, cb);
+                }
+            };
+        })();
+    </script>
+    <script defer src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
     
     <script>
         var _hmt = _hmt || [];
@@ -830,7 +876,7 @@ DeepSeek 官方宣布 Codex 已支持接入 DeepSeek 模型，deepseek-v4-flash 
                 
                 
                 
-                        <span id="busuanzi_container_site_pv" style='display:none'></span>
+                        <span id="busuanzi_container_page_pv" style='display:none'></span>
                         <i class="fa fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
                         <span id="busuanzi_value_page_pv" ></span>
     
@@ -869,14 +915,14 @@ DeepSeek 官方宣布 Codex 已支持接入 DeepSeek 模型，deepseek-v4-flash 
 <pre class="line-numbers language-powershell"><code class="language-powershell"><span class="token function">irm</span> https:<span class="token operator">/</span><span class="token operator">/</span>cdn<span class="token punctuation">.</span>deepseek<span class="token punctuation">.</span>com<span class="token operator">/</span>api<span class="token operator">-</span>docs<span class="token operator">/</span>codex<span class="token operator">-</span>deepseek<span class="token operator">-</span>setup<span class="token operator">-</span>en<span class="token punctuation">.</span>ps1 <span class="token punctuation">|</span> <span class="token function">iex</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
 <p><strong>2. 按菜单选择模型</strong></p>
 <p>脚本运行后会弹出菜单，首次使用选择 1（修改 Codex 配置），再选择要使用的模型，比如 deepseek-v4-flash：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/images/codex-deepseek-1.png" alt=""></p>
+<p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/images/codex-deepseek-1.png" alt=""></p>
 <p>之后想恢复默认配置也很简单，重新执行脚本，选择菜单第 3 项即可一键还原。</p>
 <p><strong>3. 输入 API Key</strong></p>
 <p>接下来脚本会提示输入 API Key。如果电脑上已经配置了 <code>DEEPSEEK_API_KEY</code> 环境变量，脚本会自动读取，跳过手动输入：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/images/codex-deepseek-2.png" alt=""></p>
+<p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/images/codex-deepseek-2.png" alt=""></p>
 <p><strong>4. 重启客户端</strong></p>
 <p>配置完成后，重启 ChatGPT 桌面端（或重新打开 Codex CLI），就能在模型列表里看到 DeepSeek 模型了：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/images/codex-deepseek-3.png" alt=""></p>
+<p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/images/codex-deepseek-3.png" alt=""></p>
 <p><strong>脚本到底自动做了什么？</strong></p>
 <ul>
 <li><strong>备份原配置</strong>：把 <code>~/.codex/config.toml</code> 备份到 <code>~/.codex/backup-deepseek/</code>，随时可以还原。</li>
@@ -1001,8 +1047,8 @@ experimental_bearer_token = "你的 DeepSeek API Key"<span aria-hidden="true" cl
 6. 顶部要有一个模拟的筛选栏（时间范围选择、地区下拉框），选择后图表数据能相应联动刷新（数据变化可以是前端模拟的）。
 
 请直接生成完整可运行的 HTML 文件内容。</code></pre><p>生成效果如下，完成度相当高，图表、主题切换、筛选联动一次到位：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/images/codex-deepseek-4.png" alt=""></p>
-<p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/images/codex-deepseek-5.png" alt=""></p>
+<p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/images/codex-deepseek-4.png" alt=""></p>
+<p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/images/codex-deepseek-5.png" alt=""></p>
 <h1 id="五、总结"><a href="#五、总结" class="headerlink" title="五、总结"></a>五、总结</h1><ul>
 <li>接入方式上：一键脚本适合绝大多数用户，自动备份、自动校验、随时可还原；手动配置则适合想深入了解配置细节的进阶玩家。</li>
 <li>配置一次，Codex CLI、ChatGPT 桌面端、VS Code 插件三端通用。</li>
@@ -1326,12 +1372,12 @@ experimental_bearer_token = "你的 DeepSeek API Key"<span aria-hidden="true" cl
                         <span class="chip bg-color">Java</span>
                     </a>
                     
-                    <a href="/gyl_coding/tags/AI编程/" target="_blank">
-                        <span class="chip bg-color">AI编程</span>
-                    </a>
-                    
                     <a href="/gyl_coding/tags/Spring-Boot/" target="_blank">
                         <span class="chip bg-color">Spring Boot</span>
+                    </a>
+                    
+                    <a href="/gyl_coding/tags/AI编程/" target="_blank">
+                        <span class="chip bg-color">AI编程</span>
                     </a>
                     
                 </div>
@@ -1427,10 +1473,15 @@ experimental_bearer_token = "你的 DeepSeek API Key"<span aria-hidden="true" cl
         // Set scroll toc fixed.
         let tocHeight = parseInt($(window).height() * 0.4 - 64);
         let $tocWidget = $('.toc-widget');
+        let isTocFixed = null;
         $(window).scroll(function () {
-            let scroll = $(window).scrollTop();
+            let shouldFix = $(window).scrollTop() > tocHeight;
+            if (shouldFix === isTocFixed) {
+                return;
+            }
+            isTocFixed = shouldFix;
             /* add post toc fixed. */
-            if (scroll > tocHeight) {
+            if (shouldFix) {
                 $tocWidget.addClass('toc-fixed');
             } else {
                 $tocWidget.removeClass('toc-fixed');
@@ -1480,12 +1531,6 @@ experimental_bearer_token = "你的 DeepSeek API Key"<span aria-hidden="true" cl
 </main>
 
 
-<script src="https://cdn.bootcss.com/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
-<script>
-    MathJax.Hub.Config({
-        tex2jax: {inlineMath: [['$', '$'], ['\(', '\)']]}
-    });
-</script>
 
         <footer class="page-footer bg-color">
     <div class="container row center-align">
@@ -1545,7 +1590,7 @@ experimental_bearer_token = "你的 DeepSeek API Key"<span aria-hidden="true" cl
 
 <script language=javascript>
     function siteTime() {
-        window.setTimeout("siteTime()", 1000);
+        window.setTimeout(siteTime, 1000);
         var seconds = 1000;
         var minutes = seconds * 60;
         var hours = minutes * 60;
@@ -1553,7 +1598,7 @@ experimental_bearer_token = "你的 DeepSeek API Key"<span aria-hidden="true" cl
         var years = days * 365;
         var today = new Date();
         var todayYear = today.getFullYear();
-        var todayMonth = today.getMonth() + 1;
+        var todayMonth = today.getMonth() + 12;
         var todayDate = today.getDate();
         var todayHour = today.getHours();
         var todayMinute = today.getMinutes();
@@ -1614,11 +1659,11 @@ $(function () {
 </div>
 
 
-        <script src="https://cdn.bootcss.com/materialize/1.0.0/js/materialize.min.js"></script>
-        <script src="https://cdn.bootcss.com/masonry/4.2.2/masonry.pkgd.min.js"></script>
-        <script src="https://cdn.bootcss.com/aos/3.0.0-beta.6/aos.js"></script>
-        <script src="https://cdn.bootcss.com/scrollprogress/3.0.2/scrollProgress.min.js"></script>
-        <script src="https://cdn.bootcss.com/lightgallery/1.6.12/js/lightgallery-all.min.js"></script>
+        <script src="/gyl_coding/libs/materialize/materialize.min.js"></script>
+        <script src="/gyl_coding/libs/masonry/masonry.pkgd.min.js"></script>
+        <script src="/gyl_coding/libs/aos/aos.js"></script>
+        <script src="/gyl_coding/libs/scrollprogress/scrollProgress.min.js"></script>
+        <script src="/gyl_coding/libs/lightGallery/js/lightgallery-all.min.js"></script>
         <script src="/gyl_coding/js/matery.js"></script>
 
         <!-- Global site tag (gtag.js) - Google Analytics -->
@@ -1669,7 +1714,7 @@ $(function () {
         <!-- 背景动态彩带 Gongyl shw 2018  add 2019.09.15-->
         
 
-    <script src="/gyl_coding/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginRootPath":"live2dw/","pluginJsPath":"lib/","pluginModelPath":"assets/","tagMode":false,"log":false,"model":{"jsonPath":"/gyl_coding/live2dw/assets/wanko.model.json"},"display":{"position":"left","width":150,"height":200},"mobile":{"show":false},"react":{"opacity":0.7}});</script>
+    <script>(function(){function boot(){var s=document.createElement('script');s.src="/gyl_coding/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05";s.async=true;s.onload=function(){L2Dwidget.init({"pluginRootPath":"live2dw/","pluginJsPath":"lib/","pluginModelPath":"assets/","tagMode":false,"log":false,"model":{"jsonPath":"/gyl_coding/live2dw/assets/wanko.model.json"},"display":{"position":"left","width":150,"height":200},"mobile":{"show":false},"react":{"opacity":0.7}});};document.body.appendChild(s);}function later(){if('requestIdleCallback' in window){requestIdleCallback(boot,{timeout:3000});}else{setTimeout(boot,1500);}}if(document.readyState==='complete'){later();}else{window.addEventListener('load',later);}})();</script>
         <style>
             [bg-lazy] {
                 background-image: none !important;

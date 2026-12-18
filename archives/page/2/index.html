@@ -21,12 +21,11 @@
     <link rel="icon" type="image/png" href="/gyl_coding/favicon.png">
 
     <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/awesome/css/font-awesome.min.css">
-    <link rel="stylesheet" type="text/css" href="https://cdn.bootcss.com/materialize/1.0.0/css/materialize.min.css">
-    <link rel="stylesheet" type="text/css" href="https://cdn.bootcss.com/aos/3.0.0-beta.6/aos.css">
-    <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/animate/animate.min.css">
-    <link rel="stylesheet" type="text/css" href="https://cdn.bootcss.com/lightgallery/1.6.12/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/lightGallery/css/lightgallery.min.css">
     <link rel="stylesheet" type="text/css" href="/gyl_coding/css/matery.css">
-    <link rel="stylesheet" type="text/css" href="/gyl_coding/css/my.css?v=2026121703">
+    <link rel="stylesheet" type="text/css" href="/gyl_coding/css/my.css?v=2026121801">
     
     <style type="text/css">
         
@@ -39,8 +38,55 @@
         
     </style>
 
-    <script src="https://ajax.aspnetcdn.com/ajax/jquery/jquery-2.1.4.min.js"></script>
-    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
+    <script src="/gyl_coding/libs/jquery/jquery-2.2.0.min.js"></script>
+    <script>
+        (function () {
+            window.__lazyScripts = window.__lazyScripts || {};
+            function loadNow(src, cb) {
+                var state = window.__lazyScripts[src];
+                if (state && state.loaded) {
+                    if (cb) cb();
+                    return;
+                }
+                if (state && state.loading) {
+                    if (cb) state.queue.push(cb);
+                    return;
+                }
+                state = window.__lazyScripts[src] = { loading: true, loaded: false, queue: cb ? [cb] : [] };
+                var s = document.createElement('script');
+                s.src = src;
+                s.async = true;
+                s.onload = function () {
+                    state.loading = false;
+                    state.loaded = true;
+                    var q = state.queue;
+                    state.queue = [];
+                    for (var i = 0; i < q.length; i++) {
+                        q[i]();
+                    }
+                };
+                document.head.appendChild(s);
+            }
+            window.lazyLoadScript = function (src, el, cb) {
+                if ('IntersectionObserver' in window && el) {
+                    var io = new IntersectionObserver(function (entries) {
+                        for (var i = 0; i < entries.length; i++) {
+                            if (entries[i].isIntersecting) {
+                                io.unobserve(el);
+                                io.disconnect();
+                                loadNow(src, cb);
+                                return;
+                            }
+                        }
+                    }, { rootMargin: '200px' });
+                    io.observe(el);
+                } else {
+                    loadNow(src, cb);
+                }
+            };
+        })();
+    </script>
+    <script defer src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
     
     <script>
         var _hmt = _hmt || [];
@@ -693,8 +739,8 @@
     </div>
 </div>
 
-<script type="text/javascript" src="https://cdn.bootcss.com/echarts/4.7.0/echarts.min.js"></script>
 <script type="text/javascript">
+    window.lazyLoadScript('/gyl_coding/libs/echarts/echarts.min.js', document.getElementById('post-calendar'), function () {
     let myChart = echarts.init(document.getElementById('post-calendar'));
 
     
@@ -735,7 +781,7 @@
         },
         calendar: [{
             left: 'center',
-            range: ["2025-12-17", "2026-12-17"],
+            range: ["2025-12-18", "2026-12-18"],
             cellSize: [13, 13],
             splitLine: {
                 show: false
@@ -761,12 +807,13 @@
             type: 'heatmap',
             coordinateSystem: 'calendar',
             calendarIndex: 0,
-            data: [["2025-12-17", 0], ["2025-12-18", 0], ["2025-12-19", 0], ["2025-12-20", 0], ["2025-12-21", 0], ["2025-12-22", 0], ["2025-12-23", 0], ["2025-12-24", 0], ["2025-12-25", 0], ["2025-12-26", 0], ["2025-12-27", 0], ["2025-12-28", 0], ["2025-12-29", 0], ["2025-12-30", 0], ["2025-12-31", 0], ["2026-01-01", 0], ["2026-01-02", 0], ["2026-01-03", 0], ["2026-01-04", 0], ["2026-01-05", 0], ["2026-01-06", 0], ["2026-01-07", 0], ["2026-01-08", 0], ["2026-01-09", 0], ["2026-01-10", 0], ["2026-01-11", 0], ["2026-01-12", 0], ["2026-01-13", 1], ["2026-01-14", 0], ["2026-01-15", 0], ["2026-01-16", 0], ["2026-01-17", 0], ["2026-01-18", 0], ["2026-01-19", 0], ["2026-01-20", 0], ["2026-01-21", 0], ["2026-01-22", 0], ["2026-01-23", 0], ["2026-01-24", 0], ["2026-01-25", 0], ["2026-01-26", 0], ["2026-01-27", 0], ["2026-01-28", 0], ["2026-01-29", 0], ["2026-01-30", 0], ["2026-01-31", 0], ["2026-02-01", 0], ["2026-02-02", 0], ["2026-02-03", 0], ["2026-02-04", 0], ["2026-02-05", 0], ["2026-02-06", 0], ["2026-02-07", 0], ["2026-02-08", 0], ["2026-02-09", 0], ["2026-02-10", 0], ["2026-02-11", 0], ["2026-02-12", 0], ["2026-02-13", 0], ["2026-02-14", 1], ["2026-02-15", 0], ["2026-02-16", 0], ["2026-02-17", 0], ["2026-02-18", 0], ["2026-02-19", 0], ["2026-02-20", 0], ["2026-02-21", 0], ["2026-02-22", 0], ["2026-02-23", 0], ["2026-02-24", 0], ["2026-02-25", 0], ["2026-02-26", 0], ["2026-02-27", 0], ["2026-02-28", 0], ["2026-03-01", 0], ["2026-03-02", 0], ["2026-03-03", 0], ["2026-03-04", 0], ["2026-03-05", 0], ["2026-03-06", 0], ["2026-03-07", 0], ["2026-03-08", 0], ["2026-03-09", 0], ["2026-03-10", 0], ["2026-03-11", 0], ["2026-03-12", 0], ["2026-03-13", 0], ["2026-03-14", 0], ["2026-03-15", 0], ["2026-03-16", 0], ["2026-03-17", 0], ["2026-03-18", 0], ["2026-03-19", 0], ["2026-03-20", 0], ["2026-03-21", 0], ["2026-03-22", 0], ["2026-03-23", 0], ["2026-03-24", 0], ["2026-03-25", 0], ["2026-03-26", 0], ["2026-03-27", 0], ["2026-03-28", 0], ["2026-03-29", 0], ["2026-03-30", 0], ["2026-03-31", 0], ["2026-04-01", 0], ["2026-04-02", 0], ["2026-04-03", 0], ["2026-04-04", 0], ["2026-04-05", 0], ["2026-04-06", 0], ["2026-04-07", 0], ["2026-04-08", 0], ["2026-04-09", 0], ["2026-04-10", 0], ["2026-04-11", 0], ["2026-04-12", 0], ["2026-04-13", 0], ["2026-04-14", 0], ["2026-04-15", 0], ["2026-04-16", 0], ["2026-04-17", 0], ["2026-04-18", 0], ["2026-04-19", 0], ["2026-04-20", 0], ["2026-04-21", 1], ["2026-04-22", 0], ["2026-04-23", 0], ["2026-04-24", 0], ["2026-04-25", 0], ["2026-04-26", 0], ["2026-04-27", 0], ["2026-04-28", 0], ["2026-04-29", 0], ["2026-04-30", 0], ["2026-05-01", 0], ["2026-05-02", 0], ["2026-05-03", 0], ["2026-05-04", 0], ["2026-05-05", 0], ["2026-05-06", 0], ["2026-05-07", 0], ["2026-05-08", 0], ["2026-05-09", 0], ["2026-05-10", 0], ["2026-05-11", 0], ["2026-05-12", 0], ["2026-05-13", 0], ["2026-05-14", 0], ["2026-05-15", 0], ["2026-05-16", 0], ["2026-05-17", 0], ["2026-05-18", 0], ["2026-05-19", 0], ["2026-05-20", 0], ["2026-05-21", 0], ["2026-05-22", 0], ["2026-05-23", 0], ["2026-05-24", 0], ["2026-05-25", 0], ["2026-05-26", 0], ["2026-05-27", 0], ["2026-05-28", 0], ["2026-05-29", 0], ["2026-05-30", 0], ["2026-05-31", 0], ["2026-06-01", 0], ["2026-06-02", 0], ["2026-06-03", 0], ["2026-06-04", 0], ["2026-06-05", 0], ["2026-06-06", 0], ["2026-06-07", 0], ["2026-06-08", 0], ["2026-06-09", 0], ["2026-06-10", 0], ["2026-06-11", 0], ["2026-06-12", 0], ["2026-06-13", 0], ["2026-06-14", 0], ["2026-06-15", 0], ["2026-06-16", 0], ["2026-06-17", 1], ["2026-06-18", 0], ["2026-06-19", 0], ["2026-06-20", 0], ["2026-06-21", 0], ["2026-06-22", 0], ["2026-06-23", 0], ["2026-06-24", 0], ["2026-06-25", 0], ["2026-06-26", 0], ["2026-06-27", 0], ["2026-06-28", 0], ["2026-06-29", 0], ["2026-06-30", 0], ["2026-07-01", 0], ["2026-07-02", 0], ["2026-07-03", 0], ["2026-07-04", 0], ["2026-07-05", 0], ["2026-07-06", 0], ["2026-07-07", 0], ["2026-07-08", 0], ["2026-07-09", 0], ["2026-07-10", 0], ["2026-07-11", 0], ["2026-07-12", 0], ["2026-07-13", 0], ["2026-07-14", 0], ["2026-07-15", 0], ["2026-07-16", 0], ["2026-07-17", 0], ["2026-07-18", 0], ["2026-07-19", 1], ["2026-07-20", 0], ["2026-07-21", 0], ["2026-07-22", 0], ["2026-07-23", 0], ["2026-07-24", 0], ["2026-07-25", 0], ["2026-07-26", 0], ["2026-07-27", 0], ["2026-07-28", 0], ["2026-07-29", 0], ["2026-07-30", 0], ["2026-07-31", 0], ["2026-08-01", 0], ["2026-08-02", 0], ["2026-08-03", 1], ["2026-08-04", 1], ["2026-08-05", 0], ["2026-08-06", 0], ["2026-08-07", 0], ["2026-08-08", 0], ["2026-08-09", 0], ["2026-08-10", 0], ["2026-08-11", 0], ["2026-08-12", 1], ["2026-08-13", 0], ["2026-08-14", 0], ["2026-08-15", 0], ["2026-08-16", 0], ["2026-08-17", 0], ["2026-08-18", 0], ["2026-08-19", 0], ["2026-08-20", 0], ["2026-08-21", 0], ["2026-08-22", 0], ["2026-08-23", 0], ["2026-08-24", 0], ["2026-08-25", 0], ["2026-08-26", 0], ["2026-08-27", 0], ["2026-08-28", 0], ["2026-08-29", 0], ["2026-08-30", 0], ["2026-08-31", 0], ["2026-09-01", 0], ["2026-09-02", 0], ["2026-09-03", 0], ["2026-09-04", 0], ["2026-09-05", 0], ["2026-09-06", 0], ["2026-09-07", 0], ["2026-09-08", 0], ["2026-09-09", 0], ["2026-09-10", 0], ["2026-09-11", 0], ["2026-09-12", 0], ["2026-09-13", 0], ["2026-09-14", 0], ["2026-09-15", 0], ["2026-09-16", 0], ["2026-09-17", 0], ["2026-09-18", 0], ["2026-09-19", 0], ["2026-09-20", 0], ["2026-09-21", 0], ["2026-09-22", 0], ["2026-09-23", 0], ["2026-09-24", 0], ["2026-09-25", 0], ["2026-09-26", 0], ["2026-09-27", 0], ["2026-09-28", 0], ["2026-09-29", 0], ["2026-09-30", 0], ["2026-10-01", 0], ["2026-10-02", 0], ["2026-10-03", 0], ["2026-10-04", 0], ["2026-10-05", 0], ["2026-10-06", 0], ["2026-10-07", 0], ["2026-10-08", 0], ["2026-10-09", 0], ["2026-10-10", 0], ["2026-10-11", 0], ["2026-10-12", 0], ["2026-10-13", 0], ["2026-10-14", 0], ["2026-10-15", 0], ["2026-10-16", 0], ["2026-10-17", 0], ["2026-10-18", 0], ["2026-10-19", 0], ["2026-10-20", 0], ["2026-10-21", 0], ["2026-10-22", 0], ["2026-10-23", 0], ["2026-10-24", 0], ["2026-10-25", 0], ["2026-10-26", 0], ["2026-10-27", 0], ["2026-10-28", 0], ["2026-10-29", 0], ["2026-10-30", 0], ["2026-10-31", 0], ["2026-11-01", 0], ["2026-11-02", 0], ["2026-11-03", 0], ["2026-11-04", 0], ["2026-11-05", 0], ["2026-11-06", 0], ["2026-11-07", 0], ["2026-11-08", 0], ["2026-11-09", 0], ["2026-11-10", 0], ["2026-11-11", 0], ["2026-11-12", 0], ["2026-11-13", 0], ["2026-11-14", 0], ["2026-11-15", 0], ["2026-11-16", 0], ["2026-11-17", 0], ["2026-11-18", 0], ["2026-11-19", 0], ["2026-11-20", 0], ["2026-11-21", 0], ["2026-11-22", 0], ["2026-11-23", 0], ["2026-11-24", 0], ["2026-11-25", 0], ["2026-11-26", 0], ["2026-11-27", 0], ["2026-11-28", 0], ["2026-11-29", 0], ["2026-11-30", 0], ["2026-12-01", 0], ["2026-12-02", 0], ["2026-12-03", 0], ["2026-12-04", 0], ["2026-12-05", 0], ["2026-12-06", 0], ["2026-12-07", 0], ["2026-12-08", 0], ["2026-12-09", 0], ["2026-12-10", 0], ["2026-12-11", 0], ["2026-12-12", 0], ["2026-12-13", 0], ["2026-12-14", 0], ["2026-12-15", 0], ["2026-12-16", 0], ["2026-12-17", 2]]
+            data: [["2025-12-18", 0], ["2025-12-19", 0], ["2025-12-20", 0], ["2025-12-21", 0], ["2025-12-22", 0], ["2025-12-23", 0], ["2025-12-24", 0], ["2025-12-25", 0], ["2025-12-26", 0], ["2025-12-27", 0], ["2025-12-28", 0], ["2025-12-29", 0], ["2025-12-30", 0], ["2025-12-31", 0], ["2026-01-01", 0], ["2026-01-02", 0], ["2026-01-03", 0], ["2026-01-04", 0], ["2026-01-05", 0], ["2026-01-06", 0], ["2026-01-07", 0], ["2026-01-08", 0], ["2026-01-09", 0], ["2026-01-10", 0], ["2026-01-11", 0], ["2026-01-12", 0], ["2026-01-13", 1], ["2026-01-14", 0], ["2026-01-15", 0], ["2026-01-16", 0], ["2026-01-17", 0], ["2026-01-18", 0], ["2026-01-19", 0], ["2026-01-20", 0], ["2026-01-21", 0], ["2026-01-22", 0], ["2026-01-23", 0], ["2026-01-24", 0], ["2026-01-25", 0], ["2026-01-26", 0], ["2026-01-27", 0], ["2026-01-28", 0], ["2026-01-29", 0], ["2026-01-30", 0], ["2026-01-31", 0], ["2026-02-01", 0], ["2026-02-02", 0], ["2026-02-03", 0], ["2026-02-04", 0], ["2026-02-05", 0], ["2026-02-06", 0], ["2026-02-07", 0], ["2026-02-08", 0], ["2026-02-09", 0], ["2026-02-10", 0], ["2026-02-11", 0], ["2026-02-12", 0], ["2026-02-13", 0], ["2026-02-14", 1], ["2026-02-15", 0], ["2026-02-16", 0], ["2026-02-17", 0], ["2026-02-18", 0], ["2026-02-19", 0], ["2026-02-20", 0], ["2026-02-21", 0], ["2026-02-22", 0], ["2026-02-23", 0], ["2026-02-24", 0], ["2026-02-25", 0], ["2026-02-26", 0], ["2026-02-27", 0], ["2026-02-28", 0], ["2026-03-01", 0], ["2026-03-02", 0], ["2026-03-03", 0], ["2026-03-04", 0], ["2026-03-05", 0], ["2026-03-06", 0], ["2026-03-07", 0], ["2026-03-08", 0], ["2026-03-09", 0], ["2026-03-10", 0], ["2026-03-11", 0], ["2026-03-12", 0], ["2026-03-13", 0], ["2026-03-14", 0], ["2026-03-15", 0], ["2026-03-16", 0], ["2026-03-17", 0], ["2026-03-18", 0], ["2026-03-19", 0], ["2026-03-20", 0], ["2026-03-21", 0], ["2026-03-22", 0], ["2026-03-23", 0], ["2026-03-24", 0], ["2026-03-25", 0], ["2026-03-26", 0], ["2026-03-27", 0], ["2026-03-28", 0], ["2026-03-29", 0], ["2026-03-30", 0], ["2026-03-31", 0], ["2026-04-01", 0], ["2026-04-02", 0], ["2026-04-03", 0], ["2026-04-04", 0], ["2026-04-05", 0], ["2026-04-06", 0], ["2026-04-07", 0], ["2026-04-08", 0], ["2026-04-09", 0], ["2026-04-10", 0], ["2026-04-11", 0], ["2026-04-12", 0], ["2026-04-13", 0], ["2026-04-14", 0], ["2026-04-15", 0], ["2026-04-16", 0], ["2026-04-17", 0], ["2026-04-18", 0], ["2026-04-19", 0], ["2026-04-20", 0], ["2026-04-21", 1], ["2026-04-22", 0], ["2026-04-23", 0], ["2026-04-24", 0], ["2026-04-25", 0], ["2026-04-26", 0], ["2026-04-27", 0], ["2026-04-28", 0], ["2026-04-29", 0], ["2026-04-30", 0], ["2026-05-01", 0], ["2026-05-02", 0], ["2026-05-03", 0], ["2026-05-04", 0], ["2026-05-05", 0], ["2026-05-06", 0], ["2026-05-07", 0], ["2026-05-08", 0], ["2026-05-09", 0], ["2026-05-10", 0], ["2026-05-11", 0], ["2026-05-12", 0], ["2026-05-13", 0], ["2026-05-14", 0], ["2026-05-15", 0], ["2026-05-16", 0], ["2026-05-17", 0], ["2026-05-18", 0], ["2026-05-19", 0], ["2026-05-20", 0], ["2026-05-21", 0], ["2026-05-22", 0], ["2026-05-23", 0], ["2026-05-24", 0], ["2026-05-25", 0], ["2026-05-26", 0], ["2026-05-27", 0], ["2026-05-28", 0], ["2026-05-29", 0], ["2026-05-30", 0], ["2026-05-31", 0], ["2026-06-01", 0], ["2026-06-02", 0], ["2026-06-03", 0], ["2026-06-04", 0], ["2026-06-05", 0], ["2026-06-06", 0], ["2026-06-07", 0], ["2026-06-08", 0], ["2026-06-09", 0], ["2026-06-10", 0], ["2026-06-11", 0], ["2026-06-12", 0], ["2026-06-13", 0], ["2026-06-14", 0], ["2026-06-15", 0], ["2026-06-16", 0], ["2026-06-17", 1], ["2026-06-18", 0], ["2026-06-19", 0], ["2026-06-20", 0], ["2026-06-21", 0], ["2026-06-22", 0], ["2026-06-23", 0], ["2026-06-24", 0], ["2026-06-25", 0], ["2026-06-26", 0], ["2026-06-27", 0], ["2026-06-28", 0], ["2026-06-29", 0], ["2026-06-30", 0], ["2026-07-01", 0], ["2026-07-02", 0], ["2026-07-03", 0], ["2026-07-04", 0], ["2026-07-05", 0], ["2026-07-06", 0], ["2026-07-07", 0], ["2026-07-08", 0], ["2026-07-09", 0], ["2026-07-10", 0], ["2026-07-11", 0], ["2026-07-12", 0], ["2026-07-13", 0], ["2026-07-14", 0], ["2026-07-15", 0], ["2026-07-16", 0], ["2026-07-17", 0], ["2026-07-18", 0], ["2026-07-19", 1], ["2026-07-20", 0], ["2026-07-21", 0], ["2026-07-22", 0], ["2026-07-23", 0], ["2026-07-24", 0], ["2026-07-25", 0], ["2026-07-26", 0], ["2026-07-27", 0], ["2026-07-28", 0], ["2026-07-29", 0], ["2026-07-30", 0], ["2026-07-31", 0], ["2026-08-01", 0], ["2026-08-02", 0], ["2026-08-03", 1], ["2026-08-04", 1], ["2026-08-05", 0], ["2026-08-06", 0], ["2026-08-07", 0], ["2026-08-08", 0], ["2026-08-09", 0], ["2026-08-10", 0], ["2026-08-11", 0], ["2026-08-12", 1], ["2026-08-13", 0], ["2026-08-14", 0], ["2026-08-15", 0], ["2026-08-16", 0], ["2026-08-17", 0], ["2026-08-18", 0], ["2026-08-19", 0], ["2026-08-20", 0], ["2026-08-21", 0], ["2026-08-22", 0], ["2026-08-23", 0], ["2026-08-24", 0], ["2026-08-25", 0], ["2026-08-26", 0], ["2026-08-27", 0], ["2026-08-28", 0], ["2026-08-29", 0], ["2026-08-30", 0], ["2026-08-31", 0], ["2026-09-01", 0], ["2026-09-02", 0], ["2026-09-03", 0], ["2026-09-04", 0], ["2026-09-05", 0], ["2026-09-06", 0], ["2026-09-07", 0], ["2026-09-08", 0], ["2026-09-09", 0], ["2026-09-10", 0], ["2026-09-11", 0], ["2026-09-12", 0], ["2026-09-13", 0], ["2026-09-14", 0], ["2026-09-15", 0], ["2026-09-16", 0], ["2026-09-17", 0], ["2026-09-18", 0], ["2026-09-19", 0], ["2026-09-20", 0], ["2026-09-21", 0], ["2026-09-22", 0], ["2026-09-23", 0], ["2026-09-24", 0], ["2026-09-25", 0], ["2026-09-26", 0], ["2026-09-27", 0], ["2026-09-28", 0], ["2026-09-29", 0], ["2026-09-30", 0], ["2026-10-01", 0], ["2026-10-02", 0], ["2026-10-03", 0], ["2026-10-04", 0], ["2026-10-05", 0], ["2026-10-06", 0], ["2026-10-07", 0], ["2026-10-08", 0], ["2026-10-09", 0], ["2026-10-10", 0], ["2026-10-11", 0], ["2026-10-12", 0], ["2026-10-13", 0], ["2026-10-14", 0], ["2026-10-15", 0], ["2026-10-16", 0], ["2026-10-17", 0], ["2026-10-18", 0], ["2026-10-19", 0], ["2026-10-20", 0], ["2026-10-21", 0], ["2026-10-22", 0], ["2026-10-23", 0], ["2026-10-24", 0], ["2026-10-25", 0], ["2026-10-26", 0], ["2026-10-27", 0], ["2026-10-28", 0], ["2026-10-29", 0], ["2026-10-30", 0], ["2026-10-31", 0], ["2026-11-01", 0], ["2026-11-02", 0], ["2026-11-03", 0], ["2026-11-04", 0], ["2026-11-05", 0], ["2026-11-06", 0], ["2026-11-07", 0], ["2026-11-08", 0], ["2026-11-09", 0], ["2026-11-10", 0], ["2026-11-11", 0], ["2026-11-12", 0], ["2026-11-13", 0], ["2026-11-14", 0], ["2026-11-15", 0], ["2026-11-16", 0], ["2026-11-17", 0], ["2026-11-18", 0], ["2026-11-19", 0], ["2026-11-20", 0], ["2026-11-21", 0], ["2026-11-22", 0], ["2026-11-23", 0], ["2026-11-24", 0], ["2026-11-25", 0], ["2026-11-26", 0], ["2026-11-27", 0], ["2026-11-28", 0], ["2026-11-29", 0], ["2026-11-30", 0], ["2026-12-01", 0], ["2026-12-02", 0], ["2026-12-03", 0], ["2026-12-04", 0], ["2026-12-05", 0], ["2026-12-06", 0], ["2026-12-07", 0], ["2026-12-08", 0], ["2026-12-09", 0], ["2026-12-10", 0], ["2026-12-11", 0], ["2026-12-12", 0], ["2026-12-13", 0], ["2026-12-14", 0], ["2026-12-15", 0], ["2026-12-16", 0], ["2026-12-17", 2], ["2026-12-18", 0]]
         }]
 
     };
 
     myChart.setOption(option);
+    });
 </script>
     
 
@@ -803,7 +850,7 @@
                             <div class="card-image">
                                 
                                 
-                                <img src="/gyl_coding/medias/featureimages/8.jpg" class="responsive-img" alt="笔记本散热优化">
+                                <img src="/gyl_coding/medias/featureimages/8.jpg" class="responsive-img" loading="lazy" decoding="async" alt="笔记本散热优化">
                                 
                                 <span class="card-title">笔记本散热优化</span>
                             </div>
@@ -874,7 +921,7 @@
                         <a href="/gyl_coding/hongkong.html">
                             <div class="card-image">
                                 
-                                <img src="/gyl_coding/medias/hongkong/img.png" class="responsive-img" alt="香港迪士尼出行游玩攻略">
+                                <img src="/gyl_coding/medias/hongkong/img.jpg" class="responsive-img" loading="lazy" decoding="async" alt="香港迪士尼出行游玩攻略">
                                 
                                 <span class="card-title">香港迪士尼出行游玩攻略</span>
                             </div>
@@ -938,7 +985,7 @@
                             <div class="card-image">
                                 
                                 
-                                <img src="/gyl_coding/medias/featureimages/3.jpg" class="responsive-img" alt="Windows设置">
+                                <img src="/gyl_coding/medias/featureimages/3.jpg" class="responsive-img" loading="lazy" decoding="async" alt="Windows设置">
                                 
                                 <span class="card-title">Windows设置</span>
                             </div>
@@ -999,7 +1046,7 @@
                         <a href="/gyl_coding/gitcommitmessage.html">
                             <div class="card-image">
                                 
-                                <img src="/gyl_coding/medias/images/git.jpeg" class="responsive-img" alt="Git Commit Message 编写指南">
+                                <img src="/gyl_coding/medias/images/git.jpeg" class="responsive-img" loading="lazy" decoding="async" alt="Git Commit Message 编写指南">
                                 
                                 <span class="card-title">Git Commit Message 编写指南</span>
                             </div>
@@ -1055,10 +1102,69 @@
             <article class="cd-timeline-content" data-aos="fade-up">
                 <div class="article col s12 m6">
                     <div class="card">
+                        <a href="/gyl_coding/eps-xiang-mu.html">
+                            <div class="card-image">
+                                
+                                <img src="/gyl_coding/medias/images/f44d30758a59222bba974f.jpg" class="responsive-img" loading="lazy" decoding="async" alt="项目开发经验">
+                                
+                                <span class="card-title">项目开发经验</span>
+                            </div>
+                        </a>
+                        <div class="card-content article-content">
+                            <div class="summary block-with-text">
+                                
+                                快速介绍项目开发
+                                
+                            </div>
+                            <div class="publish-info">
+                                <span class="publish-date">
+                                    <i
+                                        class="fa fa-clock-o fa-fw icon-date"></i>2022-10-14
+                                </span>
+                                <span class="publish-author">
+                                    
+                                    <i class="fa fa-bookmark fa-fw icon-category"></i>
+                                    
+                                    <a href="/gyl_coding/categories/项目实战/" class="post-category" target="_blank">
+                                        项目实战
+                                    </a>
+                                    
+                                    
+                                </span>
+                            </div>
+                        </div>
+
+                        
+                        <div class="card-action article-tags">
+                            
+                            <a href="/gyl_coding/tags/项目实战/"><span class="chip bg-color">项目实战</span></a>
+                            
+                        </div>
+                        
+                    </div>
+                </div>
+            </article>
+        </div>
+        
+        <div class="cd-timeline-block">
+
+            
+            
+
+            
+            
+
+            
+            <div class="cd-timeline-img day" data-aos="zoom-in-up">
+                <span>14</span>
+            </div>
+            <article class="cd-timeline-content" data-aos="fade-up">
+                <div class="article col s12 m6">
+                    <div class="card">
                         <a href="/gyl_coding/dockervolume.html">
                             <div class="card-image">
                                 
-                                <img src="/gyl_coding/medias/images/zhouju.jpg" class="responsive-img" alt="Docker 挂载容器配置文件">
+                                <img src="/gyl_coding/medias/images/zhouju.jpg" class="responsive-img" loading="lazy" decoding="async" alt="Docker 挂载容器配置文件">
                                 
                                 <span class="card-title">Docker 挂载容器配置文件</span>
                             </div>
@@ -1116,132 +1222,10 @@
             <article class="cd-timeline-content" data-aos="fade-up">
                 <div class="article col s12 m6">
                     <div class="card">
-                        <a href="/gyl_coding/runredisondocker.html">
-                            <div class="card-image">
-                                
-                                <img src="/gyl_coding/medias/images/8724a96001632ef6b7d2917d0a13d287.jpeg" class="responsive-img" alt="Docker运行Redis容器">
-                                
-                                <span class="card-title">Docker运行Redis容器</span>
-                            </div>
-                        </a>
-                        <div class="card-content article-content">
-                            <div class="summary block-with-text">
-                                
-                                纯纯的安装配置教程。
-                                
-                            </div>
-                            <div class="publish-info">
-                                <span class="publish-date">
-                                    <i
-                                        class="fa fa-clock-o fa-fw icon-date"></i>2022-10-14
-                                </span>
-                                <span class="publish-author">
-                                    
-                                    <i class="fa fa-bookmark fa-fw icon-category"></i>
-                                    
-                                    <a href="/gyl_coding/categories/软件安装与配置/" class="post-category" target="_blank">
-                                        软件安装与配置
-                                    </a>
-                                    
-                                    
-                                </span>
-                            </div>
-                        </div>
-
-                        
-                        <div class="card-action article-tags">
-                            
-                            <a href="/gyl_coding/tags/Docker/"><span class="chip bg-color">Docker</span></a>
-                            
-                            <a href="/gyl_coding/tags/Redis/"><span class="chip bg-color">Redis</span></a>
-                            
-                            <a href="/gyl_coding/tags/容器技术/"><span class="chip bg-color">容器技术</span></a>
-                            
-                        </div>
-                        
-                    </div>
-                </div>
-            </article>
-        </div>
-        
-        <div class="cd-timeline-block">
-
-            
-            
-
-            
-            
-
-            
-            <div class="cd-timeline-img day" data-aos="zoom-in-up">
-                <span>14</span>
-            </div>
-            <article class="cd-timeline-content" data-aos="fade-up">
-                <div class="article col s12 m6">
-                    <div class="card">
-                        <a href="/gyl_coding/eps-xiang-mu.html">
-                            <div class="card-image">
-                                
-                                <img src="/gyl_coding/medias/images/f44d30758a59222bba974f.jpg" class="responsive-img" alt="项目开发经验">
-                                
-                                <span class="card-title">项目开发经验</span>
-                            </div>
-                        </a>
-                        <div class="card-content article-content">
-                            <div class="summary block-with-text">
-                                
-                                快速介绍项目开发
-                                
-                            </div>
-                            <div class="publish-info">
-                                <span class="publish-date">
-                                    <i
-                                        class="fa fa-clock-o fa-fw icon-date"></i>2022-10-14
-                                </span>
-                                <span class="publish-author">
-                                    
-                                    <i class="fa fa-bookmark fa-fw icon-category"></i>
-                                    
-                                    <a href="/gyl_coding/categories/项目实战/" class="post-category" target="_blank">
-                                        项目实战
-                                    </a>
-                                    
-                                    
-                                </span>
-                            </div>
-                        </div>
-
-                        
-                        <div class="card-action article-tags">
-                            
-                            <a href="/gyl_coding/tags/项目实战/"><span class="chip bg-color">项目实战</span></a>
-                            
-                        </div>
-                        
-                    </div>
-                </div>
-            </article>
-        </div>
-        
-        <div class="cd-timeline-block">
-
-            
-            
-
-            
-            
-
-            
-            <div class="cd-timeline-img day" data-aos="zoom-in-up">
-                <span>14</span>
-            </div>
-            <article class="cd-timeline-content" data-aos="fade-up">
-                <div class="article col s12 m6">
-                    <div class="card">
                         <a href="/gyl_coding/virtualboxinstallmacos.html">
                             <div class="card-image">
                                 
-                                <img src="/gyl_coding/medias/images/788c95978d900189aaac1beb7625592.jpg" class="responsive-img" alt="VirtualBox安装MacOS">
+                                <img src="/gyl_coding/medias/images/788c95978d900189aaac1beb7625592.jpg" class="responsive-img" loading="lazy" decoding="async" alt="VirtualBox安装MacOS">
                                 
                                 <span class="card-title">VirtualBox安装MacOS</span>
                             </div>
@@ -1301,10 +1285,73 @@
             <article class="cd-timeline-content" data-aos="fade-up">
                 <div class="article col s12 m6">
                     <div class="card">
+                        <a href="/gyl_coding/runredisondocker.html">
+                            <div class="card-image">
+                                
+                                <img src="/gyl_coding/medias/images/8724a96001632ef6b7d2917d0a13d287.jpeg" class="responsive-img" loading="lazy" decoding="async" alt="Docker运行Redis容器">
+                                
+                                <span class="card-title">Docker运行Redis容器</span>
+                            </div>
+                        </a>
+                        <div class="card-content article-content">
+                            <div class="summary block-with-text">
+                                
+                                纯纯的安装配置教程。
+                                
+                            </div>
+                            <div class="publish-info">
+                                <span class="publish-date">
+                                    <i
+                                        class="fa fa-clock-o fa-fw icon-date"></i>2022-10-14
+                                </span>
+                                <span class="publish-author">
+                                    
+                                    <i class="fa fa-bookmark fa-fw icon-category"></i>
+                                    
+                                    <a href="/gyl_coding/categories/软件安装与配置/" class="post-category" target="_blank">
+                                        软件安装与配置
+                                    </a>
+                                    
+                                    
+                                </span>
+                            </div>
+                        </div>
+
+                        
+                        <div class="card-action article-tags">
+                            
+                            <a href="/gyl_coding/tags/Docker/"><span class="chip bg-color">Docker</span></a>
+                            
+                            <a href="/gyl_coding/tags/Redis/"><span class="chip bg-color">Redis</span></a>
+                            
+                            <a href="/gyl_coding/tags/容器技术/"><span class="chip bg-color">容器技术</span></a>
+                            
+                        </div>
+                        
+                    </div>
+                </div>
+            </article>
+        </div>
+        
+        <div class="cd-timeline-block">
+
+            
+            
+
+            
+            
+
+            
+            <div class="cd-timeline-img day" data-aos="zoom-in-up">
+                <span>14</span>
+            </div>
+            <article class="cd-timeline-content" data-aos="fade-up">
+                <div class="article col s12 m6">
+                    <div class="card">
                         <a href="/gyl_coding/developskill.html">
                             <div class="card-image">
                                 
-                                <img src="/gyl_coding/medias/images/黑客地图.jpg" class="responsive-img" alt="常见开发技巧">
+                                <img src="/gyl_coding/medias/images/黑客地图.jpg" class="responsive-img" loading="lazy" decoding="async" alt="常见开发技巧">
                                 
                                 <span class="card-title">常见开发技巧</span>
                             </div>
@@ -1367,7 +1414,7 @@
                         <a href="/gyl_coding/mysqldataloss.html">
                             <div class="card-image">
                                 
-                                <img src="/gyl_coding/medias/images/赛车手.jpg" class="responsive-img" alt="Mysql丢失数据的场景">
+                                <img src="/gyl_coding/medias/images/赛车手.jpg" class="responsive-img" loading="lazy" decoding="async" alt="Mysql丢失数据的场景">
                                 
                                 <span class="card-title">Mysql丢失数据的场景</span>
                             </div>
@@ -1428,7 +1475,7 @@
                         <a href="/gyl_coding/developbloglog.html">
                             <div class="card-image">
                                 
-                                <img src="/gyl_coding/medias/images/黑客人.jpg" class="responsive-img" alt="个人博客搭建避坑指南">
+                                <img src="/gyl_coding/medias/images/黑客人.jpg" class="responsive-img" loading="lazy" decoding="async" alt="个人博客搭建避坑指南">
                                 
                                 <span class="card-title">个人博客搭建避坑指南</span>
                             </div>
@@ -1502,7 +1549,7 @@
                             <div class="card-image">
                                 
                                 
-                                <img src="/gyl_coding/medias/featureimages/23.jpg" class="responsive-img" alt="个人博客搭建转载文章">
+                                <img src="/gyl_coding/medias/featureimages/23.jpg" class="responsive-img" loading="lazy" decoding="async" alt="个人博客搭建转载文章">
                                 
                                 <span class="card-title">个人博客搭建转载文章</span>
                             </div>
@@ -1634,7 +1681,7 @@
 
 <script language=javascript>
     function siteTime() {
-        window.setTimeout("siteTime()", 1000);
+        window.setTimeout(siteTime, 1000);
         var seconds = 1000;
         var minutes = seconds * 60;
         var hours = minutes * 60;
@@ -1642,7 +1689,7 @@
         var years = days * 365;
         var today = new Date();
         var todayYear = today.getFullYear();
-        var todayMonth = today.getMonth() + 1;
+        var todayMonth = today.getMonth() + 12;
         var todayDate = today.getDate();
         var todayHour = today.getHours();
         var todayMinute = today.getMinutes();
@@ -1703,11 +1750,11 @@ $(function () {
 </div>
 
 
-        <script src="https://cdn.bootcss.com/materialize/1.0.0/js/materialize.min.js"></script>
-        <script src="https://cdn.bootcss.com/masonry/4.2.2/masonry.pkgd.min.js"></script>
-        <script src="https://cdn.bootcss.com/aos/3.0.0-beta.6/aos.js"></script>
-        <script src="https://cdn.bootcss.com/scrollprogress/3.0.2/scrollProgress.min.js"></script>
-        <script src="https://cdn.bootcss.com/lightgallery/1.6.12/js/lightgallery-all.min.js"></script>
+        <script src="/gyl_coding/libs/materialize/materialize.min.js"></script>
+        <script src="/gyl_coding/libs/masonry/masonry.pkgd.min.js"></script>
+        <script src="/gyl_coding/libs/aos/aos.js"></script>
+        <script src="/gyl_coding/libs/scrollprogress/scrollProgress.min.js"></script>
+        <script src="/gyl_coding/libs/lightGallery/js/lightgallery-all.min.js"></script>
         <script src="/gyl_coding/js/matery.js"></script>
 
         <!-- Global site tag (gtag.js) - Google Analytics -->
@@ -1758,7 +1805,7 @@ $(function () {
         <!-- 背景动态彩带 Gongyl shw 2018  add 2019.09.15-->
         
 
-    <script src="/gyl_coding/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginRootPath":"live2dw/","pluginJsPath":"lib/","pluginModelPath":"assets/","tagMode":false,"log":false,"model":{"jsonPath":"/gyl_coding/live2dw/assets/wanko.model.json"},"display":{"position":"left","width":150,"height":200},"mobile":{"show":false},"react":{"opacity":0.7}});</script>
+    <script>(function(){function boot(){var s=document.createElement('script');s.src="/gyl_coding/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05";s.async=true;s.onload=function(){L2Dwidget.init({"pluginRootPath":"live2dw/","pluginJsPath":"lib/","pluginModelPath":"assets/","tagMode":false,"log":false,"model":{"jsonPath":"/gyl_coding/live2dw/assets/wanko.model.json"},"display":{"position":"left","width":150,"height":200},"mobile":{"show":false},"react":{"opacity":0.7}});};document.body.appendChild(s);}function later(){if('requestIdleCallback' in window){requestIdleCallback(boot,{timeout:3000});}else{setTimeout(boot,1500);}}if(document.readyState==='complete'){later();}else{window.addEventListener('load',later);}})();</script>
         <style>
             [bg-lazy] {
                 background-image: none !important;

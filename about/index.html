@@ -21,12 +21,11 @@
     <link rel="icon" type="image/png" href="/gyl_coding/favicon.png">
 
     <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/awesome/css/font-awesome.min.css">
-    <link rel="stylesheet" type="text/css" href="https://cdn.bootcss.com/materialize/1.0.0/css/materialize.min.css">
-    <link rel="stylesheet" type="text/css" href="https://cdn.bootcss.com/aos/3.0.0-beta.6/aos.css">
-    <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/animate/animate.min.css">
-    <link rel="stylesheet" type="text/css" href="https://cdn.bootcss.com/lightgallery/1.6.12/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/lightGallery/css/lightgallery.min.css">
     <link rel="stylesheet" type="text/css" href="/gyl_coding/css/matery.css">
-    <link rel="stylesheet" type="text/css" href="/gyl_coding/css/my.css?v=2026121703">
+    <link rel="stylesheet" type="text/css" href="/gyl_coding/css/my.css?v=2026121801">
     
     <style type="text/css">
         
@@ -39,8 +38,55 @@
         
     </style>
 
-    <script src="https://ajax.aspnetcdn.com/ajax/jquery/jquery-2.1.4.min.js"></script>
-    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
+    <script src="/gyl_coding/libs/jquery/jquery-2.2.0.min.js"></script>
+    <script>
+        (function () {
+            window.__lazyScripts = window.__lazyScripts || {};
+            function loadNow(src, cb) {
+                var state = window.__lazyScripts[src];
+                if (state && state.loaded) {
+                    if (cb) cb();
+                    return;
+                }
+                if (state && state.loading) {
+                    if (cb) state.queue.push(cb);
+                    return;
+                }
+                state = window.__lazyScripts[src] = { loading: true, loaded: false, queue: cb ? [cb] : [] };
+                var s = document.createElement('script');
+                s.src = src;
+                s.async = true;
+                s.onload = function () {
+                    state.loading = false;
+                    state.loaded = true;
+                    var q = state.queue;
+                    state.queue = [];
+                    for (var i = 0; i < q.length; i++) {
+                        q[i]();
+                    }
+                };
+                document.head.appendChild(s);
+            }
+            window.lazyLoadScript = function (src, el, cb) {
+                if ('IntersectionObserver' in window && el) {
+                    var io = new IntersectionObserver(function (entries) {
+                        for (var i = 0; i < entries.length; i++) {
+                            if (entries[i].isIntersecting) {
+                                io.unobserve(el);
+                                io.disconnect();
+                                loadNow(src, cb);
+                                return;
+                            }
+                        }
+                    }, { rootMargin: '200px' });
+                    io.observe(el);
+                } else {
+                    loadNow(src, cb);
+                }
+            };
+        })();
+    </script>
+    <script defer src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
     
     <script>
         var _hmt = _hmt || [];
@@ -826,8 +872,8 @@
     </div>
 </div>
 
-<script type="text/javascript" src="https://cdn.bootcss.com/echarts/4.7.0/echarts.min.js"></script>
 <script>
+    window.lazyLoadScript('/gyl_coding/libs/echarts/echarts.min.js', document.getElementById('postCharts'), function () {
     let postsChart = echarts.init(document.getElementById('posts-chart'));
     let categoriesChart = echarts.init(document.getElementById('categories-chart'));
     let tagsChart = echarts.init(document.getElementById('tags-chart'));
@@ -893,7 +939,7 @@
                 type: 'pie',
                 radius: '50%',
                 color: ['#6772e5', '#ff9e0f', '#fa755a', '#3ecf8e', '#82d3f4', '#ab47bc', '#525f7f', '#f51c47', '#26A69A'],
-                data: [{"name":"开发技巧","value":9},{"name":"AI","value":3},{"name":"旅游","value":1},{"name":"项目实战","value":3},{"name":"硬件","value":1},{"name":"软件安装与配置","value":3},{"name":"操作系统","value":1},{"name":"系统","value":1},{"name":"技术总结","value":1},{"name":"软件使用","value":1}],
+                data: [{"name":"开发技巧","value":9},{"name":"软件安装与配置","value":3},{"name":"AI","value":3},{"name":"项目实战","value":3},{"name":"旅游","value":1},{"name":"操作系统","value":1},{"name":"系统","value":1},{"name":"硬件","value":1},{"name":"技术总结","value":1},{"name":"软件使用","value":1}],
                 itemStyle: {
                     emphasis: {
                         shadowBlur: 10,
@@ -915,7 +961,7 @@
         xAxis: [
             {
                 type: 'category',
-                data: ["Agent","Java","AI","Windows","Hexo","Codex","Claude Code","DeepSeek","大模型","Docker"]
+                data: ["Agent","Java","AI","Hexo","Windows","大模型","Codex","Claude Code","博客","Spring Boot"]
             }
         ],
         yAxis: [
@@ -954,6 +1000,7 @@
     postsChart.setOption(postsOption);
     categoriesChart.setOption(categoriesOption);
     tagsChart.setOption(tagsOption);
+    });
 </script>
 
                 
@@ -1045,6 +1092,30 @@
         <div class="tag-chips center-align">
             
             
+            <a href="/gyl_coding/tags/AI/" target="_blank">
+                <span class="chip center-align waves-effect waves-light chip-default">AI</span>
+            </a>
+            
+            
+            
+            <a href="/gyl_coding/tags/Agent/" target="_blank">
+                <span class="chip center-align waves-effect waves-light chip-default">Agent</span>
+            </a>
+            
+            
+            
+            <a href="/gyl_coding/tags/Prompt/" target="_blank">
+                <span class="chip center-align waves-effect waves-light chip-default">Prompt</span>
+            </a>
+            
+            
+            
+            <a href="/gyl_coding/tags/大模型/" target="_blank">
+                <span class="chip center-align waves-effect waves-light chip-default">大模型</span>
+            </a>
+            
+            
+            
             <a href="/gyl_coding/tags/Codex/" target="_blank">
                 <span class="chip center-align waves-effect waves-light chip-default">Codex</span>
             </a>
@@ -1069,8 +1140,20 @@
             
             
             
-            <a href="/gyl_coding/tags/Agent/" target="_blank">
-                <span class="chip center-align waves-effect waves-light chip-default">Agent</span>
+            <a href="/gyl_coding/tags/Hexo/" target="_blank">
+                <span class="chip center-align waves-effect waves-light chip-default">Hexo</span>
+            </a>
+            
+            
+            
+            <a href="/gyl_coding/tags/Github/" target="_blank">
+                <span class="chip center-align waves-effect waves-light chip-default">Github</span>
+            </a>
+            
+            
+            
+            <a href="/gyl_coding/tags/博客/" target="_blank">
+                <span class="chip center-align waves-effect waves-light chip-default">博客</span>
             </a>
             
             
@@ -1087,14 +1170,28 @@
             
             
             
-            <a href="/gyl_coding/tags/AI/" target="_blank">
-                <span class="chip center-align waves-effect waves-light chip-default">AI</span>
+            <a href="/gyl_coding/tags/SEO/" target="_blank">
+                <span class="chip center-align waves-effect waves-light chip-default">SEO</span>
             </a>
             
             
             
-            <a href="/gyl_coding/tags/Claude-Desktop/" target="_blank">
-                <span class="chip center-align waves-effect waves-light chip-default">Claude Desktop</span>
+            <a href="/gyl_coding/tags/GitHub-Pages/" target="_blank">
+                <span class="chip center-align waves-effect waves-light chip-default">GitHub Pages</span>
+            </a>
+            
+            
+            
+            
+            
+            <a href="/gyl_coding/tags/Spring-Boot/" target="_blank">
+                <span class="chip center-align waves-effect waves-light chip-default">Spring Boot</span>
+            </a>
+            
+            
+            
+            <a href="/gyl_coding/tags/AI编程/" target="_blank">
+                <span class="chip center-align waves-effect waves-light chip-default">AI编程</span>
             </a>
             
             
@@ -1105,40 +1202,20 @@
             
             
             
+            <a href="/gyl_coding/tags/Claude-Desktop/" target="_blank">
+                <span class="chip center-align waves-effect waves-light chip-default">Claude Desktop</span>
+            </a>
+            
+            
+            
             <a href="/gyl_coding/tags/Anthropic/" target="_blank">
                 <span class="chip center-align waves-effect waves-light chip-default">Anthropic</span>
             </a>
             
             
             
-            <a href="/gyl_coding/tags/大模型/" target="_blank">
-                <span class="chip center-align waves-effect waves-light chip-default">大模型</span>
-            </a>
-            
-            
-            
-            <a href="/gyl_coding/tags/Prompt/" target="_blank">
-                <span class="chip center-align waves-effect waves-light chip-default">Prompt</span>
-            </a>
-            
-            
-            
-            <a href="/gyl_coding/tags/Docker/" target="_blank">
-                <span class="chip center-align waves-effect waves-light chip-default">Docker</span>
-            </a>
-            
-            
-            
-            <a href="/gyl_coding/tags/Docker-compose/" target="_blank">
-                <span class="chip center-align waves-effect waves-light chip-default">Docker compose</span>
-            </a>
-            
-            
-            
-            
-            
-            <a href="/gyl_coding/tags/学习路线/" target="_blank">
-                <span class="chip center-align waves-effect waves-light chip-default">学习路线</span>
+            <a href="/gyl_coding/tags/项目实战/" target="_blank">
+                <span class="chip center-align waves-effect waves-light chip-default">项目实战</span>
             </a>
             
             
@@ -1161,8 +1238,14 @@
             
             
             
-            <a href="/gyl_coding/tags/AI编程/" target="_blank">
-                <span class="chip center-align waves-effect waves-light chip-default">AI编程</span>
+            <a href="/gyl_coding/tags/Docker/" target="_blank">
+                <span class="chip center-align waves-effect waves-light chip-default">Docker</span>
+            </a>
+            
+            
+            
+            <a href="/gyl_coding/tags/Docker-compose/" target="_blank">
+                <span class="chip center-align waves-effect waves-light chip-default">Docker compose</span>
             </a>
             
             
@@ -1175,6 +1258,48 @@
             
             <a href="/gyl_coding/tags/工作流/" target="_blank">
                 <span class="chip center-align waves-effect waves-light chip-default">工作流</span>
+            </a>
+            
+            
+            
+            <a href="/gyl_coding/tags/MCP/" target="_blank">
+                <span class="chip center-align waves-effect waves-light chip-default">MCP</span>
+            </a>
+            
+            
+            
+            <a href="/gyl_coding/tags/学习路线/" target="_blank">
+                <span class="chip center-align waves-effect waves-light chip-default">学习路线</span>
+            </a>
+            
+            
+            
+            <a href="/gyl_coding/tags/VirtualBox/" target="_blank">
+                <span class="chip center-align waves-effect waves-light chip-default">VirtualBox</span>
+            </a>
+            
+            
+            
+            <a href="/gyl_coding/tags/MacOS/" target="_blank">
+                <span class="chip center-align waves-effect waves-light chip-default">MacOS</span>
+            </a>
+            
+            
+            
+            <a href="/gyl_coding/tags/虚拟机/" target="_blank">
+                <span class="chip center-align waves-effect waves-light chip-default">虚拟机</span>
+            </a>
+            
+            
+            
+            <a href="/gyl_coding/tags/Redis/" target="_blank">
+                <span class="chip center-align waves-effect waves-light chip-default">Redis</span>
+            </a>
+            
+            
+            
+            <a href="/gyl_coding/tags/容器技术/" target="_blank">
+                <span class="chip center-align waves-effect waves-light chip-default">容器技术</span>
             </a>
             
             
@@ -1209,6 +1334,24 @@
             
             
             
+            <a href="/gyl_coding/tags/Gitee/" target="_blank">
+                <span class="chip center-align waves-effect waves-light chip-default">Gitee</span>
+            </a>
+            
+            
+            
+            <a href="/gyl_coding/tags/注册表/" target="_blank">
+                <span class="chip center-align waves-effect waves-light chip-default">注册表</span>
+            </a>
+            
+            
+            
+            <a href="/gyl_coding/tags/windows/" target="_blank">
+                <span class="chip center-align waves-effect waves-light chip-default">windows</span>
+            </a>
+            
+            
+            
             <a href="/gyl_coding/tags/散热/" target="_blank">
                 <span class="chip center-align waves-effect waves-light chip-default">散热</span>
             </a>
@@ -1221,69 +1364,11 @@
             
             
             
-            <a href="/gyl_coding/tags/Spring-Boot/" target="_blank">
-                <span class="chip center-align waves-effect waves-light chip-default">Spring Boot</span>
+            <a href="/gyl_coding/tags/Idea/" target="_blank">
+                <span class="chip center-align waves-effect waves-light chip-default">Idea</span>
             </a>
             
             
-            
-            <a href="/gyl_coding/tags/Hexo/" target="_blank">
-                <span class="chip center-align waves-effect waves-light chip-default">Hexo</span>
-            </a>
-            
-            
-            
-            <a href="/gyl_coding/tags/SEO/" target="_blank">
-                <span class="chip center-align waves-effect waves-light chip-default">SEO</span>
-            </a>
-            
-            
-            
-            <a href="/gyl_coding/tags/GitHub-Pages/" target="_blank">
-                <span class="chip center-align waves-effect waves-light chip-default">GitHub Pages</span>
-            </a>
-            
-            
-            
-            <a href="/gyl_coding/tags/MCP/" target="_blank">
-                <span class="chip center-align waves-effect waves-light chip-default">MCP</span>
-            </a>
-            
-            
-            
-            <a href="/gyl_coding/tags/Redis/" target="_blank">
-                <span class="chip center-align waves-effect waves-light chip-default">Redis</span>
-            </a>
-            
-            
-            
-            <a href="/gyl_coding/tags/容器技术/" target="_blank">
-                <span class="chip center-align waves-effect waves-light chip-default">容器技术</span>
-            </a>
-            
-            
-            
-            <a href="/gyl_coding/tags/项目实战/" target="_blank">
-                <span class="chip center-align waves-effect waves-light chip-default">项目实战</span>
-            </a>
-            
-            
-            
-            <a href="/gyl_coding/tags/VirtualBox/" target="_blank">
-                <span class="chip center-align waves-effect waves-light chip-default">VirtualBox</span>
-            </a>
-            
-            
-            
-            <a href="/gyl_coding/tags/MacOS/" target="_blank">
-                <span class="chip center-align waves-effect waves-light chip-default">MacOS</span>
-            </a>
-            
-            
-            
-            <a href="/gyl_coding/tags/虚拟机/" target="_blank">
-                <span class="chip center-align waves-effect waves-light chip-default">虚拟机</span>
-            </a>
             
             
             
@@ -1305,38 +1390,6 @@
             
             
             
-            <a href="/gyl_coding/tags/注册表/" target="_blank">
-                <span class="chip center-align waves-effect waves-light chip-default">注册表</span>
-            </a>
-            
-            
-            
-            <a href="/gyl_coding/tags/windows/" target="_blank">
-                <span class="chip center-align waves-effect waves-light chip-default">windows</span>
-            </a>
-            
-            
-            
-            <a href="/gyl_coding/tags/Github/" target="_blank">
-                <span class="chip center-align waves-effect waves-light chip-default">Github</span>
-            </a>
-            
-            
-            
-            <a href="/gyl_coding/tags/博客/" target="_blank">
-                <span class="chip center-align waves-effect waves-light chip-default">博客</span>
-            </a>
-            
-            
-            
-            <a href="/gyl_coding/tags/Idea/" target="_blank">
-                <span class="chip center-align waves-effect waves-light chip-default">Idea</span>
-            </a>
-            
-            
-            
-            
-            
             <a href="/gyl_coding/tags/mysql/" target="_blank">
                 <span class="chip center-align waves-effect waves-light chip-default">mysql</span>
             </a>
@@ -1345,12 +1398,6 @@
             
             <a href="/gyl_coding/tags/面试题/" target="_blank">
                 <span class="chip center-align waves-effect waves-light chip-default">面试题</span>
-            </a>
-            
-            
-            
-            <a href="/gyl_coding/tags/Gitee/" target="_blank">
-                <span class="chip center-align waves-effect waves-light chip-default">Gitee</span>
             </a>
             
             
@@ -1390,7 +1437,7 @@
             <td>本科</td>
             <td rowspan="4"> 
             <div class="img-item" data-src="https://gitee.com/gyl_coding/gyl_coding/raw/master/medias/avatars/gongyl.jpg" data-sub-html=".caption">
-            <img width="120" src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="https://gitee.com/gyl_coding/gyl_coding/raw/master/medias/avatars/gongyl.jpg" class="img-shadow img-margin">
+            <img width="120" src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="https://gitee.com/gyl_coding/gyl_coding/raw/master/medias/avatars/gongyl.jpg" class="img-shadow img-margin">
             </div>
             </td>
         </tr>
@@ -1707,7 +1754,7 @@
 
 <script language=javascript>
     function siteTime() {
-        window.setTimeout("siteTime()", 1000);
+        window.setTimeout(siteTime, 1000);
         var seconds = 1000;
         var minutes = seconds * 60;
         var hours = minutes * 60;
@@ -1715,7 +1762,7 @@
         var years = days * 365;
         var today = new Date();
         var todayYear = today.getFullYear();
-        var todayMonth = today.getMonth() + 1;
+        var todayMonth = today.getMonth() + 12;
         var todayDate = today.getDate();
         var todayHour = today.getHours();
         var todayMinute = today.getMinutes();
@@ -1776,11 +1823,11 @@ $(function () {
 </div>
 
 
-        <script src="https://cdn.bootcss.com/materialize/1.0.0/js/materialize.min.js"></script>
-        <script src="https://cdn.bootcss.com/masonry/4.2.2/masonry.pkgd.min.js"></script>
-        <script src="https://cdn.bootcss.com/aos/3.0.0-beta.6/aos.js"></script>
-        <script src="https://cdn.bootcss.com/scrollprogress/3.0.2/scrollProgress.min.js"></script>
-        <script src="https://cdn.bootcss.com/lightgallery/1.6.12/js/lightgallery-all.min.js"></script>
+        <script src="/gyl_coding/libs/materialize/materialize.min.js"></script>
+        <script src="/gyl_coding/libs/masonry/masonry.pkgd.min.js"></script>
+        <script src="/gyl_coding/libs/aos/aos.js"></script>
+        <script src="/gyl_coding/libs/scrollprogress/scrollProgress.min.js"></script>
+        <script src="/gyl_coding/libs/lightGallery/js/lightgallery-all.min.js"></script>
         <script src="/gyl_coding/js/matery.js"></script>
 
         <!-- Global site tag (gtag.js) - Google Analytics -->
@@ -1831,7 +1878,7 @@ $(function () {
         <!-- 背景动态彩带 Gongyl shw 2018  add 2019.09.15-->
         
 
-    <script src="/gyl_coding/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginRootPath":"live2dw/","pluginJsPath":"lib/","pluginModelPath":"assets/","tagMode":false,"log":false,"model":{"jsonPath":"/gyl_coding/live2dw/assets/wanko.model.json"},"display":{"position":"left","width":150,"height":200},"mobile":{"show":false},"react":{"opacity":0.7}});</script>
+    <script>(function(){function boot(){var s=document.createElement('script');s.src="/gyl_coding/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05";s.async=true;s.onload=function(){L2Dwidget.init({"pluginRootPath":"live2dw/","pluginJsPath":"lib/","pluginModelPath":"assets/","tagMode":false,"log":false,"model":{"jsonPath":"/gyl_coding/live2dw/assets/wanko.model.json"},"display":{"position":"left","width":150,"height":200},"mobile":{"show":false},"react":{"opacity":0.7}});};document.body.appendChild(s);}function later(){if('requestIdleCallback' in window){requestIdleCallback(boot,{timeout:3000});}else{setTimeout(boot,1500);}}if(document.readyState==='complete'){later();}else{window.addEventListener('load',later);}})();</script>
         <style>
             [bg-lazy] {
                 background-image: none !important;

@@ -55,8 +55,21 @@ $(function () {
     fixStyles();
 
     /*调整屏幕宽度时重新设置文章列的宽度，修复小间距问题*/
+    let resizePending = false;
     $(window).resize(function () {
-        fixStyles();
+        if (resizePending) {
+            return;
+        }
+        resizePending = true;
+        let run = function () {
+            resizePending = false;
+            fixStyles();
+        };
+        if (typeof window.requestAnimationFrame === 'function') {
+            window.requestAnimationFrame(run);
+        } else {
+            window.setTimeout(run, 100);
+        }
     });
 
     /*初始化瀑布流布局*/
@@ -75,7 +88,7 @@ $(function () {
         $('#articleContent a').attr('target', '_blank');
 
         $('#articleContent img').not('img.emoji').each(function () {
-            let imgPath = $(this).attr('src');
+            let imgPath = $(this).attr('data-original') || $(this).attr('src');
             $(this).wrap('<div class="img-item" data-src="' + imgPath + '" data-sub-html=".caption"></div>');
             // 图片添加阴影
             $(this).addClass("img-shadow img-margin");
@@ -138,15 +151,24 @@ $(function () {
     /*监听滚动条位置*/
     let $nav = $('#headNav');
     let $backTop = $('.top-scroll');
+    let isTopState = $(window).scrollTop() < 100;
+    if (!isTopState) {
+        $nav.removeClass('nav-transparent');
+        $backTop.show();
+    }
     $(window).scroll(function () {
         /* 回到顶部按钮根据滚动条的位置的显示和隐藏.*/
-        let scroll = $(window).scrollTop();
-        if (scroll < 100) {
+        let atTop = $(window).scrollTop() < 100;
+        if (atTop === isTopState) {
+            return;
+        }
+        isTopState = atTop;
+        if (atTop) {
             $nav.addClass('nav-transparent');
-            $backTop.slideUp(300);
+            $backTop.stop(true).slideUp(300);
         } else {
             $nav.removeClass('nav-transparent');
-            $backTop.slideDown(300);
+            $backTop.stop(true).slideDown(300);
         }
     });
 

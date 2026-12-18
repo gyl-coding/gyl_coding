@@ -37,12 +37,11 @@
     <link rel="icon" type="image/png" href="/gyl_coding/favicon.png">
 
     <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/awesome/css/font-awesome.min.css">
-    <link rel="stylesheet" type="text/css" href="https://cdn.bootcss.com/materialize/1.0.0/css/materialize.min.css">
-    <link rel="stylesheet" type="text/css" href="https://cdn.bootcss.com/aos/3.0.0-beta.6/aos.css">
-    <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/animate/animate.min.css">
-    <link rel="stylesheet" type="text/css" href="https://cdn.bootcss.com/lightgallery/1.6.12/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/lightGallery/css/lightgallery.min.css">
     <link rel="stylesheet" type="text/css" href="/gyl_coding/css/matery.css">
-    <link rel="stylesheet" type="text/css" href="/gyl_coding/css/my.css?v=2026121703">
+    <link rel="stylesheet" type="text/css" href="/gyl_coding/css/my.css?v=2026121801">
     
     <style type="text/css">
         
@@ -55,8 +54,55 @@
         
     </style>
 
-    <script src="https://ajax.aspnetcdn.com/ajax/jquery/jquery-2.1.4.min.js"></script>
-    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
+    <script src="/gyl_coding/libs/jquery/jquery-2.2.0.min.js"></script>
+    <script>
+        (function () {
+            window.__lazyScripts = window.__lazyScripts || {};
+            function loadNow(src, cb) {
+                var state = window.__lazyScripts[src];
+                if (state && state.loaded) {
+                    if (cb) cb();
+                    return;
+                }
+                if (state && state.loading) {
+                    if (cb) state.queue.push(cb);
+                    return;
+                }
+                state = window.__lazyScripts[src] = { loading: true, loaded: false, queue: cb ? [cb] : [] };
+                var s = document.createElement('script');
+                s.src = src;
+                s.async = true;
+                s.onload = function () {
+                    state.loading = false;
+                    state.loaded = true;
+                    var q = state.queue;
+                    state.queue = [];
+                    for (var i = 0; i < q.length; i++) {
+                        q[i]();
+                    }
+                };
+                document.head.appendChild(s);
+            }
+            window.lazyLoadScript = function (src, el, cb) {
+                if ('IntersectionObserver' in window && el) {
+                    var io = new IntersectionObserver(function (entries) {
+                        for (var i = 0; i < entries.length; i++) {
+                            if (entries[i].isIntersecting) {
+                                io.unobserve(el);
+                                io.disconnect();
+                                loadNow(src, cb);
+                                return;
+                            }
+                        }
+                    }, { rootMargin: '200px' });
+                    io.observe(el);
+                } else {
+                    loadNow(src, cb);
+                }
+            };
+        })();
+    </script>
+    <script defer src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
     
     <script>
         var _hmt = _hmt || [];
@@ -842,7 +888,7 @@
                 
                 
                 
-                        <span id="busuanzi_container_site_pv" style='display:none'></span>
+                        <span id="busuanzi_container_page_pv" style='display:none'></span>
                         <i class="fa fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
                         <span id="busuanzi_value_page_pv" ></span>
     
@@ -875,20 +921,20 @@
 </li>
 </ul>
 <p>在未清灰换硅脂的情况下，使用图吧工具箱对笔记本双烤6分钟，CPU温度如下：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="./medias/images/img.png" alt=""></p>
+<p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="./medias/images/img.png" alt=""></p>
 <p>在对笔记本拆机，风扇清灰后，双烤6分左右，CPU温度如下：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="./medias/images/img_1.png" alt=""></p>
-<p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="./medias/images/1711162605050.png" alt=""></p>
+<p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="./medias/images/img_1.png" alt=""></p>
+<p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="./medias/images/1711162605050.png" alt=""></p>
 <p>然后拆卸散热模块：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="./medias/images/img_2.png" alt=""></p>
+<p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="./medias/images/img_2.png" alt=""></p>
 <p>然后涂抹TF9硅脂，注意涂抹的越薄越好，硅脂的作用只是为了填补空隙，涂厚了反而会影响散热效果：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="./medias/images/img_3.png" alt=""></p>
+<p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="./medias/images/img_3.png" alt=""></p>
 <p>使用刮刀抹平：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="./medias/images/img_4.png" alt=""></p>
+<p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="./medias/images/img_4.png" alt=""></p>
 <p>然后装回散热模组，接好电源排线，开始烤鸡测试：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="./medias/images/img_5.png" alt=""></p>
+<p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="./medias/images/img_5.png" alt=""></p>
 <p>一切正常，温度猛降20°C，装回后台，清灰换脂完成：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="./medias/images/img_5.png" alt=""></p>
+<p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="./medias/images/img_5.png" alt=""></p>
 <script>
         document.querySelectorAll('.github-emoji')
           .forEach(el => {
@@ -1139,6 +1185,10 @@
                 
                 <div class="card-action article-tags">
                     
+                    <a href="/gyl_coding/tags/AI/" target="_blank">
+                        <span class="chip bg-color">AI</span>
+                    </a>
+                    
                     <a href="/gyl_coding/tags/Agent/" target="_blank">
                         <span class="chip bg-color">Agent</span>
                     </a>
@@ -1149,10 +1199,6 @@
                     
                     <a href="/gyl_coding/tags/Debug/" target="_blank">
                         <span class="chip bg-color">Debug</span>
-                    </a>
-                    
-                    <a href="/gyl_coding/tags/AI/" target="_blank">
-                        <span class="chip bg-color">AI</span>
                     </a>
                     
                 </div>
@@ -1169,7 +1215,7 @@
                 <a href="/gyl_coding/hongkong.html">
                     <div class="card-image">
                         
-                        <img src="/gyl_coding/medias/hongkong/img.png" class="responsive-img" alt="香港迪士尼出行游玩攻略">
+                        <img src="/gyl_coding/medias/hongkong/img.jpg" class="responsive-img" alt="香港迪士尼出行游玩攻略">
                         
                         <span class="card-title">香港迪士尼出行游玩攻略</span>
                     </div>
@@ -1304,10 +1350,15 @@
         // Set scroll toc fixed.
         let tocHeight = parseInt($(window).height() * 0.4 - 64);
         let $tocWidget = $('.toc-widget');
+        let isTocFixed = null;
         $(window).scroll(function () {
-            let scroll = $(window).scrollTop();
+            let shouldFix = $(window).scrollTop() > tocHeight;
+            if (shouldFix === isTocFixed) {
+                return;
+            }
+            isTocFixed = shouldFix;
             /* add post toc fixed. */
-            if (scroll > tocHeight) {
+            if (shouldFix) {
                 $tocWidget.addClass('toc-fixed');
             } else {
                 $tocWidget.removeClass('toc-fixed');
@@ -1357,12 +1408,6 @@
 </main>
 
 
-<script src="https://cdn.bootcss.com/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
-<script>
-    MathJax.Hub.Config({
-        tex2jax: {inlineMath: [['$', '$'], ['\(', '\)']]}
-    });
-</script>
 
         <footer class="page-footer bg-color">
     <div class="container row center-align">
@@ -1422,7 +1467,7 @@
 
 <script language=javascript>
     function siteTime() {
-        window.setTimeout("siteTime()", 1000);
+        window.setTimeout(siteTime, 1000);
         var seconds = 1000;
         var minutes = seconds * 60;
         var hours = minutes * 60;
@@ -1430,7 +1475,7 @@
         var years = days * 365;
         var today = new Date();
         var todayYear = today.getFullYear();
-        var todayMonth = today.getMonth() + 1;
+        var todayMonth = today.getMonth() + 12;
         var todayDate = today.getDate();
         var todayHour = today.getHours();
         var todayMinute = today.getMinutes();
@@ -1491,11 +1536,11 @@ $(function () {
 </div>
 
 
-        <script src="https://cdn.bootcss.com/materialize/1.0.0/js/materialize.min.js"></script>
-        <script src="https://cdn.bootcss.com/masonry/4.2.2/masonry.pkgd.min.js"></script>
-        <script src="https://cdn.bootcss.com/aos/3.0.0-beta.6/aos.js"></script>
-        <script src="https://cdn.bootcss.com/scrollprogress/3.0.2/scrollProgress.min.js"></script>
-        <script src="https://cdn.bootcss.com/lightgallery/1.6.12/js/lightgallery-all.min.js"></script>
+        <script src="/gyl_coding/libs/materialize/materialize.min.js"></script>
+        <script src="/gyl_coding/libs/masonry/masonry.pkgd.min.js"></script>
+        <script src="/gyl_coding/libs/aos/aos.js"></script>
+        <script src="/gyl_coding/libs/scrollprogress/scrollProgress.min.js"></script>
+        <script src="/gyl_coding/libs/lightGallery/js/lightgallery-all.min.js"></script>
         <script src="/gyl_coding/js/matery.js"></script>
 
         <!-- Global site tag (gtag.js) - Google Analytics -->
@@ -1546,7 +1591,7 @@ $(function () {
         <!-- 背景动态彩带 Gongyl shw 2018  add 2019.09.15-->
         
 
-    <script src="/gyl_coding/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginRootPath":"live2dw/","pluginJsPath":"lib/","pluginModelPath":"assets/","tagMode":false,"log":false,"model":{"jsonPath":"/gyl_coding/live2dw/assets/wanko.model.json"},"display":{"position":"left","width":150,"height":200},"mobile":{"show":false},"react":{"opacity":0.7}});</script>
+    <script>(function(){function boot(){var s=document.createElement('script');s.src="/gyl_coding/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05";s.async=true;s.onload=function(){L2Dwidget.init({"pluginRootPath":"live2dw/","pluginJsPath":"lib/","pluginModelPath":"assets/","tagMode":false,"log":false,"model":{"jsonPath":"/gyl_coding/live2dw/assets/wanko.model.json"},"display":{"position":"left","width":150,"height":200},"mobile":{"show":false},"react":{"opacity":0.7}});};document.body.appendChild(s);}function later(){if('requestIdleCallback' in window){requestIdleCallback(boot,{timeout:3000});}else{setTimeout(boot,1500);}}if(document.readyState==='complete'){later();}else{window.addEventListener('load',later);}})();</script>
         <style>
             [bg-lazy] {
                 background-image: none !important;

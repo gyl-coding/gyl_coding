@@ -25,12 +25,11 @@
     <link rel="icon" type="image/png" href="/gyl_coding/favicon.png">
 
     <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/awesome/css/font-awesome.min.css">
-    <link rel="stylesheet" type="text/css" href="https://cdn.bootcss.com/materialize/1.0.0/css/materialize.min.css">
-    <link rel="stylesheet" type="text/css" href="https://cdn.bootcss.com/aos/3.0.0-beta.6/aos.css">
-    <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/animate/animate.min.css">
-    <link rel="stylesheet" type="text/css" href="https://cdn.bootcss.com/lightgallery/1.6.12/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/lightGallery/css/lightgallery.min.css">
     <link rel="stylesheet" type="text/css" href="/gyl_coding/css/matery.css">
-    <link rel="stylesheet" type="text/css" href="/gyl_coding/css/my.css?v=2026121703">
+    <link rel="stylesheet" type="text/css" href="/gyl_coding/css/my.css?v=2026121801">
     
     <style type="text/css">
         
@@ -43,8 +42,55 @@
         
     </style>
 
-    <script src="https://ajax.aspnetcdn.com/ajax/jquery/jquery-2.1.4.min.js"></script>
-    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
+    <script src="/gyl_coding/libs/jquery/jquery-2.2.0.min.js"></script>
+    <script>
+        (function () {
+            window.__lazyScripts = window.__lazyScripts || {};
+            function loadNow(src, cb) {
+                var state = window.__lazyScripts[src];
+                if (state && state.loaded) {
+                    if (cb) cb();
+                    return;
+                }
+                if (state && state.loading) {
+                    if (cb) state.queue.push(cb);
+                    return;
+                }
+                state = window.__lazyScripts[src] = { loading: true, loaded: false, queue: cb ? [cb] : [] };
+                var s = document.createElement('script');
+                s.src = src;
+                s.async = true;
+                s.onload = function () {
+                    state.loading = false;
+                    state.loaded = true;
+                    var q = state.queue;
+                    state.queue = [];
+                    for (var i = 0; i < q.length; i++) {
+                        q[i]();
+                    }
+                };
+                document.head.appendChild(s);
+            }
+            window.lazyLoadScript = function (src, el, cb) {
+                if ('IntersectionObserver' in window && el) {
+                    var io = new IntersectionObserver(function (entries) {
+                        for (var i = 0; i < entries.length; i++) {
+                            if (entries[i].isIntersecting) {
+                                io.unobserve(el);
+                                io.disconnect();
+                                loadNow(src, cb);
+                                return;
+                            }
+                        }
+                    }, { rootMargin: '200px' });
+                    io.observe(el);
+                } else {
+                    loadNow(src, cb);
+                }
+            };
+        })();
+    </script>
+    <script defer src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
     
     <script>
         var _hmt = _hmt || [];
@@ -775,20 +821,20 @@
                     
                     <div class="article-tag">
                         
-                            <a href="/gyl_coding/tags/Claude-Desktop/" target="_blank">
-                                <span class="chip bg-color">Claude Desktop</span>
+                            <a href="/gyl_coding/tags/大模型/" target="_blank">
+                                <span class="chip bg-color">大模型</span>
                             </a>
                         
                             <a href="/gyl_coding/tags/DeepSeek/" target="_blank">
                                 <span class="chip bg-color">DeepSeek</span>
                             </a>
                         
-                            <a href="/gyl_coding/tags/Anthropic/" target="_blank">
-                                <span class="chip bg-color">Anthropic</span>
+                            <a href="/gyl_coding/tags/Claude-Desktop/" target="_blank">
+                                <span class="chip bg-color">Claude Desktop</span>
                             </a>
                         
-                            <a href="/gyl_coding/tags/大模型/" target="_blank">
-                                <span class="chip bg-color">大模型</span>
+                            <a href="/gyl_coding/tags/Anthropic/" target="_blank">
+                                <span class="chip bg-color">Anthropic</span>
                             </a>
                         
                     </div>
@@ -838,7 +884,7 @@
                 
                 
                 
-                        <span id="busuanzi_container_site_pv" style='display:none'></span>
+                        <span id="busuanzi_container_page_pv" style='display:none'></span>
                         <i class="fa fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
                         <span id="busuanzi_value_page_pv" ></span>
     
@@ -875,7 +921,6 @@
 <h1 id="二、开启开发者模式"><a href="#二、开启开发者模式" class="headerlink" title="二、开启开发者模式"></a>二、开启开发者模式</h1><p>Claude Desktop 的第三方推理配置藏在开发者模式里，默认是关闭的，需要先手动开启。</p>
 <p><strong>1. 找到开发者模式入口</strong></p>
 <p>点击顶部菜单 <strong>Help → Troubleshooting → Enable Developer Mode</strong>：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/images/claude-desktop-deepseek-1.png" alt=""></p>
 <p><strong>2. 重启客户端</strong></p>
 <p>按提示重启 Claude Desktop。重启后顶部菜单栏会出现 <strong>Developer</strong> 选项，说明开发者模式开启成功。</p>
 <blockquote>
@@ -908,7 +953,6 @@
 <td>必须选择 <code>bearer</code></td>
 </tr>
 </tbody></table>
-<p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/images/claude-desktop-deepseek-2.png" alt=""></p>
 <p>字段说明：</p>
 <ul>
 <li><strong>Gateway base URL</strong>：DeepSeek 官方的 Anthropic 兼容接口地址，<code>/anthropic</code> 后缀是关键，Claude Desktop 会按 Anthropic 协议在这个地址上调用模型。</li>
@@ -1005,7 +1049,6 @@
 <li><strong>Default to 1M context</strong>：开启后默认就用 1M 长上下文，省去每次手动切换。</li>
 </ul>
 <p>配置完成后点击 <strong>Apply locally</strong>，让配置生效到本地，然后重启 Claude Desktop。</p>
-<p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/images/claude-desktop-deepseek-3.png" alt=""></p>
 <p>重启后就能在模型列表里看到 DeepSeek 模型并正常对话了。</p>
 <h1 id="五、自定义偏好设置"><a href="#五、自定义偏好设置" class="headerlink" title="五、自定义偏好设置"></a>五、自定义偏好设置</h1><p>接入完成后，建议顺手把几个偏好设置调一下，让使用体验更顺手、也更安全。</p>
 <p><strong>1. 给 Claude 的自定义指令（Instructions for Claude）</strong></p>
@@ -1496,10 +1539,15 @@ setx CLAUDE_CODE_ATTRIBUTION_HEADER 0<span aria-hidden="true" class="line-number
         // Set scroll toc fixed.
         let tocHeight = parseInt($(window).height() * 0.4 - 64);
         let $tocWidget = $('.toc-widget');
+        let isTocFixed = null;
         $(window).scroll(function () {
-            let scroll = $(window).scrollTop();
+            let shouldFix = $(window).scrollTop() > tocHeight;
+            if (shouldFix === isTocFixed) {
+                return;
+            }
+            isTocFixed = shouldFix;
             /* add post toc fixed. */
-            if (scroll > tocHeight) {
+            if (shouldFix) {
                 $tocWidget.addClass('toc-fixed');
             } else {
                 $tocWidget.removeClass('toc-fixed');
@@ -1549,12 +1597,6 @@ setx CLAUDE_CODE_ATTRIBUTION_HEADER 0<span aria-hidden="true" class="line-number
 </main>
 
 
-<script src="https://cdn.bootcss.com/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
-<script>
-    MathJax.Hub.Config({
-        tex2jax: {inlineMath: [['$', '$'], ['\(', '\)']]}
-    });
-</script>
 
         <footer class="page-footer bg-color">
     <div class="container row center-align">
@@ -1614,7 +1656,7 @@ setx CLAUDE_CODE_ATTRIBUTION_HEADER 0<span aria-hidden="true" class="line-number
 
 <script language=javascript>
     function siteTime() {
-        window.setTimeout("siteTime()", 1000);
+        window.setTimeout(siteTime, 1000);
         var seconds = 1000;
         var minutes = seconds * 60;
         var hours = minutes * 60;
@@ -1622,7 +1664,7 @@ setx CLAUDE_CODE_ATTRIBUTION_HEADER 0<span aria-hidden="true" class="line-number
         var years = days * 365;
         var today = new Date();
         var todayYear = today.getFullYear();
-        var todayMonth = today.getMonth() + 1;
+        var todayMonth = today.getMonth() + 12;
         var todayDate = today.getDate();
         var todayHour = today.getHours();
         var todayMinute = today.getMinutes();
@@ -1683,11 +1725,11 @@ $(function () {
 </div>
 
 
-        <script src="https://cdn.bootcss.com/materialize/1.0.0/js/materialize.min.js"></script>
-        <script src="https://cdn.bootcss.com/masonry/4.2.2/masonry.pkgd.min.js"></script>
-        <script src="https://cdn.bootcss.com/aos/3.0.0-beta.6/aos.js"></script>
-        <script src="https://cdn.bootcss.com/scrollprogress/3.0.2/scrollProgress.min.js"></script>
-        <script src="https://cdn.bootcss.com/lightgallery/1.6.12/js/lightgallery-all.min.js"></script>
+        <script src="/gyl_coding/libs/materialize/materialize.min.js"></script>
+        <script src="/gyl_coding/libs/masonry/masonry.pkgd.min.js"></script>
+        <script src="/gyl_coding/libs/aos/aos.js"></script>
+        <script src="/gyl_coding/libs/scrollprogress/scrollProgress.min.js"></script>
+        <script src="/gyl_coding/libs/lightGallery/js/lightgallery-all.min.js"></script>
         <script src="/gyl_coding/js/matery.js"></script>
 
         <!-- Global site tag (gtag.js) - Google Analytics -->
@@ -1738,7 +1780,7 @@ $(function () {
         <!-- 背景动态彩带 Gongyl shw 2018  add 2019.09.15-->
         
 
-    <script src="/gyl_coding/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginRootPath":"live2dw/","pluginJsPath":"lib/","pluginModelPath":"assets/","tagMode":false,"log":false,"model":{"jsonPath":"/gyl_coding/live2dw/assets/wanko.model.json"},"display":{"position":"left","width":150,"height":200},"mobile":{"show":false},"react":{"opacity":0.7}});</script>
+    <script>(function(){function boot(){var s=document.createElement('script');s.src="/gyl_coding/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05";s.async=true;s.onload=function(){L2Dwidget.init({"pluginRootPath":"live2dw/","pluginJsPath":"lib/","pluginModelPath":"assets/","tagMode":false,"log":false,"model":{"jsonPath":"/gyl_coding/live2dw/assets/wanko.model.json"},"display":{"position":"left","width":150,"height":200},"mobile":{"show":false},"react":{"opacity":0.7}});};document.body.appendChild(s);}function later(){if('requestIdleCallback' in window){requestIdleCallback(boot,{timeout:3000});}else{setTimeout(boot,1500);}}if(document.readyState==='complete'){later();}else{window.addEventListener('load',later);}})();</script>
         <style>
             [bg-lazy] {
                 background-image: none !important;

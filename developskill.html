@@ -33,12 +33,11 @@ Idea好用插件
     <link rel="icon" type="image/png" href="/gyl_coding/favicon.png">
 
     <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/awesome/css/font-awesome.min.css">
-    <link rel="stylesheet" type="text/css" href="https://cdn.bootcss.com/materialize/1.0.0/css/materialize.min.css">
-    <link rel="stylesheet" type="text/css" href="https://cdn.bootcss.com/aos/3.0.0-beta.6/aos.css">
-    <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/animate/animate.min.css">
-    <link rel="stylesheet" type="text/css" href="https://cdn.bootcss.com/lightgallery/1.6.12/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/lightGallery/css/lightgallery.min.css">
     <link rel="stylesheet" type="text/css" href="/gyl_coding/css/matery.css">
-    <link rel="stylesheet" type="text/css" href="/gyl_coding/css/my.css?v=2026121703">
+    <link rel="stylesheet" type="text/css" href="/gyl_coding/css/my.css?v=2026121801">
     
     <style type="text/css">
         
@@ -51,8 +50,55 @@ Idea好用插件
         
     </style>
 
-    <script src="https://ajax.aspnetcdn.com/ajax/jquery/jquery-2.1.4.min.js"></script>
-    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
+    <script src="/gyl_coding/libs/jquery/jquery-2.2.0.min.js"></script>
+    <script>
+        (function () {
+            window.__lazyScripts = window.__lazyScripts || {};
+            function loadNow(src, cb) {
+                var state = window.__lazyScripts[src];
+                if (state && state.loaded) {
+                    if (cb) cb();
+                    return;
+                }
+                if (state && state.loading) {
+                    if (cb) state.queue.push(cb);
+                    return;
+                }
+                state = window.__lazyScripts[src] = { loading: true, loaded: false, queue: cb ? [cb] : [] };
+                var s = document.createElement('script');
+                s.src = src;
+                s.async = true;
+                s.onload = function () {
+                    state.loading = false;
+                    state.loaded = true;
+                    var q = state.queue;
+                    state.queue = [];
+                    for (var i = 0; i < q.length; i++) {
+                        q[i]();
+                    }
+                };
+                document.head.appendChild(s);
+            }
+            window.lazyLoadScript = function (src, el, cb) {
+                if ('IntersectionObserver' in window && el) {
+                    var io = new IntersectionObserver(function (entries) {
+                        for (var i = 0; i < entries.length; i++) {
+                            if (entries[i].isIntersecting) {
+                                io.unobserve(el);
+                                io.disconnect();
+                                loadNow(src, cb);
+                                return;
+                            }
+                        }
+                    }, { rootMargin: '200px' });
+                    io.observe(el);
+                } else {
+                    loadNow(src, cb);
+                }
+            };
+        })();
+    </script>
+    <script defer src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
     
     <script>
         var _hmt = _hmt || [];
@@ -842,7 +888,7 @@ Idea好用插件
                 
                 
                 
-                        <span id="busuanzi_container_site_pv" style='display:none'></span>
+                        <span id="busuanzi_container_page_pv" style='display:none'></span>
                         <i class="fa fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
                         <span id="busuanzi_value_page_pv" ></span>
     
@@ -896,7 +942,7 @@ Idea好用插件
 <li>address 指定调试服务器监听的IP和端口</li>
 </ul>
 <p>在IDEA中，点击Edit Configuration按钮</p>
-<p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/images/idea-debug.png" alt=""></p>
+<p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/images/idea-debug.png" alt=""></p>
 <p>选中该服务并点击Debug按钮,开始连接远程JVM。</p>
 <ul>
 <li>如果碰到连接超时的情况，很有可能服务器的防火墙的问题，举例CentOs7,关闭防火墙</li>
@@ -907,7 +953,7 @@ systemctl disable firewalld.service <span class="token comment" spellcheck="true
 <li>远程debug</li>
 <li>远程运行本地代码。需在IDEA手动build，服务器log如下：</li>
 </ol>
-<p>​    <img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/images/idea-debug-log.png" alt=""></p>
+<p>​    <img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/images/idea-debug-log.png" alt=""></p>
 <h1 id="Windows10家庭版安装Docker"><a href="#Windows10家庭版安装Docker" class="headerlink" title="Windows10家庭版安装Docker"></a>Windows10家庭版安装Docker</h1><ul>
 <li><a href="https://blog.csdn.net/weixin_41753316/article/details/109240636" target="_blank" rel="noopener">开启Hyper-V</a></li>
 <li><a href="https://docs.docker.com/desktop/windows/install/" target="_blank" rel="noopener">下载Docker Desktop</a></li>
@@ -975,9 +1021,9 @@ plugins <span class="token punctuation">{</span>
       <span class="token comment" spellcheck="true">#需要排除的文件 -去掉默认的 resources/**,</span>
       <span class="token key atrule">exclude</span><span class="token punctuation">:</span> META<span class="token punctuation">-</span>INF/maven/**<span class="token punctuation">,</span>META<span class="token punctuation">-</span>INF/resources/**<span class="token punctuation">,</span>static/**<span class="token punctuation">,</span>public/**<span class="token punctuation">,</span>templates/**<span class="token punctuation">,</span>**/<span class="token important">*Test</span>.class<span class="token punctuation">,</span>**/<span class="token important">*Tests</span>.class<span class="token punctuation">,</span>git.properties<span class="token punctuation">,</span>META<span class="token punctuation">-</span>INF/build<span class="token punctuation">-</span>info.properties<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 <p>idea设置auto build 如下，或者 Ctrl+F9 手动build</p>
-<p>​    <img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/images/skill_3.png" alt=""></p>
+<p>​    <img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/images/skill_3.png" alt=""></p>
 <p>如下即生效</p>
-<p>​    <img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/images/skill_4.png" alt=""></p>
+<p>​    <img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/images/skill_4.png" alt=""></p>
 <h3 id="2-远程调试"><a href="#2-远程调试" class="headerlink" title="2. 远程调试"></a>2. 远程调试</h3><blockquote>
 <p>不如JVM自带的debug模式配置简单。</p>
 </blockquote>
@@ -1012,7 +1058,7 @@ spring:
 <li><p>远程debug</p>
 </li>
 <li><p>远程运行本地代码。需在IDEA手动build，服务器log如下：</p>
-<p> <img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/images/skill_5.png" alt=""></p>
+<p> <img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/images/skill_5.png" alt=""></p>
 </li>
 </ol>
 <h1 id="Windows10-11安装OpenSSH"><a href="#Windows10-11安装OpenSSH" class="headerlink" title="Windows10/11安装OpenSSH"></a>Windows10/11安装OpenSSH</h1><p><a href="https://docs.microsoft.com/zh-cn/windows-server/administration/openssh/openssh_install_firstuse" target="_blank" rel="noopener">安装 OpenSSH</a></p>
@@ -1031,7 +1077,7 @@ spring:
 <p>账密为本地的微软账户和密码，如果没登陆微软账户则为电脑用户名和开机密码。</p>
 <h1 id="JRebel-and-XRebel-激活"><a href="#JRebel-and-XRebel-激活" class="headerlink" title="JRebel and XRebel 激活"></a>JRebel and XRebel 激活</h1><p>生成<a href="http://jrebel.cicoding.cn/guid" target="_blank" rel="noopener"><strong>GUID</strong></a>，并替换一下GUID：</p>
 <p><a href="http://jrebel.cicoding.cn/E80B0C7A-E930-ED5D-1BCD-79C30182F594" target="_blank" rel="noopener">http://jrebel.cicoding.cn/E80B0C7A-E930-ED5D-1BCD-79C30182F594</a></p>
-<p> <img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/images/skill_6.png" alt=""></p>
+<p> <img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/images/skill_6.png" alt=""></p>
 <p>离线保存即可。</p>
 <p><strong>2022-7-11可用。</strong></p>
 <h1 id="服务器安全"><a href="#服务器安全" class="headerlink" title="服务器安全"></a>服务器安全</h1><ol>
@@ -1283,18 +1329,18 @@ spring:
             <div class="article-badge left-badge text-color">
                 <i class="fa fa-chevron-left"></i>&nbsp;上一篇</div>
             <div class="card">
-                <a href="/gyl_coding/virtualboxinstallmacos.html">
+                <a href="/gyl_coding/runredisondocker.html">
                     <div class="card-image">
                         
-                        <img src="/gyl_coding/medias/images/788c95978d900189aaac1beb7625592.jpg" class="responsive-img" alt="VirtualBox安装MacOS">
+                        <img src="/gyl_coding/medias/images/8724a96001632ef6b7d2917d0a13d287.jpeg" class="responsive-img" alt="Docker运行Redis容器">
                         
-                        <span class="card-title">VirtualBox安装MacOS</span>
+                        <span class="card-title">Docker运行Redis容器</span>
                     </div>
                 </a>
                 <div class="card-content article-content">
                     <div class="summary block-with-text">
                         
-                            快速安装MacOS系统尝鲜。
+                            纯纯的安装配置教程。
                         
                     </div>
                     <div class="publish-info">
@@ -1305,8 +1351,8 @@ spring:
                             
                             <i class="fa fa-bookmark fa-fw icon-category"></i>
                             
-                            <a href="/gyl_coding/categories/操作系统/" class="post-category" target="_blank">
-                                    操作系统
+                            <a href="/gyl_coding/categories/软件安装与配置/" class="post-category" target="_blank">
+                                    软件安装与配置
                                 </a>
                             
                             
@@ -1316,16 +1362,16 @@ spring:
                 
                 <div class="card-action article-tags">
                     
-                    <a href="/gyl_coding/tags/VirtualBox/" target="_blank">
-                        <span class="chip bg-color">VirtualBox</span>
+                    <a href="/gyl_coding/tags/Docker/" target="_blank">
+                        <span class="chip bg-color">Docker</span>
                     </a>
                     
-                    <a href="/gyl_coding/tags/MacOS/" target="_blank">
-                        <span class="chip bg-color">MacOS</span>
+                    <a href="/gyl_coding/tags/Redis/" target="_blank">
+                        <span class="chip bg-color">Redis</span>
                     </a>
                     
-                    <a href="/gyl_coding/tags/虚拟机/" target="_blank">
-                        <span class="chip bg-color">虚拟机</span>
+                    <a href="/gyl_coding/tags/容器技术/" target="_blank">
+                        <span class="chip bg-color">容器技术</span>
                     </a>
                     
                 </div>
@@ -1473,10 +1519,15 @@ spring:
         // Set scroll toc fixed.
         let tocHeight = parseInt($(window).height() * 0.4 - 64);
         let $tocWidget = $('.toc-widget');
+        let isTocFixed = null;
         $(window).scroll(function () {
-            let scroll = $(window).scrollTop();
+            let shouldFix = $(window).scrollTop() > tocHeight;
+            if (shouldFix === isTocFixed) {
+                return;
+            }
+            isTocFixed = shouldFix;
             /* add post toc fixed. */
-            if (scroll > tocHeight) {
+            if (shouldFix) {
                 $tocWidget.addClass('toc-fixed');
             } else {
                 $tocWidget.removeClass('toc-fixed');
@@ -1526,12 +1577,6 @@ spring:
 </main>
 
 
-<script src="https://cdn.bootcss.com/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
-<script>
-    MathJax.Hub.Config({
-        tex2jax: {inlineMath: [['$', '$'], ['\(', '\)']]}
-    });
-</script>
 
         <footer class="page-footer bg-color">
     <div class="container row center-align">
@@ -1591,7 +1636,7 @@ spring:
 
 <script language=javascript>
     function siteTime() {
-        window.setTimeout("siteTime()", 1000);
+        window.setTimeout(siteTime, 1000);
         var seconds = 1000;
         var minutes = seconds * 60;
         var hours = minutes * 60;
@@ -1599,7 +1644,7 @@ spring:
         var years = days * 365;
         var today = new Date();
         var todayYear = today.getFullYear();
-        var todayMonth = today.getMonth() + 1;
+        var todayMonth = today.getMonth() + 12;
         var todayDate = today.getDate();
         var todayHour = today.getHours();
         var todayMinute = today.getMinutes();
@@ -1660,11 +1705,11 @@ $(function () {
 </div>
 
 
-        <script src="https://cdn.bootcss.com/materialize/1.0.0/js/materialize.min.js"></script>
-        <script src="https://cdn.bootcss.com/masonry/4.2.2/masonry.pkgd.min.js"></script>
-        <script src="https://cdn.bootcss.com/aos/3.0.0-beta.6/aos.js"></script>
-        <script src="https://cdn.bootcss.com/scrollprogress/3.0.2/scrollProgress.min.js"></script>
-        <script src="https://cdn.bootcss.com/lightgallery/1.6.12/js/lightgallery-all.min.js"></script>
+        <script src="/gyl_coding/libs/materialize/materialize.min.js"></script>
+        <script src="/gyl_coding/libs/masonry/masonry.pkgd.min.js"></script>
+        <script src="/gyl_coding/libs/aos/aos.js"></script>
+        <script src="/gyl_coding/libs/scrollprogress/scrollProgress.min.js"></script>
+        <script src="/gyl_coding/libs/lightGallery/js/lightgallery-all.min.js"></script>
         <script src="/gyl_coding/js/matery.js"></script>
 
         <!-- Global site tag (gtag.js) - Google Analytics -->
@@ -1715,7 +1760,7 @@ $(function () {
         <!-- 背景动态彩带 Gongyl shw 2018  add 2019.09.15-->
         
 
-    <script src="/gyl_coding/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginRootPath":"live2dw/","pluginJsPath":"lib/","pluginModelPath":"assets/","tagMode":false,"log":false,"model":{"jsonPath":"/gyl_coding/live2dw/assets/wanko.model.json"},"display":{"position":"left","width":150,"height":200},"mobile":{"show":false},"react":{"opacity":0.7}});</script>
+    <script>(function(){function boot(){var s=document.createElement('script');s.src="/gyl_coding/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05";s.async=true;s.onload=function(){L2Dwidget.init({"pluginRootPath":"live2dw/","pluginJsPath":"lib/","pluginModelPath":"assets/","tagMode":false,"log":false,"model":{"jsonPath":"/gyl_coding/live2dw/assets/wanko.model.json"},"display":{"position":"left","width":150,"height":200},"mobile":{"show":false},"react":{"opacity":0.7}});};document.body.appendChild(s);}function later(){if('requestIdleCallback' in window){requestIdleCallback(boot,{timeout:3000});}else{setTimeout(boot,1500);}}if(document.readyState==='complete'){later();}else{window.addEventListener('load',later);}})();</script>
         <style>
             [bg-lazy] {
                 background-image: none !important;

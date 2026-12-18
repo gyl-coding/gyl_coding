@@ -21,12 +21,11 @@
     <link rel="icon" type="image/png" href="/gyl_coding/favicon.png">
 
     <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/awesome/css/font-awesome.min.css">
-    <link rel="stylesheet" type="text/css" href="https://cdn.bootcss.com/materialize/1.0.0/css/materialize.min.css">
-    <link rel="stylesheet" type="text/css" href="https://cdn.bootcss.com/aos/3.0.0-beta.6/aos.css">
-    <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/animate/animate.min.css">
-    <link rel="stylesheet" type="text/css" href="https://cdn.bootcss.com/lightgallery/1.6.12/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/lightGallery/css/lightgallery.min.css">
     <link rel="stylesheet" type="text/css" href="/gyl_coding/css/matery.css">
-    <link rel="stylesheet" type="text/css" href="/gyl_coding/css/my.css?v=2026121703">
+    <link rel="stylesheet" type="text/css" href="/gyl_coding/css/my.css?v=2026121801">
     
     <style type="text/css">
         
@@ -39,8 +38,55 @@
         
     </style>
 
-    <script src="https://ajax.aspnetcdn.com/ajax/jquery/jquery-2.1.4.min.js"></script>
-    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
+    <script src="/gyl_coding/libs/jquery/jquery-2.2.0.min.js"></script>
+    <script>
+        (function () {
+            window.__lazyScripts = window.__lazyScripts || {};
+            function loadNow(src, cb) {
+                var state = window.__lazyScripts[src];
+                if (state && state.loaded) {
+                    if (cb) cb();
+                    return;
+                }
+                if (state && state.loading) {
+                    if (cb) state.queue.push(cb);
+                    return;
+                }
+                state = window.__lazyScripts[src] = { loading: true, loaded: false, queue: cb ? [cb] : [] };
+                var s = document.createElement('script');
+                s.src = src;
+                s.async = true;
+                s.onload = function () {
+                    state.loading = false;
+                    state.loaded = true;
+                    var q = state.queue;
+                    state.queue = [];
+                    for (var i = 0; i < q.length; i++) {
+                        q[i]();
+                    }
+                };
+                document.head.appendChild(s);
+            }
+            window.lazyLoadScript = function (src, el, cb) {
+                if ('IntersectionObserver' in window && el) {
+                    var io = new IntersectionObserver(function (entries) {
+                        for (var i = 0; i < entries.length; i++) {
+                            if (entries[i].isIntersecting) {
+                                io.unobserve(el);
+                                io.disconnect();
+                                loadNow(src, cb);
+                                return;
+                            }
+                        }
+                    }, { rootMargin: '200px' });
+                    io.observe(el);
+                } else {
+                    loadNow(src, cb);
+                }
+            };
+        })();
+    </script>
+    <script defer src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
     
     <script>
         var _hmt = _hmt || [];
@@ -708,7 +754,7 @@
                     <div class="card-content article-card-content">
                         <div id="readmeContent" class="readme-markdown">
                             <div align="center">
-  <img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/opensource/minus-one/logo.svg" width="92" height="92" alt="MinusOne">
+  <img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/opensource/minus-one/logo.svg" width="92" height="92" alt="MinusOne">
 
   <h1>MinusOne · 灵动负一屏</h1>
 
@@ -722,7 +768,7 @@
     ·
     <a href="https://github.com/gyl-coding/MinusOne/releases/latest" target="_blank" rel="noopener">GitHub Releases</a>
     ·
-    <a href="#目前开放的组件与功能一览">17 款组件一览</a>
+    <a href="#目前开放的组件与功能一览">25 款组件一览</a>
     ·
     <a href="#用户交流群">用户交流群</a>
     ·
@@ -730,16 +776,16 @@
   </p>
 
   <p>
-    <img alt="Version" src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="https://img.shields.io/github/v/release/gyl-coding/MinusOne?label=version">
-    <img alt="Platform" src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078D4">
-    <img alt="Tauri" src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="https://img.shields.io/badge/Tauri-2.0%20(Rust)-FFC131">
-    <img alt="Zero Runtime" src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="https://img.shields.io/badge/.NET-免运行库单文件-22C55E">
-    <img alt="License" src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="https://img.shields.io/badge/license-AGPL--3.0-blue">
-    <img alt="Gitee" src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="https://img.shields.io/badge/mirror-Gitee-C71D23">
+    <img alt="Version" src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="https://img.shields.io/github/v/release/gyl-coding/MinusOne?label=version">
+    <img alt="Platform" src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078D4">
+    <img alt="Tauri" src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="https://img.shields.io/badge/Tauri-2.0%20(Rust)-FFC131">
+    <img alt="Zero Runtime" src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="https://img.shields.io/badge/.NET-免运行库单文件-22C55E">
+    <img alt="License" src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="https://img.shields.io/badge/license-PolyForm--Noncommercial--1.0.0-blue">
+    <img alt="Gitee" src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="https://img.shields.io/badge/mirror-Gitee-C71D23">
   </p>
 
   <a href="/gyl_coding/medias/opensource/minus-one/hero.webp">
-    <img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/opensource/minus-one/hero.webp" width="840" alt="MinusOne 灵动负一屏在 Windows 桌面右侧展示：时钟、快捷开关、电量、天气堆叠、专注计时、正在播放黑胶歌词频谱、日历与系统占用">
+    <img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/opensource/minus-one/hero.webp" width="840" alt="MinusOne 灵动负一屏在 Windows 桌面右侧展示：时钟、快捷开关、电量、天气堆叠、专注计时、正在播放黑胶歌词频谱、日历与系统占用">
   </a>
 
   <p>如果它帮你少按了几次 <code>Win + D</code>，欢迎点个 ⭐ <b>Star</b>。</p>
@@ -780,16 +826,16 @@
 <li><strong>四档尺寸与多列扩展</strong>：组件支持按钮换档或右下角拖拽缩放；免费版支持 2~3 列，激活 Pro 可解锁多列扩展、组件堆叠、通知分组自定义等进阶体验。</li>
 </ul>
 <p align="center">
-  <img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/opensource/minus-one/panel-dark.webp" width="320" alt="深色模式下的 MinusOne 负一屏">
-  <img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/opensource/minus-one/panel-light.webp" width="320" alt="浅色模式下的 MinusOne 负一屏">
+  <img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/opensource/minus-one/panel-dark.webp" width="320" alt="深色模式下的 MinusOne 负一屏">
+  <img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/opensource/minus-one/panel-light.webp" width="320" alt="浅色模式下的 MinusOne 负一屏">
 </p>
 
 <p align="center">
-  <img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/opensource/minus-one/settings.webp" width="360" alt="MinusOne 设置面板：主题、列数滑块、透明背景、组件堆叠与系统通知接管">
+  <img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/opensource/minus-one/settings.webp" width="360" alt="MinusOne 设置面板：主题、列数滑块、透明背景、组件堆叠与系统通知接管">
 </p>
 
-<h2 id="一直开着也不心疼"><a href="#一直开着也不心疼" class="headerlink" title="一直开着也不心疼"></a>一直开着也不心疼</h2><p>所有 17 款组件均为纯 Web 按需插件（<code>plugin.json</code> + <code>widget.js</code>）。未添加到面板的组件<strong>不加载、不执行、零内存占用</strong>；面板收起隐藏后自动暂停一切轮询与动画，日志系统仅在异常或风险点懒落盘，日常使用对磁盘与 CPU 几乎零负担。</p>
-<p align="center"><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/opensource/minus-one/memory.webp" width="820" alt="任务管理器低资源占用参考：空闲 CPU 趋近 0%，电源使用情况非常低"></p>
+<h2 id="一直开着也不心疼"><a href="#一直开着也不心疼" class="headerlink" title="一直开着也不心疼"></a>一直开着也不心疼</h2><p>所有 25 款组件均为纯 Web 按需插件（<code>plugin.json</code> + <code>widget.js</code>）。未添加到面板的组件<strong>不加载、不执行、零内存占用</strong>；面板收起隐藏后自动暂停一切轮询与动画，日志系统仅在异常或风险点懒落盘，日常使用对磁盘与 CPU 几乎零负担。</p>
+<p align="center"><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/opensource/minus-one/memory.webp" width="820" alt="任务管理器低资源占用参考：空闲 CPU 趋近 0%，电源使用情况非常低"></p>
 
 <h2 id="下载安装"><a href="#下载安装" class="headerlink" title="下载安装"></a>下载安装</h2><ol>
 <li><strong>国内直连（推荐）</strong>：前往 <a href="https://gitee.com/gyl_coding/minus-one/releases" target="_blank" rel="noopener">Gitee 发行版</a>，或直接下载一键安装程序 <a href="https://gitee.com/gyl_coding/minus-one/raw/release/MinusOne-Setup-win-x64.exe" target="_blank" rel="noopener">MinusOne-Setup-win-x64.exe</a>（仅约 3.8 MB，双击即装，升级自动保留配置与激活状态）。</li>
@@ -812,7 +858,7 @@
 </details>
 
 <h2 id="数据都在本地"><a href="#数据都在本地" class="headerlink" title="数据都在本地"></a>数据都在本地</h2><p>个人设置、便签、剪贴板历史、歌词缓存与离线授权文件全部保存在安装目录的 <code>Data\</code> 下，不向系统盘散落隐私文件；Pro 授权采用纯离线 ECDSA 签名与本机 DPAPI 加密，无需联网验证。</p>
-<h2 id="目前开放的组件与功能一览"><a href="#目前开放的组件与功能一览" class="headerlink" title="目前开放的组件与功能一览"></a>目前开放的组件与功能一览</h2><p>目前已全部开放 <strong>17 款独立按需加载的小组件</strong>，每款组件均完整适配 <strong>细 (<code>148×66</code>) / 小 (<code>148×148</code>) / 中 (<code>312×148</code>) / 大 (<code>312×312</code>)</strong> 四档尺寸，可自由组合摆放或同尺寸堆叠：</p>
+<h2 id="目前开放的组件与功能一览"><a href="#目前开放的组件与功能一览" class="headerlink" title="目前开放的组件与功能一览"></a>目前开放的组件与功能一览</h2><p>目前已全部开放 <strong>25 款独立按需加载的小组件</strong>，每款组件均完整适配 <strong>细 (<code>148×66</code>) / 小 (<code>148×148</code>) / 中 (<code>312×148</code>) / 大 (<code>312×312</code>)</strong> 四档尺寸，可自由组合摆放或同尺寸堆叠：</p>
 <table>
 <thead>
 <tr>
@@ -924,22 +970,70 @@
 <td>小</td>
 <td>屏幕像素放大镜取色，HEX/RGB 一键复制与最近色卡</td>
 </tr>
+<tr>
+<td><strong>财经速览</strong></td>
+<td>细 / 小 / 中 / 大</td>
+<td>中</td>
+<td>A 股自选行情（支持增删代码与区间走势条）、常用外币实时汇率换算与全国 31 省汽柴油参考油价三合一</td>
+</tr>
+<tr>
+<td><strong>倒数日</strong></td>
+<td>细 / 小 / 中 / 大</td>
+<td>小</td>
+<td>纯本地离线倒数日与纪念日计时，支持每年自动重复、进度条可视化与到期当天自动全局通知</td>
+</tr>
+<tr>
+<td><strong>快递追踪</strong></td>
+<td>细 / 小 / 中 / 大</td>
+<td>中</td>
+<td>离线自动识别 15 家主流快递单号前缀、多包裹状态流转时间轴管理、单号一键复制与直达官网核验</td>
+</tr>
+<tr>
+<td><strong>今日热榜</strong></td>
+<td>细 / 小 / 中 / 大</td>
+<td>大</td>
+<td>微博 / 知乎 / B 站 / IT 之家实时热榜、每日 60 秒简报与历史上的今天，支持缓存与一键打开阅读</td>
+</tr>
+<tr>
+<td><strong>每日一读</strong></td>
+<td>细 / 小 / 中 / 大</td>
+<td>中</td>
+<td>每日古诗词、一言金句与离线成语词典，书签式排版与完整诗文/成语释义赏析，支持一键复制</td>
+</tr>
+<tr>
+<td><strong>极客工具</strong></td>
+<td>细 / 小 / 中 / 大</td>
+<td>大</td>
+<td>离线 CSPRNG 强密码生成、零依赖纯前端 SVG 二维码、简繁/Base64/URL/中英互译与按需公网 IP/短链</td>
+</tr>
+<tr>
+<td><strong>随机画报</strong></td>
+<td>细 / 小 / 中 / 大</td>
+<td>大</td>
+<td>必应每日高清壁纸、精选风光摄影、治愈猫咪、元气萌犬与插画相框，支持预加载无闪换图与打开原图</td>
+</tr>
+<tr>
+<td><strong>星座运势</strong></td>
+<td>细 / 小 / 中 / 大</td>
+<td>中</td>
+<td>十二星座今日五维运势指数、幸运色/数字/速配星座、每日宜忌与分维度简评，按天缓存零频繁请求</td>
+</tr>
 </tbody></table>
 <p align="center">
-  <img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/opensource/minus-one/d-weather.webp" width="265" alt="天气组件：逐小时预报、降水概率与明天概览">
-  <img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/opensource/minus-one/d-sys.webp" width="265" alt="系统占用组件：CPU/内存环形与实时网速">
-  <img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/opensource/minus-one/d-music.webp" width="265" alt="正在播放大组件：黑胶唱臂、同步歌词与动态音频频谱">
+  <img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/opensource/minus-one/d-weather.webp" width="265" alt="天气组件：逐小时预报、降水概率与明天概览">
+  <img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/opensource/minus-one/d-sys.webp" width="265" alt="系统占用组件：CPU/内存环形与实时网速">
+  <img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/opensource/minus-one/d-music.webp" width="265" alt="正在播放大组件：黑胶唱臂、同步歌词与动态音频频谱">
 </p>
 
 <h2 id="用户交流群"><a href="#用户交流群" class="headerlink" title="用户交流群"></a>用户交流群</h2><p>欢迎进群反馈问题、分享桌面搭配或提出新组件想法，也可以直接加作者微信或提交 Issue。</p>
 <table align="center">
   <tbody><tr>
     <td align="center">
-      <img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/opensource/minus-one/qr-group.png" width="240" alt="MinusOne 微信用户交流群二维码"><br>
+      <img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/opensource/minus-one/qr-group.png" width="240" alt="MinusOne 微信用户交流群二维码"><br>
       <b>用户交流群</b>
     </td>
     <td align="center">
-      <img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/opensource/minus-one/qr-author.png" width="240" alt="作者微信二维码"><br>
+      <img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="/gyl_coding/medias/opensource/minus-one/qr-author.png" width="240" alt="作者微信二维码"><br>
       <b>作者微信</b>
     </td>
   </tr>
@@ -949,7 +1043,7 @@
 
 <h2 id="参与贡献与许可"><a href="#参与贡献与许可" class="headerlink" title="参与贡献与许可"></a>参与贡献与许可</h2><ul>
 <li>想开发自定义小组件或参与项目共建，请查阅 <a href="https://github.com/gyl-coding/MinusOne/blob/main/AGENT.md" target="_blank" rel="noopener">开发与插件架构规范（AGENT.md）</a>。</li>
-<li>本项目基于 <a href="https://github.com/gyl-coding/MinusOne/blob/main/LICENSE" target="_blank" rel="noopener">AGPL-3.0</a> 开源许可发布。</li>
+<li>本项目基于 <a href="https://github.com/gyl-coding/MinusOne/blob/main/LICENSE" target="_blank" rel="noopener">PolyForm Noncommercial License 1.0.0</a> 非商用源码公开协议发布：允许个人免费使用、学习研究与提交社区插件 PR；严禁未经作者书面授权的任何商业使用、收费分发、倒卖安装包或移除授权校验二次分发。</li>
 </ul>
 <script>
         document.querySelectorAll('.github-emoji')
@@ -1071,9 +1165,14 @@
         if (isTocEnable) {
             var tocHeight = parseInt($(window).height() * 0.4 - 64);
             var $tocWidget = $('.toc-widget');
+            var isTocFixed = null;
             $(window).scroll(function () {
-                var scroll = $(window).scrollTop();
-                if (scroll > tocHeight) {
+                var shouldFix = $(window).scrollTop() > tocHeight;
+                if (shouldFix === isTocFixed) {
+                    return;
+                }
+                isTocFixed = shouldFix;
+                if (shouldFix) {
                     $tocWidget.addClass('toc-fixed');
                 } else {
                     $tocWidget.removeClass('toc-fixed');
@@ -1099,7 +1198,7 @@
         // 前端实时同步 GitHub 仓库最新 README.md（支持 raw + jsDelivr 双 CDN 兜底）
         var githubRepo = 'gyl-coding/MinusOne';
         var branch = 'main';
-        var snapshotHash = 'c6f8056b';
+        var snapshotHash = '579c8c61';
         var localAssetPrefix = '/gyl_coding/medias/opensource/minus-one';
 
         if (!githubRepo || typeof window.fetch !== 'function') return;
@@ -1304,7 +1403,7 @@
 
 <script language=javascript>
     function siteTime() {
-        window.setTimeout("siteTime()", 1000);
+        window.setTimeout(siteTime, 1000);
         var seconds = 1000;
         var minutes = seconds * 60;
         var hours = minutes * 60;
@@ -1312,7 +1411,7 @@
         var years = days * 365;
         var today = new Date();
         var todayYear = today.getFullYear();
-        var todayMonth = today.getMonth() + 1;
+        var todayMonth = today.getMonth() + 12;
         var todayDate = today.getDate();
         var todayHour = today.getHours();
         var todayMinute = today.getMinutes();
@@ -1373,11 +1472,11 @@ $(function () {
 </div>
 
 
-        <script src="https://cdn.bootcss.com/materialize/1.0.0/js/materialize.min.js"></script>
-        <script src="https://cdn.bootcss.com/masonry/4.2.2/masonry.pkgd.min.js"></script>
-        <script src="https://cdn.bootcss.com/aos/3.0.0-beta.6/aos.js"></script>
-        <script src="https://cdn.bootcss.com/scrollprogress/3.0.2/scrollProgress.min.js"></script>
-        <script src="https://cdn.bootcss.com/lightgallery/1.6.12/js/lightgallery-all.min.js"></script>
+        <script src="/gyl_coding/libs/materialize/materialize.min.js"></script>
+        <script src="/gyl_coding/libs/masonry/masonry.pkgd.min.js"></script>
+        <script src="/gyl_coding/libs/aos/aos.js"></script>
+        <script src="/gyl_coding/libs/scrollprogress/scrollProgress.min.js"></script>
+        <script src="/gyl_coding/libs/lightGallery/js/lightgallery-all.min.js"></script>
         <script src="/gyl_coding/js/matery.js"></script>
 
         <!-- Global site tag (gtag.js) - Google Analytics -->
@@ -1428,7 +1527,7 @@ $(function () {
         <!-- 背景动态彩带 Gongyl shw 2018  add 2019.09.15-->
         
 
-    <script src="/gyl_coding/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginRootPath":"live2dw/","pluginJsPath":"lib/","pluginModelPath":"assets/","tagMode":false,"log":false,"model":{"jsonPath":"/gyl_coding/live2dw/assets/wanko.model.json"},"display":{"position":"left","width":150,"height":200},"mobile":{"show":false},"react":{"opacity":0.7}});</script>
+    <script>(function(){function boot(){var s=document.createElement('script');s.src="/gyl_coding/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05";s.async=true;s.onload=function(){L2Dwidget.init({"pluginRootPath":"live2dw/","pluginJsPath":"lib/","pluginModelPath":"assets/","tagMode":false,"log":false,"model":{"jsonPath":"/gyl_coding/live2dw/assets/wanko.model.json"},"display":{"position":"left","width":150,"height":200},"mobile":{"show":false},"react":{"opacity":0.7}});};document.body.appendChild(s);}function later(){if('requestIdleCallback' in window){requestIdleCallback(boot,{timeout:3000});}else{setTimeout(boot,1500);}}if(document.readyState==='complete'){later();}else{window.addEventListener('load',later);}})();</script>
         <style>
             [bg-lazy] {
                 background-image: none !important;

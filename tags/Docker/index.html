@@ -21,12 +21,11 @@
     <link rel="icon" type="image/png" href="/gyl_coding/favicon.png">
 
     <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/awesome/css/font-awesome.min.css">
-    <link rel="stylesheet" type="text/css" href="https://cdn.bootcss.com/materialize/1.0.0/css/materialize.min.css">
-    <link rel="stylesheet" type="text/css" href="https://cdn.bootcss.com/aos/3.0.0-beta.6/aos.css">
-    <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/animate/animate.min.css">
-    <link rel="stylesheet" type="text/css" href="https://cdn.bootcss.com/lightgallery/1.6.12/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/lightGallery/css/lightgallery.min.css">
     <link rel="stylesheet" type="text/css" href="/gyl_coding/css/matery.css">
-    <link rel="stylesheet" type="text/css" href="/gyl_coding/css/my.css?v=2026121703">
+    <link rel="stylesheet" type="text/css" href="/gyl_coding/css/my.css?v=2026121801">
     
     <style type="text/css">
         
@@ -39,8 +38,55 @@
         
     </style>
 
-    <script src="https://ajax.aspnetcdn.com/ajax/jquery/jquery-2.1.4.min.js"></script>
-    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
+    <script src="/gyl_coding/libs/jquery/jquery-2.2.0.min.js"></script>
+    <script>
+        (function () {
+            window.__lazyScripts = window.__lazyScripts || {};
+            function loadNow(src, cb) {
+                var state = window.__lazyScripts[src];
+                if (state && state.loaded) {
+                    if (cb) cb();
+                    return;
+                }
+                if (state && state.loading) {
+                    if (cb) state.queue.push(cb);
+                    return;
+                }
+                state = window.__lazyScripts[src] = { loading: true, loaded: false, queue: cb ? [cb] : [] };
+                var s = document.createElement('script');
+                s.src = src;
+                s.async = true;
+                s.onload = function () {
+                    state.loading = false;
+                    state.loaded = true;
+                    var q = state.queue;
+                    state.queue = [];
+                    for (var i = 0; i < q.length; i++) {
+                        q[i]();
+                    }
+                };
+                document.head.appendChild(s);
+            }
+            window.lazyLoadScript = function (src, el, cb) {
+                if ('IntersectionObserver' in window && el) {
+                    var io = new IntersectionObserver(function (entries) {
+                        for (var i = 0; i < entries.length; i++) {
+                            if (entries[i].isIntersecting) {
+                                io.unobserve(el);
+                                io.disconnect();
+                                loadNow(src, cb);
+                                return;
+                            }
+                        }
+                    }, { rootMargin: '200px' });
+                    io.observe(el);
+                } else {
+                    loadNow(src, cb);
+                }
+            };
+        })();
+    </script>
+    <script defer src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
     
     <script>
         var _hmt = _hmt || [];
@@ -697,38 +743,11 @@
             <div class="tag-chips">
                 
                 
-                <a href="/gyl_coding/tags/Codex/" title="Codex: 2">
+                <a href="/gyl_coding/tags/AI/" title="AI: 3">
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
-                            data-tagname="Codex" style="background-color: #F9EBEA;">Codex
-                        <span class="tag-length">2</span>
-                    </span>
-                </a>
-                
-                
-                <a href="/gyl_coding/tags/Claude-Code/" title="Claude Code: 2">
-                    <span class="chip center-align waves-effect waves-light
-                             chip-default "
-                            data-tagname="Claude Code" style="background-color: #F5EEF8;">Claude Code
-                        <span class="tag-length">2</span>
-                    </span>
-                </a>
-                
-                
-                <a href="/gyl_coding/tags/Cursor/" title="Cursor: 1">
-                    <span class="chip center-align waves-effect waves-light
-                             chip-default "
-                            data-tagname="Cursor" style="background-color: #D5F5E3;">Cursor
-                        <span class="tag-length">1</span>
-                    </span>
-                </a>
-                
-                
-                <a href="/gyl_coding/tags/横评/" title="横评: 1">
-                    <span class="chip center-align waves-effect waves-light
-                             chip-default "
-                            data-tagname="横评" style="background-color: #E8F8F5;">横评
-                        <span class="tag-length">1</span>
+                            data-tagname="AI" style="background-color: #F9EBEA;">AI
+                        <span class="tag-length">3</span>
                     </span>
                 </a>
                 
@@ -736,61 +755,16 @@
                 <a href="/gyl_coding/tags/Agent/" title="Agent: 4">
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
-                            data-tagname="Agent" style="background-color: #FEF9E7;">Agent
+                            data-tagname="Agent" style="background-color: #F5EEF8;">Agent
                         <span class="tag-length">4</span>
                     </span>
                 </a>
                 
                 
-                <a href="/gyl_coding/tags/可观测性/" title="可观测性: 1">
+                <a href="/gyl_coding/tags/Prompt/" title="Prompt: 1">
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
-                            data-tagname="可观测性" style="background-color: #F8F9F9;">可观测性
-                        <span class="tag-length">1</span>
-                    </span>
-                </a>
-                
-                
-                <a href="/gyl_coding/tags/Debug/" title="Debug: 1">
-                    <span class="chip center-align waves-effect waves-light
-                             chip-default "
-                            data-tagname="Debug" style="background-color: #82E0AA;">Debug
-                        <span class="tag-length">1</span>
-                    </span>
-                </a>
-                
-                
-                <a href="/gyl_coding/tags/AI/" title="AI: 3">
-                    <span class="chip center-align waves-effect waves-light
-                             chip-default "
-                            data-tagname="AI" style="background-color: #D7BDE2;">AI
-                        <span class="tag-length">3</span>
-                    </span>
-                </a>
-                
-                
-                <a href="/gyl_coding/tags/Claude-Desktop/" title="Claude Desktop: 1">
-                    <span class="chip center-align waves-effect waves-light
-                             chip-default "
-                            data-tagname="Claude Desktop" style="background-color: #A3E4D7;">Claude Desktop
-                        <span class="tag-length">1</span>
-                    </span>
-                </a>
-                
-                
-                <a href="/gyl_coding/tags/DeepSeek/" title="DeepSeek: 2">
-                    <span class="chip center-align waves-effect waves-light
-                             chip-default "
-                            data-tagname="DeepSeek" style="background-color: #85C1E9;">DeepSeek
-                        <span class="tag-length">2</span>
-                    </span>
-                </a>
-                
-                
-                <a href="/gyl_coding/tags/Anthropic/" title="Anthropic: 1">
-                    <span class="chip center-align waves-effect waves-light
-                             chip-default "
-                            data-tagname="Anthropic" style="background-color: #F8C471;">Anthropic
+                            data-tagname="Prompt" style="background-color: #D5F5E3;">Prompt
                         <span class="tag-length">1</span>
                     </span>
                 </a>
@@ -799,34 +773,106 @@
                 <a href="/gyl_coding/tags/大模型/" title="大模型: 2">
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
-                            data-tagname="大模型" style="background-color: #F9E79F;">大模型
+                            data-tagname="大模型" style="background-color: #E8F8F5;">大模型
                         <span class="tag-length">2</span>
                     </span>
                 </a>
                 
                 
-                <a href="/gyl_coding/tags/Prompt/" title="Prompt: 1">
+                <a href="/gyl_coding/tags/Codex/" title="Codex: 2">
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
-                            data-tagname="Prompt" style="background-color: #E8F8F5;">Prompt
+                            data-tagname="Codex" style="background-color: #FEF9E7;">Codex
+                        <span class="tag-length">2</span>
+                    </span>
+                </a>
+                
+                
+                <a href="/gyl_coding/tags/Claude-Code/" title="Claude Code: 2">
+                    <span class="chip center-align waves-effect waves-light
+                             chip-default "
+                            data-tagname="Claude Code" style="background-color: #F8F9F9;">Claude Code
+                        <span class="tag-length">2</span>
+                    </span>
+                </a>
+                
+                
+                <a href="/gyl_coding/tags/Cursor/" title="Cursor: 1">
+                    <span class="chip center-align waves-effect waves-light
+                             chip-default "
+                            data-tagname="Cursor" style="background-color: #82E0AA;">Cursor
                         <span class="tag-length">1</span>
                     </span>
                 </a>
                 
                 
-                <a href="/gyl_coding/tags/Docker/" title="Docker: 2">
+                <a href="/gyl_coding/tags/横评/" title="横评: 1">
                     <span class="chip center-align waves-effect waves-light
-                             chip-active "
-                            data-tagname="Docker" style="background-color: #F9EBEA;">Docker
+                             chip-default "
+                            data-tagname="横评" style="background-color: #D7BDE2;">横评
+                        <span class="tag-length">1</span>
+                    </span>
+                </a>
+                
+                
+                <a href="/gyl_coding/tags/Hexo/" title="Hexo: 3">
+                    <span class="chip center-align waves-effect waves-light
+                             chip-default "
+                            data-tagname="Hexo" style="background-color: #A3E4D7;">Hexo
+                        <span class="tag-length">3</span>
+                    </span>
+                </a>
+                
+                
+                <a href="/gyl_coding/tags/Github/" title="Github: 1">
+                    <span class="chip center-align waves-effect waves-light
+                             chip-default "
+                            data-tagname="Github" style="background-color: #85C1E9;">Github
+                        <span class="tag-length">1</span>
+                    </span>
+                </a>
+                
+                
+                <a href="/gyl_coding/tags/博客/" title="博客: 2">
+                    <span class="chip center-align waves-effect waves-light
+                             chip-default "
+                            data-tagname="博客" style="background-color: #F8C471;">博客
                         <span class="tag-length">2</span>
                     </span>
                 </a>
                 
                 
-                <a href="/gyl_coding/tags/Docker-compose/" title="Docker compose: 1">
+                <a href="/gyl_coding/tags/可观测性/" title="可观测性: 1">
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
-                            data-tagname="Docker compose" style="background-color: #85C1E9;">Docker compose
+                            data-tagname="可观测性" style="background-color: #F9E79F;">可观测性
+                        <span class="tag-length">1</span>
+                    </span>
+                </a>
+                
+                
+                <a href="/gyl_coding/tags/Debug/" title="Debug: 1">
+                    <span class="chip center-align waves-effect waves-light
+                             chip-default "
+                            data-tagname="Debug" style="background-color: #F8C471;">Debug
+                        <span class="tag-length">1</span>
+                    </span>
+                </a>
+                
+                
+                <a href="/gyl_coding/tags/SEO/" title="SEO: 1">
+                    <span class="chip center-align waves-effect waves-light
+                             chip-default "
+                            data-tagname="SEO" style="background-color: #E8F8F5;">SEO
+                        <span class="tag-length">1</span>
+                    </span>
+                </a>
+                
+                
+                <a href="/gyl_coding/tags/GitHub-Pages/" title="GitHub Pages: 1">
+                    <span class="chip center-align waves-effect waves-light
+                             chip-default "
+                            data-tagname="GitHub Pages" style="background-color: #F9E79F;">GitHub Pages
                         <span class="tag-length">1</span>
                     </span>
                 </a>
@@ -841,10 +887,55 @@
                 </a>
                 
                 
-                <a href="/gyl_coding/tags/学习路线/" title="学习路线: 1">
+                <a href="/gyl_coding/tags/Spring-Boot/" title="Spring Boot: 2">
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
-                            data-tagname="学习路线" style="background-color: #FEF9E7;">学习路线
+                            data-tagname="Spring Boot" style="background-color: #FEF9E7;">Spring Boot
+                        <span class="tag-length">2</span>
+                    </span>
+                </a>
+                
+                
+                <a href="/gyl_coding/tags/AI编程/" title="AI编程: 2">
+                    <span class="chip center-align waves-effect waves-light
+                             chip-default "
+                            data-tagname="AI编程" style="background-color: #F8C471;">AI编程
+                        <span class="tag-length">2</span>
+                    </span>
+                </a>
+                
+                
+                <a href="/gyl_coding/tags/DeepSeek/" title="DeepSeek: 2">
+                    <span class="chip center-align waves-effect waves-light
+                             chip-default "
+                            data-tagname="DeepSeek" style="background-color: #D7BDE2;">DeepSeek
+                        <span class="tag-length">2</span>
+                    </span>
+                </a>
+                
+                
+                <a href="/gyl_coding/tags/Claude-Desktop/" title="Claude Desktop: 1">
+                    <span class="chip center-align waves-effect waves-light
+                             chip-default "
+                            data-tagname="Claude Desktop" style="background-color: #85C1E9;">Claude Desktop
+                        <span class="tag-length">1</span>
+                    </span>
+                </a>
+                
+                
+                <a href="/gyl_coding/tags/Anthropic/" title="Anthropic: 1">
+                    <span class="chip center-align waves-effect waves-light
+                             chip-default "
+                            data-tagname="Anthropic" style="background-color: #F8C471;">Anthropic
+                        <span class="tag-length">1</span>
+                    </span>
+                </a>
+                
+                
+                <a href="/gyl_coding/tags/项目实战/" title="项目实战: 1">
+                    <span class="chip center-align waves-effect waves-light
+                             chip-default "
+                            data-tagname="项目实战" style="background-color: #F8C471;">项目实战
                         <span class="tag-length">1</span>
                     </span>
                 </a>
@@ -877,11 +968,20 @@
                 </a>
                 
                 
-                <a href="/gyl_coding/tags/AI编程/" title="AI编程: 2">
+                <a href="/gyl_coding/tags/Docker/" title="Docker: 2">
+                    <span class="chip center-align waves-effect waves-light
+                             chip-active "
+                            data-tagname="Docker" style="background-color: #F9EBEA;">Docker
+                        <span class="tag-length">2</span>
+                    </span>
+                </a>
+                
+                
+                <a href="/gyl_coding/tags/Docker-compose/" title="Docker compose: 1">
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
-                            data-tagname="AI编程" style="background-color: #F8C471;">AI编程
-                        <span class="tag-length">2</span>
+                            data-tagname="Docker compose" style="background-color: #85C1E9;">Docker compose
+                        <span class="tag-length">1</span>
                     </span>
                 </a>
                 
@@ -899,6 +999,69 @@
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
                             data-tagname="工作流" style="background-color: #FEF9E7;">工作流
+                        <span class="tag-length">1</span>
+                    </span>
+                </a>
+                
+                
+                <a href="/gyl_coding/tags/MCP/" title="MCP: 1">
+                    <span class="chip center-align waves-effect waves-light
+                             chip-default "
+                            data-tagname="MCP" style="background-color: #F9EBEA;">MCP
+                        <span class="tag-length">1</span>
+                    </span>
+                </a>
+                
+                
+                <a href="/gyl_coding/tags/学习路线/" title="学习路线: 1">
+                    <span class="chip center-align waves-effect waves-light
+                             chip-default "
+                            data-tagname="学习路线" style="background-color: #FEF9E7;">学习路线
+                        <span class="tag-length">1</span>
+                    </span>
+                </a>
+                
+                
+                <a href="/gyl_coding/tags/VirtualBox/" title="VirtualBox: 1">
+                    <span class="chip center-align waves-effect waves-light
+                             chip-default "
+                            data-tagname="VirtualBox" style="background-color: #F9E79F;">VirtualBox
+                        <span class="tag-length">1</span>
+                    </span>
+                </a>
+                
+                
+                <a href="/gyl_coding/tags/MacOS/" title="MacOS: 1">
+                    <span class="chip center-align waves-effect waves-light
+                             chip-default "
+                            data-tagname="MacOS" style="background-color: #F8C471;">MacOS
+                        <span class="tag-length">1</span>
+                    </span>
+                </a>
+                
+                
+                <a href="/gyl_coding/tags/虚拟机/" title="虚拟机: 1">
+                    <span class="chip center-align waves-effect waves-light
+                             chip-default "
+                            data-tagname="虚拟机" style="background-color: #F5EEF8;">虚拟机
+                        <span class="tag-length">1</span>
+                    </span>
+                </a>
+                
+                
+                <a href="/gyl_coding/tags/Redis/" title="Redis: 1">
+                    <span class="chip center-align waves-effect waves-light
+                             chip-default "
+                            data-tagname="Redis" style="background-color: #F9EBEA;">Redis
+                        <span class="tag-length">1</span>
+                    </span>
+                </a>
+                
+                
+                <a href="/gyl_coding/tags/容器技术/" title="容器技术: 1">
+                    <span class="chip center-align waves-effect waves-light
+                             chip-default "
+                            data-tagname="容器技术" style="background-color: #85C1E9;">容器技术
                         <span class="tag-length">1</span>
                     </span>
                 </a>
@@ -949,6 +1112,33 @@
                 </a>
                 
                 
+                <a href="/gyl_coding/tags/Gitee/" title="Gitee: 1">
+                    <span class="chip center-align waves-effect waves-light
+                             chip-default "
+                            data-tagname="Gitee" style="background-color: #F8C471;">Gitee
+                        <span class="tag-length">1</span>
+                    </span>
+                </a>
+                
+                
+                <a href="/gyl_coding/tags/注册表/" title="注册表: 1">
+                    <span class="chip center-align waves-effect waves-light
+                             chip-default "
+                            data-tagname="注册表" style="background-color: #F8C471;">注册表
+                        <span class="tag-length">1</span>
+                    </span>
+                </a>
+                
+                
+                <a href="/gyl_coding/tags/windows/" title="windows: 1">
+                    <span class="chip center-align waves-effect waves-light
+                             chip-default "
+                            data-tagname="windows" style="background-color: #F9EBEA;">windows
+                        <span class="tag-length">1</span>
+                    </span>
+                </a>
+                
+                
                 <a href="/gyl_coding/tags/散热/" title="散热: 1">
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
@@ -967,100 +1157,19 @@
                 </a>
                 
                 
-                <a href="/gyl_coding/tags/Spring-Boot/" title="Spring Boot: 2">
+                <a href="/gyl_coding/tags/Idea/" title="Idea: 1">
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
-                            data-tagname="Spring Boot" style="background-color: #FEF9E7;">Spring Boot
-                        <span class="tag-length">2</span>
-                    </span>
-                </a>
-                
-                
-                <a href="/gyl_coding/tags/Hexo/" title="Hexo: 3">
-                    <span class="chip center-align waves-effect waves-light
-                             chip-default "
-                            data-tagname="Hexo" style="background-color: #E8F8F5;">Hexo
-                        <span class="tag-length">3</span>
-                    </span>
-                </a>
-                
-                
-                <a href="/gyl_coding/tags/SEO/" title="SEO: 1">
-                    <span class="chip center-align waves-effect waves-light
-                             chip-default "
-                            data-tagname="SEO" style="background-color: #E8F8F5;">SEO
+                            data-tagname="Idea" style="background-color: #D7BDE2;">Idea
                         <span class="tag-length">1</span>
                     </span>
                 </a>
                 
                 
-                <a href="/gyl_coding/tags/GitHub-Pages/" title="GitHub Pages: 1">
+                <a href="/gyl_coding/tags/Spring/" title="Spring: 1">
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
-                            data-tagname="GitHub Pages" style="background-color: #F9E79F;">GitHub Pages
-                        <span class="tag-length">1</span>
-                    </span>
-                </a>
-                
-                
-                <a href="/gyl_coding/tags/MCP/" title="MCP: 1">
-                    <span class="chip center-align waves-effect waves-light
-                             chip-default "
-                            data-tagname="MCP" style="background-color: #F9EBEA;">MCP
-                        <span class="tag-length">1</span>
-                    </span>
-                </a>
-                
-                
-                <a href="/gyl_coding/tags/Redis/" title="Redis: 1">
-                    <span class="chip center-align waves-effect waves-light
-                             chip-default "
-                            data-tagname="Redis" style="background-color: #F9EBEA;">Redis
-                        <span class="tag-length">1</span>
-                    </span>
-                </a>
-                
-                
-                <a href="/gyl_coding/tags/容器技术/" title="容器技术: 1">
-                    <span class="chip center-align waves-effect waves-light
-                             chip-default "
-                            data-tagname="容器技术" style="background-color: #85C1E9;">容器技术
-                        <span class="tag-length">1</span>
-                    </span>
-                </a>
-                
-                
-                <a href="/gyl_coding/tags/项目实战/" title="项目实战: 1">
-                    <span class="chip center-align waves-effect waves-light
-                             chip-default "
-                            data-tagname="项目实战" style="background-color: #F8C471;">项目实战
-                        <span class="tag-length">1</span>
-                    </span>
-                </a>
-                
-                
-                <a href="/gyl_coding/tags/VirtualBox/" title="VirtualBox: 1">
-                    <span class="chip center-align waves-effect waves-light
-                             chip-default "
-                            data-tagname="VirtualBox" style="background-color: #F9E79F;">VirtualBox
-                        <span class="tag-length">1</span>
-                    </span>
-                </a>
-                
-                
-                <a href="/gyl_coding/tags/MacOS/" title="MacOS: 1">
-                    <span class="chip center-align waves-effect waves-light
-                             chip-default "
-                            data-tagname="MacOS" style="background-color: #F8C471;">MacOS
-                        <span class="tag-length">1</span>
-                    </span>
-                </a>
-                
-                
-                <a href="/gyl_coding/tags/虚拟机/" title="虚拟机: 1">
-                    <span class="chip center-align waves-effect waves-light
-                             chip-default "
-                            data-tagname="虚拟机" style="background-color: #F5EEF8;">虚拟机
+                            data-tagname="Spring" style="background-color: #F9E79F;">Spring
                         <span class="tag-length">1</span>
                     </span>
                 </a>
@@ -1093,60 +1202,6 @@
                 </a>
                 
                 
-                <a href="/gyl_coding/tags/注册表/" title="注册表: 1">
-                    <span class="chip center-align waves-effect waves-light
-                             chip-default "
-                            data-tagname="注册表" style="background-color: #F8C471;">注册表
-                        <span class="tag-length">1</span>
-                    </span>
-                </a>
-                
-                
-                <a href="/gyl_coding/tags/windows/" title="windows: 1">
-                    <span class="chip center-align waves-effect waves-light
-                             chip-default "
-                            data-tagname="windows" style="background-color: #F9EBEA;">windows
-                        <span class="tag-length">1</span>
-                    </span>
-                </a>
-                
-                
-                <a href="/gyl_coding/tags/Github/" title="Github: 1">
-                    <span class="chip center-align waves-effect waves-light
-                             chip-default "
-                            data-tagname="Github" style="background-color: #FEF9E7;">Github
-                        <span class="tag-length">1</span>
-                    </span>
-                </a>
-                
-                
-                <a href="/gyl_coding/tags/博客/" title="博客: 2">
-                    <span class="chip center-align waves-effect waves-light
-                             chip-default "
-                            data-tagname="博客" style="background-color: #F8F9F9;">博客
-                        <span class="tag-length">2</span>
-                    </span>
-                </a>
-                
-                
-                <a href="/gyl_coding/tags/Idea/" title="Idea: 1">
-                    <span class="chip center-align waves-effect waves-light
-                             chip-default "
-                            data-tagname="Idea" style="background-color: #D7BDE2;">Idea
-                        <span class="tag-length">1</span>
-                    </span>
-                </a>
-                
-                
-                <a href="/gyl_coding/tags/Spring/" title="Spring: 1">
-                    <span class="chip center-align waves-effect waves-light
-                             chip-default "
-                            data-tagname="Spring" style="background-color: #F9E79F;">Spring
-                        <span class="tag-length">1</span>
-                    </span>
-                </a>
-                
-                
                 <a href="/gyl_coding/tags/mysql/" title="mysql: 1">
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
@@ -1160,15 +1215,6 @@
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
                             data-tagname="面试题" style="background-color: #FFF;">面试题
-                        <span class="tag-length">1</span>
-                    </span>
-                </a>
-                
-                
-                <a href="/gyl_coding/tags/Gitee/" title="Gitee: 1">
-                    <span class="chip center-align waves-effect waves-light
-                             chip-default "
-                            data-tagname="Gitee" style="background-color: #F8C471;">Gitee
                         <span class="tag-length">1</span>
                     </span>
                 </a>
@@ -1199,7 +1245,7 @@
                     <a href="/gyl_coding/runredisondocker.html">
                         <div class="card-image tag-image">
                             
-                            <img src="/gyl_coding/medias/images/8724a96001632ef6b7d2917d0a13d287.jpeg" class="responsive-img" alt="Docker运行Redis容器">
+                            <img src="/gyl_coding/medias/images/8724a96001632ef6b7d2917d0a13d287.jpeg" class="responsive-img" loading="lazy" decoding="async" alt="Docker运行Redis容器">
                             
                             <span class="card-title">Docker运行Redis容器</span>
                         </div>
@@ -1230,7 +1276,7 @@
                     <a href="/gyl_coding/dockervolume.html">
                         <div class="card-image tag-image">
                             
-                            <img src="/gyl_coding/medias/images/zhouju.jpg" class="responsive-img" alt="Docker 挂载容器配置文件">
+                            <img src="/gyl_coding/medias/images/zhouju.jpg" class="responsive-img" loading="lazy" decoding="async" alt="Docker 挂载容器配置文件">
                             
                             <span class="card-title">Docker 挂载容器配置文件</span>
                         </div>
@@ -1318,7 +1364,7 @@
 
 <script language=javascript>
     function siteTime() {
-        window.setTimeout("siteTime()", 1000);
+        window.setTimeout(siteTime, 1000);
         var seconds = 1000;
         var minutes = seconds * 60;
         var hours = minutes * 60;
@@ -1326,7 +1372,7 @@
         var years = days * 365;
         var today = new Date();
         var todayYear = today.getFullYear();
-        var todayMonth = today.getMonth() + 1;
+        var todayMonth = today.getMonth() + 12;
         var todayDate = today.getDate();
         var todayHour = today.getHours();
         var todayMinute = today.getMinutes();
@@ -1387,11 +1433,11 @@ $(function () {
 </div>
 
 
-        <script src="https://cdn.bootcss.com/materialize/1.0.0/js/materialize.min.js"></script>
-        <script src="https://cdn.bootcss.com/masonry/4.2.2/masonry.pkgd.min.js"></script>
-        <script src="https://cdn.bootcss.com/aos/3.0.0-beta.6/aos.js"></script>
-        <script src="https://cdn.bootcss.com/scrollprogress/3.0.2/scrollProgress.min.js"></script>
-        <script src="https://cdn.bootcss.com/lightgallery/1.6.12/js/lightgallery-all.min.js"></script>
+        <script src="/gyl_coding/libs/materialize/materialize.min.js"></script>
+        <script src="/gyl_coding/libs/masonry/masonry.pkgd.min.js"></script>
+        <script src="/gyl_coding/libs/aos/aos.js"></script>
+        <script src="/gyl_coding/libs/scrollprogress/scrollProgress.min.js"></script>
+        <script src="/gyl_coding/libs/lightGallery/js/lightgallery-all.min.js"></script>
         <script src="/gyl_coding/js/matery.js"></script>
 
         <!-- Global site tag (gtag.js) - Google Analytics -->
@@ -1442,7 +1488,7 @@ $(function () {
         <!-- 背景动态彩带 Gongyl shw 2018  add 2019.09.15-->
         
 
-    <script src="/gyl_coding/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginRootPath":"live2dw/","pluginJsPath":"lib/","pluginModelPath":"assets/","tagMode":false,"log":false,"model":{"jsonPath":"/gyl_coding/live2dw/assets/wanko.model.json"},"display":{"position":"left","width":150,"height":200},"mobile":{"show":false},"react":{"opacity":0.7}});</script>
+    <script>(function(){function boot(){var s=document.createElement('script');s.src="/gyl_coding/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05";s.async=true;s.onload=function(){L2Dwidget.init({"pluginRootPath":"live2dw/","pluginJsPath":"lib/","pluginModelPath":"assets/","tagMode":false,"log":false,"model":{"jsonPath":"/gyl_coding/live2dw/assets/wanko.model.json"},"display":{"position":"left","width":150,"height":200},"mobile":{"show":false},"react":{"opacity":0.7}});};document.body.appendChild(s);}function later(){if('requestIdleCallback' in window){requestIdleCallback(boot,{timeout:3000});}else{setTimeout(boot,1500);}}if(document.readyState==='complete'){later();}else{window.addEventListener('load',later);}})();</script>
         <style>
             [bg-lazy] {
                 background-image: none !important;

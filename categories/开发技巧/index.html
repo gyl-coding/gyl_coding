@@ -21,12 +21,11 @@
     <link rel="icon" type="image/png" href="/gyl_coding/favicon.png">
 
     <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/awesome/css/font-awesome.min.css">
-    <link rel="stylesheet" type="text/css" href="https://cdn.bootcss.com/materialize/1.0.0/css/materialize.min.css">
-    <link rel="stylesheet" type="text/css" href="https://cdn.bootcss.com/aos/3.0.0-beta.6/aos.css">
-    <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/animate/animate.min.css">
-    <link rel="stylesheet" type="text/css" href="https://cdn.bootcss.com/lightgallery/1.6.12/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/lightGallery/css/lightgallery.min.css">
     <link rel="stylesheet" type="text/css" href="/gyl_coding/css/matery.css">
-    <link rel="stylesheet" type="text/css" href="/gyl_coding/css/my.css?v=2026121703">
+    <link rel="stylesheet" type="text/css" href="/gyl_coding/css/my.css?v=2026121801">
     
     <style type="text/css">
         
@@ -39,8 +38,55 @@
         
     </style>
 
-    <script src="https://ajax.aspnetcdn.com/ajax/jquery/jquery-2.1.4.min.js"></script>
-    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
+    <script src="/gyl_coding/libs/jquery/jquery-2.2.0.min.js"></script>
+    <script>
+        (function () {
+            window.__lazyScripts = window.__lazyScripts || {};
+            function loadNow(src, cb) {
+                var state = window.__lazyScripts[src];
+                if (state && state.loaded) {
+                    if (cb) cb();
+                    return;
+                }
+                if (state && state.loading) {
+                    if (cb) state.queue.push(cb);
+                    return;
+                }
+                state = window.__lazyScripts[src] = { loading: true, loaded: false, queue: cb ? [cb] : [] };
+                var s = document.createElement('script');
+                s.src = src;
+                s.async = true;
+                s.onload = function () {
+                    state.loading = false;
+                    state.loaded = true;
+                    var q = state.queue;
+                    state.queue = [];
+                    for (var i = 0; i < q.length; i++) {
+                        q[i]();
+                    }
+                };
+                document.head.appendChild(s);
+            }
+            window.lazyLoadScript = function (src, el, cb) {
+                if ('IntersectionObserver' in window && el) {
+                    var io = new IntersectionObserver(function (entries) {
+                        for (var i = 0; i < entries.length; i++) {
+                            if (entries[i].isIntersecting) {
+                                io.unobserve(el);
+                                io.disconnect();
+                                loadNow(src, cb);
+                                return;
+                            }
+                        }
+                    }, { rootMargin: '200px' });
+                    io.observe(el);
+                } else {
+                    loadNow(src, cb);
+                }
+            };
+        })();
+    </script>
+    <script defer src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
     
     <script>
         var _hmt = _hmt || [];
@@ -707,20 +753,20 @@
                 </a>
                 
                 
-                <a href="/gyl_coding/categories/AI/" title="AI: 3">
+                <a href="/gyl_coding/categories/软件安装与配置/" title="软件安装与配置: 3">
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
-                            style="background-color: #F5EEF8;">AI
+                            style="background-color: #F5EEF8;">软件安装与配置
                         <span class="tag-length">3</span>
                     </span>
                 </a>
                 
                 
-                <a href="/gyl_coding/categories/旅游/" title="旅游: 1">
+                <a href="/gyl_coding/categories/AI/" title="AI: 3">
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
-                            style="background-color: #D5F5E3;">旅游
-                        <span class="tag-length">1</span>
+                            style="background-color: #D5F5E3;">AI
+                        <span class="tag-length">3</span>
                     </span>
                 </a>
                 
@@ -734,20 +780,11 @@
                 </a>
                 
                 
-                <a href="/gyl_coding/categories/硬件/" title="硬件: 1">
+                <a href="/gyl_coding/categories/旅游/" title="旅游: 1">
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
-                            style="background-color: #FEF9E7;">硬件
+                            style="background-color: #FEF9E7;">旅游
                         <span class="tag-length">1</span>
-                    </span>
-                </a>
-                
-                
-                <a href="/gyl_coding/categories/软件安装与配置/" title="软件安装与配置: 3">
-                    <span class="chip center-align waves-effect waves-light
-                             chip-default "
-                            style="background-color: #F8F9F9;">软件安装与配置
-                        <span class="tag-length">3</span>
                     </span>
                 </a>
                 
@@ -755,7 +792,7 @@
                 <a href="/gyl_coding/categories/操作系统/" title="操作系统: 1">
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
-                            style="background-color: #82E0AA;">操作系统
+                            style="background-color: #F8F9F9;">操作系统
                         <span class="tag-length">1</span>
                     </span>
                 </a>
@@ -764,7 +801,16 @@
                 <a href="/gyl_coding/categories/系统/" title="系统: 1">
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
-                            style="background-color: #D7BDE2;">系统
+                            style="background-color: #82E0AA;">系统
+                        <span class="tag-length">1</span>
+                    </span>
+                </a>
+                
+                
+                <a href="/gyl_coding/categories/硬件/" title="硬件: 1">
+                    <span class="chip center-align waves-effect waves-light
+                             chip-default "
+                            style="background-color: #D7BDE2;">硬件
                         <span class="tag-length">1</span>
                     </span>
                 </a>
@@ -803,7 +849,7 @@
                     <a href="/gyl_coding/claudedesktopdeepseekv4pro.html">
                         <div class="card-image tag-image">
                             
-                            <img src="/gyl_coding/medias/banner/1.jpg" class="responsive-img" alt="Claude Desktop 接入 DeepSeek V4 Pro 教程">
+                            <img src="/gyl_coding/medias/banner/thumb/1.jpg" class="responsive-img" loading="lazy" decoding="async" alt="Claude Desktop 接入 DeepSeek V4 Pro 教程">
                             
                             <span class="card-title">Claude Desktop 接入 DeepSeek V4 Pro 教程</span>
                         </div>
@@ -834,20 +880,20 @@
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/gyl_coding/tags/Claude-Desktop/" target="_blank">
-                            <span class="chip bg-color">Claude Desktop</span>
+                        <a href="/gyl_coding/tags/大模型/" target="_blank">
+                            <span class="chip bg-color">大模型</span>
                         </a>
                         
                         <a href="/gyl_coding/tags/DeepSeek/" target="_blank">
                             <span class="chip bg-color">DeepSeek</span>
                         </a>
                         
-                        <a href="/gyl_coding/tags/Anthropic/" target="_blank">
-                            <span class="chip bg-color">Anthropic</span>
+                        <a href="/gyl_coding/tags/Claude-Desktop/" target="_blank">
+                            <span class="chip bg-color">Claude Desktop</span>
                         </a>
                         
-                        <a href="/gyl_coding/tags/大模型/" target="_blank">
-                            <span class="chip bg-color">大模型</span>
+                        <a href="/gyl_coding/tags/Anthropic/" target="_blank">
+                            <span class="chip bg-color">Anthropic</span>
                         </a>
                         
                     </div>
@@ -860,7 +906,7 @@
                     <a href="/gyl_coding/mydaywithaiassisteddev.html">
                         <div class="card-image tag-image">
                             
-                            <img src="/gyl_coding/medias/banner/4.jpg" class="responsive-img" alt="我用 AI 开发的一天">
+                            <img src="/gyl_coding/medias/banner/thumb/4.jpg" class="responsive-img" loading="lazy" decoding="async" alt="我用 AI 开发的一天">
                             
                             <span class="card-title">我用 AI 开发的一天</span>
                         </div>
@@ -917,7 +963,7 @@
                     <a href="/gyl_coding/codexdeepseekv4.html">
                         <div class="card-image tag-image">
                             
-                            <img src="/gyl_coding/medias/banner/10.jpg" class="responsive-img" alt="Codex 接入 DeepSeek V4">
+                            <img src="/gyl_coding/medias/banner/thumb/10.jpg" class="responsive-img" loading="lazy" decoding="async" alt="Codex 接入 DeepSeek V4">
                             
                             <span class="card-title">Codex 接入 DeepSeek V4</span>
                         </div>
@@ -966,7 +1012,7 @@
                     <a href="/gyl_coding/claudecodespringbootpractice.html">
                         <div class="card-image tag-image">
                             
-                            <img src="/gyl_coding/medias/banner/3.jpg" class="responsive-img" alt="用 Claude Code 完整开发一个 Spring Boot 项目，实录与复盘">
+                            <img src="/gyl_coding/medias/banner/thumb/3.jpg" class="responsive-img" loading="lazy" decoding="async" alt="用 Claude Code 完整开发一个 Spring Boot 项目，实录与复盘">
                             
                             <span class="card-title">用 Claude Code 完整开发一个 Spring Boot 项目，实录与复盘</span>
                         </div>
@@ -1005,12 +1051,12 @@
                             <span class="chip bg-color">Java</span>
                         </a>
                         
-                        <a href="/gyl_coding/tags/AI编程/" target="_blank">
-                            <span class="chip bg-color">AI编程</span>
-                        </a>
-                        
                         <a href="/gyl_coding/tags/Spring-Boot/" target="_blank">
                             <span class="chip bg-color">Spring Boot</span>
+                        </a>
+                        
+                        <a href="/gyl_coding/tags/AI编程/" target="_blank">
+                            <span class="chip bg-color">AI编程</span>
                         </a>
                         
                     </div>
@@ -1023,7 +1069,7 @@
                     <a href="/gyl_coding/aiagentpromptguide.html">
                         <div class="card-image tag-image">
                             
-                            <img src="/gyl_coding/medias/banner/0.jpg" class="responsive-img" alt="AI Agent 开发 prompt 提示词怎么写">
+                            <img src="/gyl_coding/medias/banner/thumb/0.jpg" class="responsive-img" loading="lazy" decoding="async" alt="AI Agent 开发 prompt 提示词怎么写">
                             
                             <span class="card-title">AI Agent 开发 prompt 提示词怎么写</span>
                         </div>
@@ -1054,20 +1100,20 @@
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/gyl_coding/tags/Agent/" target="_blank">
-                            <span class="chip bg-color">Agent</span>
-                        </a>
-                        
                         <a href="/gyl_coding/tags/AI/" target="_blank">
                             <span class="chip bg-color">AI</span>
                         </a>
                         
-                        <a href="/gyl_coding/tags/大模型/" target="_blank">
-                            <span class="chip bg-color">大模型</span>
+                        <a href="/gyl_coding/tags/Agent/" target="_blank">
+                            <span class="chip bg-color">Agent</span>
                         </a>
                         
                         <a href="/gyl_coding/tags/Prompt/" target="_blank">
                             <span class="chip bg-color">Prompt</span>
+                        </a>
+                        
+                        <a href="/gyl_coding/tags/大模型/" target="_blank">
+                            <span class="chip bg-color">大模型</span>
                         </a>
                         
                     </div>
@@ -1080,7 +1126,7 @@
                     <a href="/gyl_coding/aicodingtoolscomparison.html">
                         <div class="card-image tag-image">
                             
-                            <img src="/gyl_coding/medias/banner/5.jpg" class="responsive-img" alt="AI 编码工具横评：Codex vs Claude Code vs Cursor">
+                            <img src="/gyl_coding/medias/banner/thumb/5.jpg" class="responsive-img" loading="lazy" decoding="async" alt="AI 编码工具横评：Codex vs Claude Code vs Cursor">
                             
                             <span class="card-title">AI 编码工具横评：Codex vs Claude Code vs Cursor</span>
                         </div>
@@ -1137,7 +1183,7 @@
                     <a href="/gyl_coding/blogsearchengineindexing.html">
                         <div class="card-image tag-image">
                             
-                            <img src="/gyl_coding/medias/banner/22aeaa1ff7b2ea2a2621262970694fe2.jpg" class="responsive-img" alt="博客收录到搜索引擎">
+                            <img src="/gyl_coding/medias/banner/thumb/22aeaa1ff7b2ea2a2621262970694fe2.jpg" class="responsive-img" loading="lazy" decoding="async" alt="博客收录到搜索引擎">
                             
                             <span class="card-title">博客收录到搜索引擎</span>
                         </div>
@@ -1190,7 +1236,7 @@
                     <a href="/gyl_coding/developskill.html">
                         <div class="card-image tag-image">
                             
-                            <img src="/gyl_coding/medias/images/黑客地图.jpg" class="responsive-img" alt="常见开发技巧">
+                            <img src="/gyl_coding/medias/images/黑客地图.jpg" class="responsive-img" loading="lazy" decoding="async" alt="常见开发技巧">
                             
                             <span class="card-title">常见开发技巧</span>
                         </div>
@@ -1243,7 +1289,7 @@
                     <a href="/gyl_coding/dockervolume.html">
                         <div class="card-image tag-image">
                             
-                            <img src="/gyl_coding/medias/images/zhouju.jpg" class="responsive-img" alt="Docker 挂载容器配置文件">
+                            <img src="/gyl_coding/medias/images/zhouju.jpg" class="responsive-img" loading="lazy" decoding="async" alt="Docker 挂载容器配置文件">
                             
                             <span class="card-title">Docker 挂载容器配置文件</span>
                         </div>
@@ -1350,7 +1396,7 @@
 
 <script language=javascript>
     function siteTime() {
-        window.setTimeout("siteTime()", 1000);
+        window.setTimeout(siteTime, 1000);
         var seconds = 1000;
         var minutes = seconds * 60;
         var hours = minutes * 60;
@@ -1358,7 +1404,7 @@
         var years = days * 365;
         var today = new Date();
         var todayYear = today.getFullYear();
-        var todayMonth = today.getMonth() + 1;
+        var todayMonth = today.getMonth() + 12;
         var todayDate = today.getDate();
         var todayHour = today.getHours();
         var todayMinute = today.getMinutes();
@@ -1419,11 +1465,11 @@ $(function () {
 </div>
 
 
-        <script src="https://cdn.bootcss.com/materialize/1.0.0/js/materialize.min.js"></script>
-        <script src="https://cdn.bootcss.com/masonry/4.2.2/masonry.pkgd.min.js"></script>
-        <script src="https://cdn.bootcss.com/aos/3.0.0-beta.6/aos.js"></script>
-        <script src="https://cdn.bootcss.com/scrollprogress/3.0.2/scrollProgress.min.js"></script>
-        <script src="https://cdn.bootcss.com/lightgallery/1.6.12/js/lightgallery-all.min.js"></script>
+        <script src="/gyl_coding/libs/materialize/materialize.min.js"></script>
+        <script src="/gyl_coding/libs/masonry/masonry.pkgd.min.js"></script>
+        <script src="/gyl_coding/libs/aos/aos.js"></script>
+        <script src="/gyl_coding/libs/scrollprogress/scrollProgress.min.js"></script>
+        <script src="/gyl_coding/libs/lightGallery/js/lightgallery-all.min.js"></script>
         <script src="/gyl_coding/js/matery.js"></script>
 
         <!-- Global site tag (gtag.js) - Google Analytics -->
@@ -1474,7 +1520,7 @@ $(function () {
         <!-- 背景动态彩带 Gongyl shw 2018  add 2019.09.15-->
         
 
-    <script src="/gyl_coding/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginRootPath":"live2dw/","pluginJsPath":"lib/","pluginModelPath":"assets/","tagMode":false,"log":false,"model":{"jsonPath":"/gyl_coding/live2dw/assets/wanko.model.json"},"display":{"position":"left","width":150,"height":200},"mobile":{"show":false},"react":{"opacity":0.7}});</script>
+    <script>(function(){function boot(){var s=document.createElement('script');s.src="/gyl_coding/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05";s.async=true;s.onload=function(){L2Dwidget.init({"pluginRootPath":"live2dw/","pluginJsPath":"lib/","pluginModelPath":"assets/","tagMode":false,"log":false,"model":{"jsonPath":"/gyl_coding/live2dw/assets/wanko.model.json"},"display":{"position":"left","width":150,"height":200},"mobile":{"show":false},"react":{"opacity":0.7}});};document.body.appendChild(s);}function later(){if('requestIdleCallback' in window){requestIdleCallback(boot,{timeout:3000});}else{setTimeout(boot,1500);}}if(document.readyState==='complete'){later();}else{window.addEventListener('load',later);}})();</script>
         <style>
             [bg-lazy] {
                 background-image: none !important;

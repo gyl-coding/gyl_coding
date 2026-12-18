@@ -27,12 +27,11 @@ UML用例图
     <link rel="icon" type="image/png" href="/gyl_coding/favicon.png">
 
     <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/awesome/css/font-awesome.min.css">
-    <link rel="stylesheet" type="text/css" href="https://cdn.bootcss.com/materialize/1.0.0/css/materialize.min.css">
-    <link rel="stylesheet" type="text/css" href="https://cdn.bootcss.com/aos/3.0.0-beta.6/aos.css">
-    <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/animate/animate.min.css">
-    <link rel="stylesheet" type="text/css" href="https://cdn.bootcss.com/lightgallery/1.6.12/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/gyl_coding/libs/lightGallery/css/lightgallery.min.css">
     <link rel="stylesheet" type="text/css" href="/gyl_coding/css/matery.css">
-    <link rel="stylesheet" type="text/css" href="/gyl_coding/css/my.css?v=2026121703">
+    <link rel="stylesheet" type="text/css" href="/gyl_coding/css/my.css?v=2026121801">
     
     <style type="text/css">
         
@@ -45,8 +44,55 @@ UML用例图
         
     </style>
 
-    <script src="https://ajax.aspnetcdn.com/ajax/jquery/jquery-2.1.4.min.js"></script>
-    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
+    <script src="/gyl_coding/libs/jquery/jquery-2.2.0.min.js"></script>
+    <script>
+        (function () {
+            window.__lazyScripts = window.__lazyScripts || {};
+            function loadNow(src, cb) {
+                var state = window.__lazyScripts[src];
+                if (state && state.loaded) {
+                    if (cb) cb();
+                    return;
+                }
+                if (state && state.loading) {
+                    if (cb) state.queue.push(cb);
+                    return;
+                }
+                state = window.__lazyScripts[src] = { loading: true, loaded: false, queue: cb ? [cb] : [] };
+                var s = document.createElement('script');
+                s.src = src;
+                s.async = true;
+                s.onload = function () {
+                    state.loading = false;
+                    state.loaded = true;
+                    var q = state.queue;
+                    state.queue = [];
+                    for (var i = 0; i < q.length; i++) {
+                        q[i]();
+                    }
+                };
+                document.head.appendChild(s);
+            }
+            window.lazyLoadScript = function (src, el, cb) {
+                if ('IntersectionObserver' in window && el) {
+                    var io = new IntersectionObserver(function (entries) {
+                        for (var i = 0; i < entries.length; i++) {
+                            if (entries[i].isIntersecting) {
+                                io.unobserve(el);
+                                io.disconnect();
+                                loadNow(src, cb);
+                                return;
+                            }
+                        }
+                    }, { rootMargin: '200px' });
+                    io.observe(el);
+                } else {
+                    loadNow(src, cb);
+                }
+            };
+        })();
+    </script>
+    <script defer src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
     
     <script>
         var _hmt = _hmt || [];
@@ -828,7 +874,7 @@ UML用例图
                 
                 
                 
-                        <span id="busuanzi_container_site_pv" style='display:none'></span>
+                        <span id="busuanzi_container_page_pv" style='display:none'></span>
                         <i class="fa fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
                         <span id="busuanzi_value_page_pv" ></span>
     
@@ -842,63 +888,63 @@ UML用例图
                 <h1 id="设备管理平台"><a href="#设备管理平台" class="headerlink" title="设备管理平台"></a>设备管理平台</h1><blockquote>
 <p>针对公司售出的液基细胞染色制片机、玻片扫描仪、AI算法服务器等设备；进行远程控制、参数矫正、耗材上报、软件升级及故障预警；旨在解决设备售后的维修、养护、耗材等问题；</p>
 </blockquote>
-<h2 id="UML用例图"><a href="#UML用例图" class="headerlink" title="UML用例图"></a>UML用例图</h2><p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/device-%E7%B3%BB%E7%BB%9F%E7%94%A8%E4%BE%8B%E5%9B%BE.png" alt=""></p>
-<h2 id="业务流程图"><a href="#业务流程图" class="headerlink" title="业务流程图"></a>业务流程图</h2><p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/device-%E4%B8%9A%E5%8A%A1%E6%B5%81%E7%A8%8B%E5%9B%BE.png" alt=""></p>
-<h2 id="演示截图"><a href="#演示截图" class="headerlink" title="演示截图"></a>演示截图</h2><h3 id="1-仪表盘"><a href="#1-仪表盘" class="headerlink" title="1.仪表盘"></a>1.仪表盘</h3><p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/device-1-%E4%BB%AA%E8%A1%A8%E7%9B%98.png" alt=""></p>
-<h3 id="2-权限管理"><a href="#2-权限管理" class="headerlink" title="2.权限管理"></a>2.权限管理</h3><p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/device-2-%E6%9D%83%E9%99%90%E7%AE%A1%E7%90%86.png" alt=""></p>
+<h2 id="UML用例图"><a href="#UML用例图" class="headerlink" title="UML用例图"></a>UML用例图</h2><p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/device-%E7%B3%BB%E7%BB%9F%E7%94%A8%E4%BE%8B%E5%9B%BE.png" alt=""></p>
+<h2 id="业务流程图"><a href="#业务流程图" class="headerlink" title="业务流程图"></a>业务流程图</h2><p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/device-%E4%B8%9A%E5%8A%A1%E6%B5%81%E7%A8%8B%E5%9B%BE.png" alt=""></p>
+<h2 id="演示截图"><a href="#演示截图" class="headerlink" title="演示截图"></a>演示截图</h2><h3 id="1-仪表盘"><a href="#1-仪表盘" class="headerlink" title="1.仪表盘"></a>1.仪表盘</h3><p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/device-1-%E4%BB%AA%E8%A1%A8%E7%9B%98.png" alt=""></p>
+<h3 id="2-权限管理"><a href="#2-权限管理" class="headerlink" title="2.权限管理"></a>2.权限管理</h3><p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/device-2-%E6%9D%83%E9%99%90%E7%AE%A1%E7%90%86.png" alt=""></p>
 <h3 id="3设备管理"><a href="#3设备管理" class="headerlink" title="3设备管理"></a>3设备管理</h3><p>3.1设备列表</p>
-<p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/device-3.1-%E8%AE%BE%E5%A4%87%E7%AE%A1%E7%90%86.png" alt=""></p>
+<p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/device-3.1-%E8%AE%BE%E5%A4%87%E7%AE%A1%E7%90%86.png" alt=""></p>
 <p>3.2参数管理</p>
-<p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/device-3.2-%E5%8F%82%E6%95%B0%E7%AE%A1%E7%90%86.png" alt=""></p>
-<h3 id="4-报警设置"><a href="#4-报警设置" class="headerlink" title="4.报警设置"></a>4.报警设置</h3><p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/device-4-%E6%8A%A5%E8%AD%A6%E8%AE%BE%E7%BD%AE.png" alt=""></p>
-<h3 id="5-工单模块"><a href="#5-工单模块" class="headerlink" title="5.工单模块"></a>5.工单模块</h3><p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/device-5.1-%E5%B7%A5%E5%8D%95%E6%A8%A1%E5%9D%97.png" alt=""></p>
+<p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/device-3.2-%E5%8F%82%E6%95%B0%E7%AE%A1%E7%90%86.png" alt=""></p>
+<h3 id="4-报警设置"><a href="#4-报警设置" class="headerlink" title="4.报警设置"></a>4.报警设置</h3><p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/device-4-%E6%8A%A5%E8%AD%A6%E8%AE%BE%E7%BD%AE.png" alt=""></p>
+<h3 id="5-工单模块"><a href="#5-工单模块" class="headerlink" title="5.工单模块"></a>5.工单模块</h3><p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/device-5.1-%E5%B7%A5%E5%8D%95%E6%A8%A1%E5%9D%97.png" alt=""></p>
 <p>5.1-转发任务工单</p>
-<p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/device-5.4-%E8%BD%AC%E5%8F%91%E4%BB%BB%E5%8A%A1%E5%B7%A5%E5%8D%95.png" alt=""></p>
+<p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/device-5.4-%E8%BD%AC%E5%8F%91%E4%BB%BB%E5%8A%A1%E5%B7%A5%E5%8D%95.png" alt=""></p>
 <p>5.2处理任务工单</p>
-<p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/device-5.2-%E5%A4%84%E7%90%86%E4%BB%BB%E5%8A%A1%E5%B7%A5%E5%8D%95.png" alt=""></p>
+<p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/device-5.2-%E5%A4%84%E7%90%86%E4%BB%BB%E5%8A%A1%E5%B7%A5%E5%8D%95.png" alt=""></p>
 <p>5.3-工单处理记录</p>
-<p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/device-5.3-%E5%B7%A5%E5%8D%95%E5%A4%84%E7%90%86%E8%AE%B0%E5%BD%95.png" alt=""></p>
-<h3 id="6-升级管理"><a href="#6-升级管理" class="headerlink" title="6-升级管理"></a>6-升级管理</h3><p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/device-6-%E5%8D%87%E7%BA%A7%E7%AE%A1%E7%90%86.png" alt=""></p>
-<h3 id="7-记录模块"><a href="#7-记录模块" class="headerlink" title="7-记录模块"></a>7-记录模块</h3><p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/device-7-%E8%AE%B0%E5%BD%95%E6%A8%A1%E5%9D%97.png" alt=""></p>
-<h3 id="8-统计模块"><a href="#8-统计模块" class="headerlink" title="8-统计模块"></a>8-统计模块</h3><p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/device-8-%E7%BB%9F%E8%AE%A1%E6%A8%A1%E5%9D%97.png" alt=""></p>
+<p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/device-5.3-%E5%B7%A5%E5%8D%95%E5%A4%84%E7%90%86%E8%AE%B0%E5%BD%95.png" alt=""></p>
+<h3 id="6-升级管理"><a href="#6-升级管理" class="headerlink" title="6-升级管理"></a>6-升级管理</h3><p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/device-6-%E5%8D%87%E7%BA%A7%E7%AE%A1%E7%90%86.png" alt=""></p>
+<h3 id="7-记录模块"><a href="#7-记录模块" class="headerlink" title="7-记录模块"></a>7-记录模块</h3><p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/device-7-%E8%AE%B0%E5%BD%95%E6%A8%A1%E5%9D%97.png" alt=""></p>
+<h3 id="8-统计模块"><a href="#8-统计模块" class="headerlink" title="8-统计模块"></a>8-统计模块</h3><p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/device-8-%E7%BB%9F%E8%AE%A1%E6%A8%A1%E5%9D%97.png" alt=""></p>
 <h1 id="宫颈细胞智能辅助分析系统"><a href="#宫颈细胞智能辅助分析系统" class="headerlink" title="宫颈细胞智能辅助分析系统"></a>宫颈细胞智能辅助分析系统</h1><blockquote>
 <p>结合扫描仪的玻片成像和本地 AI 算法服务，自动识别宫颈（癌）病变细胞，辅助病理科医生快速找出阳性样本，旨在解决病理科医生少和传统工作模式（显微镜观察玻片的每个细胞）效率底下问题；</p>
 </blockquote>
-<h2 id="UML用例图-1"><a href="#UML用例图-1" class="headerlink" title="UML用例图"></a>UML用例图</h2><p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/base-%E7%B3%BB%E7%BB%9F%E7%94%A8%E4%BE%8B%E5%9B%BE.png" alt=""></p>
-<h2 id="业务流程图-1"><a href="#业务流程图-1" class="headerlink" title="业务流程图"></a>业务流程图</h2><p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/base-%E7%B3%BB%E7%BB%9F%E4%B8%9A%E5%8A%A1%E6%B5%81%E7%A8%8B%E5%9B%BE.png" alt=""></p>
-<h2 id="演示截图-1"><a href="#演示截图-1" class="headerlink" title="演示截图"></a>演示截图</h2><h3 id="1-仪表盘-1"><a href="#1-仪表盘-1" class="headerlink" title="1.仪表盘"></a>1.仪表盘</h3><p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/base-1-%E7%BB%9F%E8%AE%A1%E5%88%86%E6%9E%90.png" alt=""></p>
-<h3 id="2-系统管理"><a href="#2-系统管理" class="headerlink" title="2.系统管理"></a>2.系统管理</h3><p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/base-2-%E7%B3%BB%E7%BB%9F%E7%AE%A1%E7%90%86.png" alt=""></p>
+<h2 id="UML用例图-1"><a href="#UML用例图-1" class="headerlink" title="UML用例图"></a>UML用例图</h2><p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/base-%E7%B3%BB%E7%BB%9F%E7%94%A8%E4%BE%8B%E5%9B%BE.png" alt=""></p>
+<h2 id="业务流程图-1"><a href="#业务流程图-1" class="headerlink" title="业务流程图"></a>业务流程图</h2><p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/base-%E7%B3%BB%E7%BB%9F%E4%B8%9A%E5%8A%A1%E6%B5%81%E7%A8%8B%E5%9B%BE.png" alt=""></p>
+<h2 id="演示截图-1"><a href="#演示截图-1" class="headerlink" title="演示截图"></a>演示截图</h2><h3 id="1-仪表盘-1"><a href="#1-仪表盘-1" class="headerlink" title="1.仪表盘"></a>1.仪表盘</h3><p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/base-1-%E7%BB%9F%E8%AE%A1%E5%88%86%E6%9E%90.png" alt=""></p>
+<h3 id="2-系统管理"><a href="#2-系统管理" class="headerlink" title="2.系统管理"></a>2.系统管理</h3><p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/base-2-%E7%B3%BB%E7%BB%9F%E7%AE%A1%E7%90%86.png" alt=""></p>
 <h3 id="3-病例模块"><a href="#3-病例模块" class="headerlink" title="3.病例模块"></a>3.病例模块</h3><p>3.1病例列表</p>
-<p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/base-3.1-%E7%97%85%E4%BE%8B%E7%AE%A1%E7%90%86.png" alt=""></p>
+<p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/base-3.1-%E7%97%85%E4%BE%8B%E7%AE%A1%E7%90%86.png" alt=""></p>
 <p>3.2病例诊断</p>
-<p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/base-3.2-%E7%97%85%E4%BE%8B%E8%AF%8A%E6%96%AD.png" alt=""></p>
+<p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/base-3.2-%E7%97%85%E4%BE%8B%E8%AF%8A%E6%96%AD.png" alt=""></p>
 <p>3.3编辑报告</p>
-<p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/base-3.3-%E7%BC%96%E8%BE%91%E6%8A%A5%E5%91%8A.png" alt=""></p>
+<p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/base-3.3-%E7%BC%96%E8%BE%91%E6%8A%A5%E5%91%8A.png" alt=""></p>
 <p>3.4出报告</p>
-<p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/base-3.4-%E5%87%BA%E6%8A%A5%E5%91%8A.png" alt=""></p>
-<h3 id="4-操作日志"><a href="#4-操作日志" class="headerlink" title="4.操作日志"></a>4.操作日志</h3><p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/base-4-%E6%93%8D%E4%BD%9C%E6%97%A5%E5%BF%97.png" alt=""></p>
-<h3 id="5-AI分析日志"><a href="#5-AI分析日志" class="headerlink" title="5.AI分析日志"></a>5.AI分析日志</h3><p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/base-5-AI%E5%88%86%E6%9E%90%E6%97%A5%E5%BF%97.png" alt=""></p>
-<h3 id="6-设备管理"><a href="#6-设备管理" class="headerlink" title="6.设备管理"></a>6.设备管理</h3><p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/base-6-%E8%AE%BE%E5%A4%87%E7%AE%A1%E7%90%86.png" alt=""></p>
+<p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/base-3.4-%E5%87%BA%E6%8A%A5%E5%91%8A.png" alt=""></p>
+<h3 id="4-操作日志"><a href="#4-操作日志" class="headerlink" title="4.操作日志"></a>4.操作日志</h3><p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/base-4-%E6%93%8D%E4%BD%9C%E6%97%A5%E5%BF%97.png" alt=""></p>
+<h3 id="5-AI分析日志"><a href="#5-AI分析日志" class="headerlink" title="5.AI分析日志"></a>5.AI分析日志</h3><p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/base-5-AI%E5%88%86%E6%9E%90%E6%97%A5%E5%BF%97.png" alt=""></p>
+<h3 id="6-设备管理"><a href="#6-设备管理" class="headerlink" title="6.设备管理"></a>6.设备管理</h3><p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/base-6-%E8%AE%BE%E5%A4%87%E7%AE%A1%E7%90%86.png" alt=""></p>
 <h1 id="数字云病理平台"><a href="#数字云病理平台" class="headerlink" title="数字云病理平台"></a>数字云病理平台</h1><blockquote>
 <p>将通过本地 AI 算法（宫颈、乳腺等其他正在研发支持的病变细胞）识别后的玻片的切片图上传至云端，整合多家医疗机构的病理科医生精准高效的诊断某一个病例；以解决病理科医生少的问题（或某些医院没有病理科医生）、以及病理科医生传统工作模式（通过显微镜观察每个玻片的细胞）效率底的问题；</p>
 </blockquote>
-<h2 id="UML用例图-2"><a href="#UML用例图-2" class="headerlink" title="UML用例图"></a>UML用例图</h2><p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/cloud-%E7%B3%BB%E7%BB%9F%E7%94%A8%E4%BE%8B%E5%9B%BE.png" alt=""></p>
-<h2 id="演示截图-2"><a href="#演示截图-2" class="headerlink" title="演示截图"></a>演示截图</h2><h3 id="1-仪表盘-2"><a href="#1-仪表盘-2" class="headerlink" title="1.仪表盘"></a>1.仪表盘</h3><p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/cloud-1-%E4%BB%AA%E8%A1%A8%E7%9B%98.jpg" alt=""></p>
-<h3 id="2-基础数据管理"><a href="#2-基础数据管理" class="headerlink" title="2.基础数据管理"></a>2.基础数据管理</h3><p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/cloud-2-%E5%9F%BA%E7%A1%80%E6%95%B0%E6%8D%AE%E7%AE%A1%E7%90%86.png" alt=""></p>
-<h3 id="3-权限管理"><a href="#3-权限管理" class="headerlink" title="3.权限管理"></a>3.权限管理</h3><p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/cloud-3-%E6%9D%83%E9%99%90%E7%AE%A1%E7%90%86.png" alt=""></p>
+<h2 id="UML用例图-2"><a href="#UML用例图-2" class="headerlink" title="UML用例图"></a>UML用例图</h2><p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/cloud-%E7%B3%BB%E7%BB%9F%E7%94%A8%E4%BE%8B%E5%9B%BE.png" alt=""></p>
+<h2 id="演示截图-2"><a href="#演示截图-2" class="headerlink" title="演示截图"></a>演示截图</h2><h3 id="1-仪表盘-2"><a href="#1-仪表盘-2" class="headerlink" title="1.仪表盘"></a>1.仪表盘</h3><p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/cloud-1-%E4%BB%AA%E8%A1%A8%E7%9B%98.jpg" alt=""></p>
+<h3 id="2-基础数据管理"><a href="#2-基础数据管理" class="headerlink" title="2.基础数据管理"></a>2.基础数据管理</h3><p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/cloud-2-%E5%9F%BA%E7%A1%80%E6%95%B0%E6%8D%AE%E7%AE%A1%E7%90%86.png" alt=""></p>
+<h3 id="3-权限管理"><a href="#3-权限管理" class="headerlink" title="3.权限管理"></a>3.权限管理</h3><p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/cloud-3-%E6%9D%83%E9%99%90%E7%AE%A1%E7%90%86.png" alt=""></p>
 <h3 id="4-病例管理"><a href="#4-病例管理" class="headerlink" title="4.病例管理"></a>4.病例管理</h3><p>4.1工作台</p>
-<p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/cloud-4-%E7%97%85%E4%BE%8B%E7%AE%A1%E7%90%86.png" alt=""></p>
+<p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/cloud-4-%E7%97%85%E4%BE%8B%E7%AE%A1%E7%90%86.png" alt=""></p>
 <p>4.2诊断病例</p>
-<p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/cloud-4.1-%E8%AF%8A%E6%96%AD%E7%97%85%E4%BE%8B.png" alt=""></p>
+<p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/cloud-4.1-%E8%AF%8A%E6%96%AD%E7%97%85%E4%BE%8B.png" alt=""></p>
 <p>4.3诊断病例&gt;查看患者信息及附件</p>
-<p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/cloud-4.3-%E6%9F%A5%E7%9C%8B%E6%82%A3%E8%80%85%E4%BF%A1%E6%81%AF.png" alt=""></p>
+<p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/cloud-4.3-%E6%9F%A5%E7%9C%8B%E6%82%A3%E8%80%85%E4%BF%A1%E6%81%AF.png" alt=""></p>
 <p>4.4诊断病例&gt;编辑报告</p>
-<p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/cloud-4.4-%E7%BC%96%E8%BE%91%E6%8A%A5%E5%91%8A.png" alt=""></p>
+<p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/cloud-4.4-%E7%BC%96%E8%BE%91%E6%8A%A5%E5%91%8A.png" alt=""></p>
 <p>4.5诊断病例&gt;出报告</p>
-<p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/cloud-4.5-%E5%87%BA%E6%8A%A5%E5%91%8A.png" alt=""></p>
-<h3 id="5-冰冻预约"><a href="#5-冰冻预约" class="headerlink" title="5.冰冻预约"></a>5.冰冻预约</h3><p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/cloud-5-%E9%A2%84%E7%BA%A6%E7%AE%A1%E7%90%86.png" alt=""></p>
-<h3 id="6-消息管理"><a href="#6-消息管理" class="headerlink" title="6.消息管理"></a>6.消息管理</h3><p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/cloud-7-%E6%B6%88%E6%81%AF%E7%AE%A1%E7%90%86.png" alt=""></p>
-<h3 id="7-统计分析"><a href="#7-统计分析" class="headerlink" title="7.统计分析"></a>7.统计分析</h3><p><img src="https://cdn.jsdelivr.net/gh/shw2018/cdn@1.0/sakura/img/loader/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/cloud-8-%E7%BB%9F%E8%AE%A1%E5%88%86%E6%9E%90.png" alt=""></p>
+<p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/cloud-4.5-%E5%87%BA%E6%8A%A5%E5%91%8A.png" alt=""></p>
+<h3 id="5-冰冻预约"><a href="#5-冰冻预约" class="headerlink" title="5.冰冻预约"></a>5.冰冻预约</h3><p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/cloud-5-%E9%A2%84%E7%BA%A6%E7%AE%A1%E7%90%86.png" alt=""></p>
+<h3 id="6-消息管理"><a href="#6-消息管理" class="headerlink" title="6.消息管理"></a>6.消息管理</h3><p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/cloud-7-%E6%B6%88%E6%81%AF%E7%AE%A1%E7%90%86.png" alt=""></p>
+<h3 id="7-统计分析"><a href="#7-统计分析" class="headerlink" title="7.统计分析"></a>7.统计分析</h3><p><img src="/gyl_coding/medias/loading/orange.progress-bar-stripe-loader.svg" data-original="./medias/project/cloud-8-%E7%BB%9F%E8%AE%A1%E5%88%86%E6%9E%90.png" alt=""></p>
 <script>
         document.querySelectorAll('.github-emoji')
           .forEach(el => {
@@ -1116,30 +1162,30 @@ UML用例图
             <div class="article-badge left-badge text-color">
                 <i class="fa fa-chevron-left"></i>&nbsp;上一篇</div>
             <div class="card">
-                <a href="/gyl_coding/runredisondocker.html">
+                <a href="/gyl_coding/gitcommitmessage.html">
                     <div class="card-image">
                         
-                        <img src="/gyl_coding/medias/images/8724a96001632ef6b7d2917d0a13d287.jpeg" class="responsive-img" alt="Docker运行Redis容器">
+                        <img src="/gyl_coding/medias/images/git.jpeg" class="responsive-img" alt="Git Commit Message 编写指南">
                         
-                        <span class="card-title">Docker运行Redis容器</span>
+                        <span class="card-title">Git Commit Message 编写指南</span>
                     </div>
                 </a>
                 <div class="card-content article-content">
                     <div class="summary block-with-text">
                         
-                            纯纯的安装配置教程。
+                            如何优雅的编写Git Commit Message.
                         
                     </div>
                     <div class="publish-info">
                         <span class="publish-date">
-                            <i class="fa fa-clock-o fa-fw icon-date"></i>2022-10-14
+                            <i class="fa fa-clock-o fa-fw icon-date"></i>2022-10-19
                         </span>
                         <span class="publish-author">
                             
                             <i class="fa fa-bookmark fa-fw icon-category"></i>
                             
-                            <a href="/gyl_coding/categories/软件安装与配置/" class="post-category" target="_blank">
-                                    软件安装与配置
+                            <a href="/gyl_coding/categories/软件使用/" class="post-category" target="_blank">
+                                    软件使用
                                 </a>
                             
                             
@@ -1149,16 +1195,8 @@ UML用例图
                 
                 <div class="card-action article-tags">
                     
-                    <a href="/gyl_coding/tags/Docker/" target="_blank">
-                        <span class="chip bg-color">Docker</span>
-                    </a>
-                    
-                    <a href="/gyl_coding/tags/Redis/" target="_blank">
-                        <span class="chip bg-color">Redis</span>
-                    </a>
-                    
-                    <a href="/gyl_coding/tags/容器技术/" target="_blank">
-                        <span class="chip bg-color">容器技术</span>
+                    <a href="/gyl_coding/tags/Git/" target="_blank">
+                        <span class="chip bg-color">Git</span>
                     </a>
                     
                 </div>
@@ -1172,18 +1210,18 @@ UML用例图
                 下一篇&nbsp;<i class="fa fa-chevron-right"></i>
             </div>
             <div class="card">
-                <a href="/gyl_coding/virtualboxinstallmacos.html">
+                <a href="/gyl_coding/dockervolume.html">
                     <div class="card-image">
                         
-                        <img src="/gyl_coding/medias/images/788c95978d900189aaac1beb7625592.jpg" class="responsive-img" alt="VirtualBox安装MacOS">
+                        <img src="/gyl_coding/medias/images/zhouju.jpg" class="responsive-img" alt="Docker 挂载容器配置文件">
                         
-                        <span class="card-title">VirtualBox安装MacOS</span>
+                        <span class="card-title">Docker 挂载容器配置文件</span>
                     </div>
                 </a>
                 <div class="card-content article-content">
                     <div class="summary block-with-text">
                         
-                            快速安装MacOS系统尝鲜。
+                            有手就行的挂载容器配置文件教程。
                         
                     </div>
                     <div class="publish-info">
@@ -1194,8 +1232,8 @@ UML用例图
                             
                             <i class="fa fa-bookmark fa-fw icon-category"></i>
                             
-                            <a href="/gyl_coding/categories/操作系统/" class="post-category" target="_blank">
-                                    操作系统
+                            <a href="/gyl_coding/categories/开发技巧/" class="post-category" target="_blank">
+                                    开发技巧
                                 </a>
                             
                             
@@ -1205,16 +1243,12 @@ UML用例图
                 
                 <div class="card-action article-tags">
                     
-                    <a href="/gyl_coding/tags/VirtualBox/" target="_blank">
-                        <span class="chip bg-color">VirtualBox</span>
+                    <a href="/gyl_coding/tags/Docker/" target="_blank">
+                        <span class="chip bg-color">Docker</span>
                     </a>
                     
-                    <a href="/gyl_coding/tags/MacOS/" target="_blank">
-                        <span class="chip bg-color">MacOS</span>
-                    </a>
-                    
-                    <a href="/gyl_coding/tags/虚拟机/" target="_blank">
-                        <span class="chip bg-color">虚拟机</span>
+                    <a href="/gyl_coding/tags/Docker-compose/" target="_blank">
+                        <span class="chip bg-color">Docker compose</span>
                     </a>
                     
                 </div>
@@ -1310,10 +1344,15 @@ UML用例图
         // Set scroll toc fixed.
         let tocHeight = parseInt($(window).height() * 0.4 - 64);
         let $tocWidget = $('.toc-widget');
+        let isTocFixed = null;
         $(window).scroll(function () {
-            let scroll = $(window).scrollTop();
+            let shouldFix = $(window).scrollTop() > tocHeight;
+            if (shouldFix === isTocFixed) {
+                return;
+            }
+            isTocFixed = shouldFix;
             /* add post toc fixed. */
-            if (scroll > tocHeight) {
+            if (shouldFix) {
                 $tocWidget.addClass('toc-fixed');
             } else {
                 $tocWidget.removeClass('toc-fixed');
@@ -1363,12 +1402,6 @@ UML用例图
 </main>
 
 
-<script src="https://cdn.bootcss.com/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
-<script>
-    MathJax.Hub.Config({
-        tex2jax: {inlineMath: [['$', '$'], ['\(', '\)']]}
-    });
-</script>
 
         <footer class="page-footer bg-color">
     <div class="container row center-align">
@@ -1428,7 +1461,7 @@ UML用例图
 
 <script language=javascript>
     function siteTime() {
-        window.setTimeout("siteTime()", 1000);
+        window.setTimeout(siteTime, 1000);
         var seconds = 1000;
         var minutes = seconds * 60;
         var hours = minutes * 60;
@@ -1436,7 +1469,7 @@ UML用例图
         var years = days * 365;
         var today = new Date();
         var todayYear = today.getFullYear();
-        var todayMonth = today.getMonth() + 1;
+        var todayMonth = today.getMonth() + 12;
         var todayDate = today.getDate();
         var todayHour = today.getHours();
         var todayMinute = today.getMinutes();
@@ -1497,11 +1530,11 @@ $(function () {
 </div>
 
 
-        <script src="https://cdn.bootcss.com/materialize/1.0.0/js/materialize.min.js"></script>
-        <script src="https://cdn.bootcss.com/masonry/4.2.2/masonry.pkgd.min.js"></script>
-        <script src="https://cdn.bootcss.com/aos/3.0.0-beta.6/aos.js"></script>
-        <script src="https://cdn.bootcss.com/scrollprogress/3.0.2/scrollProgress.min.js"></script>
-        <script src="https://cdn.bootcss.com/lightgallery/1.6.12/js/lightgallery-all.min.js"></script>
+        <script src="/gyl_coding/libs/materialize/materialize.min.js"></script>
+        <script src="/gyl_coding/libs/masonry/masonry.pkgd.min.js"></script>
+        <script src="/gyl_coding/libs/aos/aos.js"></script>
+        <script src="/gyl_coding/libs/scrollprogress/scrollProgress.min.js"></script>
+        <script src="/gyl_coding/libs/lightGallery/js/lightgallery-all.min.js"></script>
         <script src="/gyl_coding/js/matery.js"></script>
 
         <!-- Global site tag (gtag.js) - Google Analytics -->
@@ -1552,7 +1585,7 @@ $(function () {
         <!-- 背景动态彩带 Gongyl shw 2018  add 2019.09.15-->
         
 
-    <script src="/gyl_coding/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginRootPath":"live2dw/","pluginJsPath":"lib/","pluginModelPath":"assets/","tagMode":false,"log":false,"model":{"jsonPath":"/gyl_coding/live2dw/assets/wanko.model.json"},"display":{"position":"left","width":150,"height":200},"mobile":{"show":false},"react":{"opacity":0.7}});</script>
+    <script>(function(){function boot(){var s=document.createElement('script');s.src="/gyl_coding/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05";s.async=true;s.onload=function(){L2Dwidget.init({"pluginRootPath":"live2dw/","pluginJsPath":"lib/","pluginModelPath":"assets/","tagMode":false,"log":false,"model":{"jsonPath":"/gyl_coding/live2dw/assets/wanko.model.json"},"display":{"position":"left","width":150,"height":200},"mobile":{"show":false},"react":{"opacity":0.7}});};document.body.appendChild(s);}function later(){if('requestIdleCallback' in window){requestIdleCallback(boot,{timeout:3000});}else{setTimeout(boot,1500);}}if(document.readyState==='complete'){later();}else{window.addEventListener('load',later);}})();</script>
         <style>
             [bg-lazy] {
                 background-image: none !important;
